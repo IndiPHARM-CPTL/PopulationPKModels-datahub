@@ -307,6 +307,103 @@ $$
 
 The simultaneous PK/PD model was reconstructed in NONMEM and R (mrgsolve).
 
+### **NONMEM PK/PD Code**
+
+```
+$PROBLEM HONG METFORMIN PKPD MODEL 2008
+
+$INPUT ID TIME AMT DV EVID MDV CMT RATE CLCR
+
+$DATA metformin_pkpd_nonmem.csv IGNORE=@
+
+$SUBROUTINES ADVAN6 TRANS1 TOL=6
+
+$MODEL
+COMP=(GUT,DEFDOSE)
+COMP=(CENT,DEFOBSERVATION)
+COMP=(FPG)
+
+$PK
+
+TVKA   = THETA(1)
+TVCL   = THETA(2)
+TVV    = THETA(3)
+POW    = THETA(4)
+TVFPG0 = THETA(5)
+KOUT   = THETA(6)
+TVIC50 = THETA(7)
+
+REFCLCR = 80
+
+KA   = TVKA*EXP(ETA(1))
+CL   = TVCL*(CLCR/REFCLCR)**POW*EXP(ETA(2))
+V    = TVV*EXP(ETA(3))
+IC50 = TVIC50*EXP(ETA(4))
+FPG0 = TVFPG0*EXP(ETA(5))
+
+KIN = KOUT*FPG0
+
+IF (A_0FLG.EQ.1) THEN
+  A_0(3) = FPG0
+ENDIF
+
+S2 = V/1000
+
+S3 = 1
+
+$DES
+
+CP = 1000*A(2)/V
+INHIB = CP/(IC50+CP)
+
+DADT(1) = -KA*A(1)
+
+DADT(2) = KA*A(1)-(CL/V)*A(2)
+
+DADT(3) = KIN*(1-INHIB)-KOUT*A(3)
+
+$ERROR
+
+IPRED = F
+
+Y = IPRED + EPS(1)
+
+IF (CMT.EQ.3) THEN
+  Y = IPRED*(1+EPS(2))
+ENDIF
+
+IRES = DV-IPRED
+
+$THETA
+(0, 2.15)    ; KA (1/h)
+(0, 79.0)    ; CL/F (L/h)
+(0, 648)     ; V/F (L)
+(0, 0.822)   ; CLCR power coefficient
+(0, 241)     ; FPG0 (mg/dL)
+0.8 FIX      ; KOUT (1/h)
+(0, 4230)    ; IC50 (ng/mL)
+
+$OMEGA
+0.29 ; ETA_KA
+0.052; ETA_CL
+0.17 ; ETA_V
+0.39 ; ETA_IC50
+0.028; ETA_FPG0
+
+$SIGMA
+43681        ; Additive PK error variance
+0.0037       ; Proportional PD error variance
+
+$ESTIMATION METHOD=1 INTERACTION
+MAXEVAL=9999 PRINT=5 NOABORT
+
+$COVARIANCE
+
+$TABLE ID TIME AMT DV EVID MDV CMT
+IPRED IRES CLCR KA CL V IC50 FPG0 KIN KOUT
+
+
+```
 
 ```r
 
