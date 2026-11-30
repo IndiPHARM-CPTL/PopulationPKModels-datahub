@@ -107,7 +107,6 @@ KA = TVKA*EXP(ETA(1))
 CL = TVCL*(CLCR/REFCLCR)**POW*EXP(ETA(2))
 V  = TVV*EXP(ETA(3))
 
-; Scale central compartment to concentration in mg/L
 S2 = V
 
 $ERROR
