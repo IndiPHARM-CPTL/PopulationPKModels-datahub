@@ -10,12 +10,13 @@
 
 ## **Original Publication**
 
+```
 Bardin C, Nobecourt E, Larger E, Chast F, Treluyer JM, Urien S.
 Population pharmacokinetics of metformin in obese and non-obese 
 patients with type 2 diabetes mellitus. 
 Eur J Clin Pharmacol. 2012;68(6):961–968.
-
 DOI: [10.1007/s00228-011-1207-0](https://doi.org/10.1007/s00228-011-1207-0)
+```
 
 ## **Citation**
 
@@ -23,10 +24,11 @@ If you use this model or its simulation outputs in academic or research work, pl
 
 ### **IndiPHARM Model Repository**
 
+```
 Xie, M. H., Lacroix, M., Rodda, R., Lyashchenko, A. K., & Cremers, S. (2026).
 *PopulationPKModels-datahub (IndiPHARM)* (Version 0.1.0) [Computer software].
-
 [GitHub Repository](https://github.com/IndiPHARM-CPTL/PopulationPKModels-datahub)
+```
 
 ## **Study Population**
 
@@ -81,7 +83,7 @@ The final population PK parameters were reconstructed from Table 3 of Bardin et 
 | POW_V | LBW on V/F | 1 | — | Fixed |
 | POW_AGE | Age on CL/F | -1.17 | — | 14 |
 | POW_SCR | Serum creatinine on CL/F | -0.28 | — | 29 |
-| POW_F | Dose on FREL | -0.23 | — | 49 |
+| POW_F | Dose on FREL | 0.23 | — | 49 |
 | REF_LBW | Reference lean body weight | 60 | kg | — |
 | REF_AGE | Reference age | 60 | years | — |
 | REF_SCR | Reference serum creatinine | 90 | µmol/L | — |
