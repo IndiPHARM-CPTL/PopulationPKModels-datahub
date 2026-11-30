@@ -65,7 +65,7 @@ $$
 |---|---|---|
 | Creatinine clearance (CLCR) | CL/F | Power function |
 
-Individual clearance is calculated as:
+Individual clearance calculation:
 
 $$
 CL_i = 79.1 \times \left(\frac{CLCR_i}{100}\right)^{0.822}
@@ -82,7 +82,7 @@ $$
 
 ## **Model Reconstruction and Simulation**
 
-The Hong PK model was reproduced based on the reported PK parameters in R with the mrgsolve package for single-dose and multiple-dose simulations, population concentration-time profiles, and model-informed derivation of systemic metformin exposure.
+The Hong PK model was reproduced based on the reported PK parameters in NONMEM and R with the mrgsolve package for single-dose and multiple-dose simulations of concentration-time profiles, and derivation of systemic metformin exposure.
 
 ## **NONMEM Code**
 ```NONMEM
