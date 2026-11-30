@@ -114,7 +114,7 @@ Individual apparent volume of distribution calculation:
 
 $$
 (V/F)_i = 558
-\times \left(\frac{LBW_i}{60}\right)
+\times \left(\frac{LBW_i}{60}\right)^{1}
 \times e^{\eta_V}
 $$
 
@@ -159,10 +159,10 @@ $$
 
 | Parameter | ETA SD | Variance (ω²) | RSE (%) | Shrinkage (%) |
 |---|---:|---:|---:|---:|
-| CL/F | 0.39 | 0.1521 | 4 | 19 |
-| V/F | 0.71 | 0.5041 | 5 | 14 |
+| CL/F | 0.39 | 0.15 | 4 | 19 |
+| V/F | 0.71 | 0.50 | 5 | 14 |
 
-The final parameter table did not provide an IIV estimate for KA. Therefore, IIV on KA was not implemented.
+(No IIV estimate for KA.)
 
 ### **Correlation between CL/F and V/F**
 
@@ -177,7 +177,7 @@ Covariance calculation:
 $$
 Cov(\eta_{CL},\eta_V)
 = 0.88 \times 0.39 \times 0.71
-= 0.243672
+= 0.24
 $$
 
 Variance-covariance matrix:
@@ -185,8 +185,8 @@ Variance-covariance matrix:
 $$
 \Omega =
 \begin{bmatrix}
-0.1521 & 0.243672 \\
-0.243672 & 0.5041
+0.15 & 0.24 \\
+0.24 & 0.50
 \end{bmatrix}
 $$
 
