@@ -62,12 +62,6 @@ $$
 C_p = \frac{1000 \times A_{CENT}}{V}
 $$
 
-At each oral dose administration:
-
-$$
-A_{GUT}(t^+) = A_{GUT}(t^-) + Dose \times F_{REL}
-$$
-
 The metformin dose is in mg, and plasma concentration is in ng/mL.
 
 ## **Population PK Parameters**
