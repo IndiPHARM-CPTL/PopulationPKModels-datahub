@@ -210,18 +210,14 @@ $$
 
 ## **Model Reconstruction and Simulation**
 
-The Bardin PK model was reconstructed based on the reported population PK parameters in NONMEM and R with the mrgsolve package for single-dose and multiple-dose simulations of concentration-time profiles and derivation of systemic metformin exposure.
+The Bardin PK model was reconstructed based on the reported PK parameters in NONMEM and R with the mrgsolve package for single-dose and multiple-dose simulations of concentration-time profiles and derivation of systemic metformin exposure.
 
-The model incorporates lean body weight, age, serum creatinine, dose-dependent relative bioavailability, and correlated interindividual variability between CL/F and V/F.
+The model found LBW, age, serum creatinine, dose-dependent bioavailability, and correlated IIV between CL/F and V/F.
 
 ## **NONMEM Code**
 
-```fortran
+```
 $PROBLEM BARDIN METFORMIN POPPK MODEL 2012
-
-; Reference: Bardin et al.
-; Eur J Clin Pharmacol. 2012;68(6):961-968.
-; DOI: 10.1007/s00228-011-1207-0
 
 $INPUT ID TIME AMT DV EVID MDV CMT RATE LBW AGE SCR DOSEB
 
@@ -255,7 +251,6 @@ FREL = (DOSEB/REFDOSE)**POWF
 
 F1 = FREL
 
-; Scale plasma concentration to ng/mL
 S2 = V/1000
 
 $ERROR
@@ -271,14 +266,14 @@ $THETA
 (0, 558)      ; V/F (L)
 -1.17         ; Age exponent on CL/F
 -0.28         ; SCr exponent on CL/F
--0.23         ; Dose exponent on FREL
+0.23          ; Dose exponent on FREL
 
 $OMEGA BLOCK(2)
 0.1521
 0.243672 0.5041
 
 $SIGMA
-44100         ; Additive error variance (ng/mL)^2
+44100         
 
 $ESTIMATION METHOD=1 INTERACTION MAXEVAL=9999 PRINT=5 NOABORT
 
@@ -286,25 +281,19 @@ $COVARIANCE
 
 $TABLE ID TIME AMT DV EVID MDV CMT IPRED IRES
 LBW AGE SCR DOSEB KA CL V FREL
-NOPRINT ONEHEADER NOAPPEND
 FILE=metformin_bardin_tab.csv
 ```
 
 ## **R Code**
 
-```r
+```
 library(mrgsolve)
 library(dplyr)
 library(ggplot2)
 
 metformin_pk <- '
 $PROB
-- Metformin population PK model
-- One-compartment model with first-order absorption
-  and first-order elimination
-- Reference: Bardin et al.
-  Eur J Clin Pharmacol. 2012;68(6):961-968.
-- DOI: 10.1007/s00228-011-1207-0
+- Bardin 2012 metformin
 
 $PARAM @annotated
 KA       : 0.51  : Absorption rate constant (1/h)
