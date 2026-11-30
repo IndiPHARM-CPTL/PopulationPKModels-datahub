@@ -359,7 +359,7 @@ mod <- mcode("metformin_bardin_pk", metformin_pk)
 
 
 ## **Note**
-
+The LBW equations reported in the original publication (Bardin et al., 2012) contain typographical errors in weight equations for weight calculations. The correct equations from Janmahasatian et al., 2005 were adopted in this model reconstruction. 
 
 Updated 11/30/2026, by Merilyn.
 
