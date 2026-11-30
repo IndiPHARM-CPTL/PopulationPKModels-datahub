@@ -83,7 +83,7 @@ The final population PK parameters were reconstructed from Table 3 of Bardin et 
 | POW_V | LBW on V/F | 1 | — | Fixed |
 | POW_AGE | Age on CL/F | -1.17 | — | 14 |
 | POW_SCR | Serum creatinine on CL/F | -0.28 | — | 29 |
-| POW_F | Dose on FREL | 0.23 | — | 49 |
+| POW_F | Dose on FREL | -0.23 | — | 49 |
 | REF_LBW | Reference lean body weight | 60 | kg | — |
 | REF_AGE | Reference age | 60 | years | — |
 | REF_SCR | Reference serum creatinine | 90 | µmol/L | — |
@@ -266,11 +266,11 @@ $THETA
 (0, 558)      ; V/F (L)
 -1.17         ; Age exponent on CL/F
 -0.28         ; SCr exponent on CL/F
-0.23          ; Dose exponent on FREL
+-0.23         ; Dose exponent on FREL
 
 $OMEGA BLOCK(2)
-0.1521
-0.243672 0.5041
+0.15
+0.24 0.50
 
 $SIGMA
 44100         
@@ -314,7 +314,7 @@ POW_CL   : 0.75  : LBW exponent on CL/F
 POW_V    : 1     : LBW exponent on V/F
 POW_AGE  : -1.17 : Age exponent on CL/F
 POW_SCR  : -0.28 : SCr exponent on CL/F
-POW_F    : 0.23  : Dose exponent on FREL
+POW_F    : -0.23 : Dose exponent on FREL
 
 $CMT @annotated
 GUT  : Dosing/absorption compartment (mg)
