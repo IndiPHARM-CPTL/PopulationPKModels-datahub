@@ -182,9 +182,9 @@ $$
 
 | Parameter | IIV (CV%) | Variance (ω²) |
 |---|---:|---:|
-| CL/F | 29.7 | 0.084533 |
-| V/F | 22.1 | 0.047686 |
-| HILL | 4.05 | 0.001639 |
+| CL/F | 29.7 | 0.085 |
+| V/F | 22.1 | 0.048 |
+| HILL | 4.05 | 0.0016 |
 
 No IIV estimates were reported for KA, TAU, EMAX, or EC50.
 
@@ -318,30 +318,18 @@ $THETA
 (0, 0.55)     ; HILL
 
 $OMEGA
-0.084533      ; ETA_CL
-0.047686      ; ETA_V
-0.001639      ; ETA_HILL
+0.084      ; ETA_CL
+0.047      ; ETA_V
+0.0016     ; ETA_HILL
 
 $SIGMA
 529           ; Additive PK error variance
-0.163216      ; Proportional PD error variance
+0.16          ; Proportional PD error variance
 
 $SIMULATION (123456) ONLYSIM
 
-$TABLE ID TIME AMT DV EVID MDV CMT
-IPRED CPRED RPD CLCR KA CL V TAU EMAX EC50 HILL
-FILE=metformin_chae_tab.csv
+$TABLE ID TIME AMT DV EVID MDV CMT IPRED CPRED FILE=metformin_chae_tab.csv
 ```
-
-The NONMEM implementation uses the following compartment identifiers:
-
-| CMT | Compartment | Description |
-|---:|---|---|
-| 1 | GUT | Oral dosing compartment |
-| 2 | CENT | Plasma metformin concentration (ng/mL) |
-| 3 | M1 | First signal transduction compartment |
-| 4 | M2 | Second signal transduction compartment |
-| 5 | M3 | Predicted glucose-lowering effect (%) |
 
 ## **R Code**
 
@@ -429,8 +417,7 @@ capture DV_PD = IPRED_PD * (1.0 + EPS_PROP_PD);
 capture PD_EFFECT = M3;
 
 $CAPTURE
-KAi CLi Vi HILLi
-CLCR REF_CLCR POW TAU EMAX EC50
+KAi CLi Vi HILLi CP_ngmL DV_PK DV_PD PD_EFFECT
 '
 
 mod <- mcode("metformin_chae_pkpd", metformin_pkpd)
