@@ -110,7 +110,7 @@ $$
 \times e^{\eta_{CL}}
 $$
 
-Individual apparent volume of distribution calculation:
+Individual volume of distribution calculation:
 
 $$
 (V/F)_i = 558
@@ -118,7 +118,7 @@ $$
 \times e^{\eta_V}
 $$
 
-Dose-dependent relative bioavailability:
+Dose-dependent bioavailability:
 
 $$
 F_{REL} =
@@ -129,19 +129,19 @@ $$
 
 Lean body weight was calculated using the Janmahasatian equation.
 
-Body mass index:
+BMI:
 
 $$
 BMI = \frac{BW}{HT^2}
 $$
 
-For males:
+Males:
 
 $$
 LBW = \frac{9270 \times BW}{6680 + 216 \times BMI}
 $$
 
-For females:
+Females:
 
 $$
 LBW = \frac{9270 \times BW}{8780 + 244 \times BMI}
@@ -151,7 +151,7 @@ BW is body weight in kg and HT is height in meters.
 
 ## **Interindividual Variability (IIV)**
 
-IIV was implemented using exponential random effects. 
+IIV was calculated with exponential random effects. 
 
 $$
 \omega^2 = SD^2
@@ -314,15 +314,15 @@ POW_CL   : 0.75  : LBW exponent on CL/F
 POW_V    : 1     : LBW exponent on V/F
 POW_AGE  : -1.17 : Age exponent on CL/F
 POW_SCR  : -0.28 : SCr exponent on CL/F
-POW_F    : -0.23 : Dose exponent on FREL
+POW_F    : 0.23  : Dose exponent on FREL
 
 $CMT @annotated
 GUT  : Dosing/absorption compartment (mg)
 CENT : Central compartment (mg)
 
 $OMEGA @block @labels ETA_CL ETA_V
-0.1521
-0.243672 0.5041
+0.15
+0.24 0.50
 
 $SIGMA @labels EPS_ADD
 44100
@@ -366,17 +366,5 @@ mod <- mcode("metformin_bardin_pk", metformin_pk)
 
 ## **Note**
 
-The final PopPK model was developed in 105 patients with T2DM across a wide range of body weights and BMI values. Lean body weight was selected as the body-size descriptor for CL/F and V/F. Age and serum creatinine were negatively associated with CL/F.
-
-Dose-dependent relative bioavailability was incorporated into the final model to characterize the nonlinear relationship between administered dose and systemic metformin exposure.
-
-The inclusion of covariates reduced the reported between-subject variability on CL/F from 0.55 to 0.39. The final model had AIC and BIC values of 273 and 299, respectively.
-
-The current reconstruction prioritizes the parameter estimates reported in Table 3. The LBW exponent on V/F and the dose exponent on FREL differ between the narrative equations and the parameter tables of the original publication.
-
-The model includes only the pharmacokinetic component and does not describe pharmacodynamic or exposure-response relationships.
-
-
-- Replication of published concentration-time profiles: Pending.
 
 Updated 11/30/2026, by Merilyn.
