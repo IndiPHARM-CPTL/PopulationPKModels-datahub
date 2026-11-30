@@ -204,4 +204,72 @@ The PK/PD part is attached below.
 
 ## **PK/PD model**
 
+```r
+
+library(mrgsolve)
+library(dplyr)
+library(ggplot2)
+
+metformin_pkpd <- '
+$PROB
+- Metformin PK: one-compartment model with first-order absorption
+- Reference: Hong Y, Rohatagi S, Habtemariam B, Walker JR, Schwartz SL, Mager DE. Population exposure-response modeling of metformin in patients with type 2 diabetes mellitus. J Clin Pharmacol. 2008;48(6):696-707. doi:10.1177/0091270008316884
+
+$PARAM @annotated
+KA        : 2.15      : 1/h       
+CL        : 79.1      : L/h      
+V         : 643       : L          
+POW       : 0.822     : -- (Power coefficient of CLCR)
+CLCR      : 100       : mL/min    
+REF_CLCR  : 100       : mL/min     
+
+FPG0     : 241   : Baseline fasting plasma glucose (mg/dL)
+KOUT     : 0.8   : Rate constant of glucose utilization (1/h)
+IC50     : 4230  : Inhibitory concentration of metformin (ng/mL)
+ 
+$CMT @annotated
+GUT  : Dosing/absorption compartment (mg)
+CENT : Central compartment (mg)
+FPG  : Fasting plasma glucose (mg/dL)
+ 
+$OMEGA @labels ETA_KA ETA_CL ETA_V ETA_IC50 ETA_FPG0
+0.29
+0.05
+0.17
+0.39
+0.028
+
+$SIGMA @labels EPS_ADD_PK EPS_PROP_PD
+43681
+0.00374544
+
+$MAIN
+double KAi = KA * exp(ETA_KA); 
+double CLi = CL * pow(CLCR/REF_CLCR, POW) * exp(ETA_CL); 
+double Vi = V * exp(ETA_V);
+double IC50i = IC50 * exp(ETA_IC50);
+double FPG0i = FPG0 * exp(ETA_FPG0);
+double KIN = KOUT * FPG0i;
+FPG_0 = FPG0i;
+
+$ODE
+dxdt_GUT = -KAi * GUT;
+dxdt_CENT = KAi * GUT - (CLi/Vi) * CENT;
+double CP_ODE = 1000.0 * CENT/Vi;
+dxdt_FPG = KIN * (1.0 - CP_ODE/(IC50i + CP_ODE)) - KOUT * FPG;
+
+$TABLE
+capture CP_ngmL = 1000.0 * CENT/Vi;
+capture FPG_mgdL = FPG;
+capture DV_PK = CP_ngmL + EPS_ADD_PK;
+capture DV_PD = FPG * (1.0 + EPS_PROP_PD);
+capture INHIBITION = CP_ngmL/(IC50i + CP_ngmL);
+ 
+$CAPTURE
+KAi CLi Vi IC50i FPG0i KIN
+CLCR REF_CLCR POW KOUT
+'
+mod <- mcode("metformin_pkpd", metformin_pkpd)
+
+```
 
