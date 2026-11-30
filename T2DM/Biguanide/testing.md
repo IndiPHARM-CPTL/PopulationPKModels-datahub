@@ -68,7 +68,7 @@ $$
 A_{GUT}(t^+) = A_{GUT}(t^-) + Dose \times F_{REL}
 $$
 
-The administered dose is expressed as metformin base (mg), and plasma metformin concentrations are expressed in ng/mL.
+The metformin dose is in mg, and plasma concentration is in ng/mL.
 
 ## **Population PK Parameters**
 
