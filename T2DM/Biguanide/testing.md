@@ -230,18 +230,16 @@ $$
 
 ## **Model Reconstruction and Simulation**
 
-The Chae PK/PD model was reconstructed based on the reported population PK/PD parameters in NONMEM and R with the mrgsolve package for single-dose and multiple-dose simulations of systemic metformin exposure and glucose-lowering effects.
-
-The model incorporates creatinine clearance as a covariate on CL/F and a three-step signal transduction model to characterize the delayed pharmacodynamic response.
+The Chae PK/PD model was reconstructed based on the reported population PK/PD parameters in NONMEM and R with the mrgsolve package. The model used Crcl as a covariate on CL/F and a 3-step signal transduction PD model for the delayed pharmacodynamic response.
 
 ## **NONMEM Code**
 
-```fortran
+```
 $PROBLEM CHAE METFORMIN POPPKPD MODEL 2012
 
 $INPUT ID TIME AMT DV EVID MDV CMT RATE CLCR
 
-$DATA metformin_chae_nonmem.csv IGNORE=@
+$DATA metformin_chae_nonmem1234.csv IGNORE=@
 
 $SUBROUTINES ADVAN6 TRANS1 TOL=6
 
@@ -274,10 +272,8 @@ V = TVV*EXP(ETA(2))
 
 HILL = TVHILL*EXP(ETA(3))
 
-; PK concentration in ng/mL
 S2 = V/1000
 
-; PD response in percent
 S5 = 1
 
 $DES
@@ -300,10 +296,8 @@ $ERROR
 
 IPRED = F
 
-; Additive PK error
 Y = IPRED + EPS(1)
 
-; Proportional PD error
 IF (CMT.EQ.5) THEN
   Y = IPRED*(1+EPS(2))
 ENDIF
@@ -336,7 +330,6 @@ $SIMULATION (123456) ONLYSIM
 
 $TABLE ID TIME AMT DV EVID MDV CMT
 IPRED CPRED RPD CLCR KA CL V TAU EMAX EC50 HILL
-NOPRINT ONEHEADER NOAPPEND
 FILE=metformin_chae_tab.csv
 ```
 
@@ -350,21 +343,16 @@ The NONMEM implementation uses the following compartment identifiers:
 | 4 | M2 | Second signal transduction compartment |
 | 5 | M3 | Predicted glucose-lowering effect (%) |
 
-The current control stream is intended for simulation using the published parameters. The original sequential PK/PD estimation procedure is not reproduced by this control stream.
-
 ## **R Code**
 
-```r
+```
 library(mrgsolve)
 library(dplyr)
 library(ggplot2)
 
 metformin_pkpd <- '
 $PROB
-- Chae 2012 metformin
-- One-compartment PK model
-- Three-step signal transduction PD model
-- DOI: 10.1111/j.1365-2125.2012.04260.x
+- Chae 2012 metformin; One-compartment PK model
 
 $PARAM @annotated
 KA       : 0.41  : Absorption rate constant (1/h)
@@ -388,13 +376,13 @@ M2   : Second signal transduction compartment (%)
 M3   : Third signal transduction compartment (%)
 
 $OMEGA @labels ETA_CL ETA_V ETA_HILL
-0.084533
-0.047686
-0.001639
+0.084
+0.048
+0.0016
 
 $SIGMA @labels EPS_ADD_PK EPS_PROP_PD
 529
-0.163216
+0.16
 
 $MAIN
 
@@ -448,97 +436,8 @@ CLCR REF_CLCR POW TAU EMAX EC50
 mod <- mcode("metformin_chae_pkpd", metformin_pkpd)
 ```
 
-## **Simulation**
-
-### **Single-Dose Administration**
-
-```r
-dose_single <- ev(
-  amt = 500,
-  cmt = 1
-)
-
-out_single <- mod %>%
-  zero_re() %>%
-  mrgsim(
-    events = dose_single,
-    end = 24,
-    delta = 0.1
-  ) %>%
-  as_tibble()
-```
-
-### **Multiple-Dose Administration**
-
-Metformin 500 mg BID for 14 days, consistent with the regimen investigated in the Monte Carlo simulations described in the original publication.
-
-```r
-dose_multiple <- ev(
-  amt = 500,
-  ii = 12,
-  addl = 27,
-  cmt = 1
-)
-
-out_multiple <- mod %>%
-  zero_re() %>%
-  mrgsim(
-    events = dose_multiple,
-    end = 336,
-    delta = 0.25
-  ) %>%
-  as_tibble()
-```
-
-### **PK Concentration-Time Profile**
-
-```r
-ggplot(out_multiple, aes(time, CP_ngmL)) +
-  geom_line() +
-  labs(
-    title = "Metformin - Chae et al. (2012)",
-    subtitle = "500 mg BID",
-    x = "Time (h)",
-    y = "Plasma metformin concentration (ng/mL)"
-  ) +
-  theme_classic()
-```
-
-### **PD Response-Time Profile**
-
-```r
-ggplot(out_multiple, aes(time, PD_EFFECT)) +
-  geom_line() +
-  labs(
-    title = "Metformin PD - Chae et al. (2012)",
-    subtitle = "500 mg BID",
-    x = "Time (h)",
-    y = "Glucose-lowering effect (%)"
-  ) +
-  theme_classic()
-```
-
 ## **Note**
 
-The pharmacokinetics of metformin were best described by a one-compartment model with first-order absorption and elimination. Creatinine clearance was identified as an influential covariate on CL/F.
 
-The three-step signal transduction model was selected to describe the delayed glucose-lowering effect of metformin.
-
-An apparent inconsistency was identified between the final PK equations and Table 2 of the original publication. The reported equations include an exponential random effect on KA, whereas Table 2 reports IIV for CL/F and V/F but not KA. The current reconstruction prioritizes the parameter estimates and IIV assignments reported in Table 2.
-
-The model was originally developed in healthy male volunteers with normal renal function. Its applicability to patients with T2DM was subsequently explored through Monte Carlo simulations.
-
-The predicted PD response is expressed as a percentage glucose-lowering effect relative to the control condition, rather than an absolute fasting plasma glucose concentration.
-
-Extrapolation to patients with renal impairment, other demographic populations, or alternative dosing regimens requires further evaluation.
-
-## **Model Verification**
-
-- Population PK/PD parameter extraction: Completed.
-- Structural equations: Reconstructed from the original publication.
-- NONMEM execution verification: Pending.
-- R (mrgsolve) execution verification: Pending.
-- Cross-platform verification: Pending.
-- Replication of published concentration-response profiles: Pending.
 
 Updated 11/30/2026, by Merilyn.
