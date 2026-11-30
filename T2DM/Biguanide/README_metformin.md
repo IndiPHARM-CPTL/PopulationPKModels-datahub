@@ -18,7 +18,7 @@ Metformin was a first-line antihyperglycemic drug for T2DM. It primarily reduces
 | **Hong et al. (2008)** | Patients with T2DM | [Hong](./Hong%20et%20al.%202008%20T2DM.md)|
 | **Duong et al. (2013)** | Healthy subjects and patients with T2DM (renal function) | [Duong](./Duong%20et%20al.%202013%20renal) |
 | **Charles et al. (2006)** | Women in late pregnancy | [Charles](./Charles%20et%20al.%202006%20late%20pregnancy) |
-| **Bardin et al. (2012)** | Patients with T2DM with and without obesity | [Bardin](./Bardin%20et%20al.%202012) |
+| **Bardin et al. (2012)** | Patients with T2DM with and without obesity | [Bardin](./Bardin%20et%20al.%202008%20T2DM.md) |
 | **Chae et al. (2012)** | Healthy subjects; PK/PD signal transduction model | [Chae](./Chae%20et%20al.%202012) |
 | **Sinnappah et al. (2020)** | Patients receiving intermittent hemodialysis | [Sinnappah](./Sinnappah%20et%20al.%202020%20intermittent%20haemodialysis) |
 | **Yoon et al. (2013)** | Healthy volunteers (pharmacogenomics) | [Yoon](./Yoon%20et%20al.%202013%20OCT) |
