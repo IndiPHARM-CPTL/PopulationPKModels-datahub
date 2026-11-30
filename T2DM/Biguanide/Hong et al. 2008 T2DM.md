@@ -203,6 +203,118 @@ This model only describes the PK portion of the original publication. The best-f
 The PK/PD part is attached below.
 
 ## **PK/PD model**
+## **Population PK/PD Model**
+
+The simultaneous PK/PD model was reconstructed using the population parameter estimates reported in Table III of Hong et al. (2008) to characterize the relationship between systemic metformin exposure and fasting plasma glucose (FPG).
+
+### **Structural Model**
+
+- PK: One-compartment model with first-order absorption and first-order elimination.
+- PD: Indirect response model describing the inhibition of glucose production by metformin.
+- Response biomarker: Fasting plasma glucose (FPG).
+
+### **Model Equations**
+
+$$
+\frac{dA_{GUT}}{dt} = -K_a A_{GUT}
+$$
+
+$$
+\frac{dA_{CENT}}{dt} =
+K_a A_{GUT} - \frac{CL}{V}A_{CENT}
+$$
+
+$$
+C_p = \frac{1000 \times A_{CENT}}{V}
+$$
+
+$$
+\frac{dFPG}{dt} =
+K_{in}\left(1-\frac{C_p}{IC_{50}+C_p}\right)
+-K_{out}FPG
+$$
+
+At baseline:
+
+$$
+K_{in}=K_{out}\times FPG_0
+$$
+
+$$
+FPG(0)=FPG_0
+$$
+
+Plasma metformin concentrations are expressed in ng/mL and fasting plasma glucose concentrations are expressed in mg/dL.
+
+### **Population PK/PD Parameters**
+
+| Parameter | Description | Estimate | Unit | RSE (%) | IIV (CV%) |
+|---|---|---:|---|---:|---:|
+| KA | Absorption rate constant | 2.15 | h⁻¹ | 20.8 | 57.6 |
+| CL/F | Apparent clearance | 79.0 | L/h | 6.8 | 23.0 |
+| V/F | Apparent volume of distribution | 648 | L | 13.8 | 42.7 |
+| POW | Power coefficient of CLCR on CL/F | 0.822 | — | 21.4 | — |
+| REF_CLCR | Reference creatinine clearance | 80 | mL/min | — | — |
+| FPG0 | Baseline fasting plasma glucose | 241 | mg/dL | 4.6 | 16.9 |
+| KOUT | Rate constant of glucose utilization | 0.8 | h⁻¹ | Fixed | — |
+| IC50 | Inhibitory concentration of metformin | 4230 | ng/mL | 31.0 | 69.4 |
+
+### **Covariates**
+
+| Covariate | Associated PK Parameter | Relationship |
+|---|---|---|
+| Creatinine clearance (CLCR) | CL/F | Power function |
+
+Individual apparent clearance calculation:
+
+$$
+(CL/F)_i = 79.0 \times
+\left(\frac{CLCR_i}{80}\right)^{0.822}
+\times e^{\eta_{CL}}
+$$
+
+### **Interindividual Variability (IIV)**
+
+The reported IIV values were converted from CV (%) to variance (ω²), assuming lognormally distributed individual parameters.
+
+$$
+\omega^2=\ln\left(1+\left(\frac{CV}{100}\right)^2\right)
+$$
+
+| Parameter | IIV (CV%) | IIV RSE (%) | Variance (ω²) |
+|---|---:|---:|---:|
+| KA | 57.6 | 50.3 | 0.286513 |
+| CL/F | 23.0 | 60.3 | 0.051548 |
+| V/F | 42.7 | 46.9 | 0.167486 |
+| IC50 | 69.4 | 89.0 | 0.393147 |
+| FPG0 | 16.9 | 18.8 | 0.028161 |
+
+### **Residual Unexplained Variability (RUV)**
+
+An additive residual error model was implemented for PK, and a proportional residual error model was implemented for PD.
+
+| Component | Error Model | Estimate | Unit | RSE (%) | Variance (σ²) |
+|---|---|---:|---|---:|---:|
+| PK | Additive | 209 | ng/mL | 16.3 | 43681 |
+| PD | Proportional | 6.12 | % | 15.4 | 0.00374544 |
+
+$$
+C_{obs}=C_{pred}+\epsilon_{PK}
+$$
+
+$$
+FPG_{obs}=FPG_{pred}(1+\epsilon_{PD})
+$$
+
+### **Model Reconstruction and Simulation**
+
+The simultaneous PK/PD model was reconstructed in NONMEM and R (mrgsolve) to support simulations of systemic metformin exposure and fasting plasma glucose response following single-dose and multiple-dose administration.
+
+
+
+
+
+
 
 ```r
 
