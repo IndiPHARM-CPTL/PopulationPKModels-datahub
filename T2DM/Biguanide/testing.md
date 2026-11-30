@@ -10,13 +10,12 @@
 
 ## **Original Publication**
 
+```
 Chae JW, Baek IH, Lee BY, Cho SK, Kwon KI.
 Population PK/PD analysis of metformin using the signal transduction model.
 Br J Clin Pharmacol. 2012;74(5):815–823.
-
 DOI: [10.1111/j.1365-2125.2012.04260.x](https://doi.org/10.1111/j.1365-2125.2012.04260.x)
-
-[Full Text](https://pmc.ncbi.nlm.nih.gov/articles/PMC3495146/)
+```
 
 ## **Citation**
 
@@ -24,10 +23,11 @@ If you use this model or its simulation outputs in academic or research work, pl
 
 ### **IndiPHARM Model Repository**
 
+```
 Xie, M. H., Lacroix, M., Rodda, R., Lyashchenko, A. K., & Cremers, S. (2026).
 *PopulationPKModels-datahub (IndiPHARM)* (Version 0.1.0) [Computer software].
-
 [GitHub Repository](https://github.com/IndiPHARM-CPTL/PopulationPKModels-datahub)
+```
 
 ## **Study Population**
 
@@ -45,19 +45,16 @@ Xie, M. H., Lacroix, M., Rodda, R., Lyashchenko, A. K., & Cremers, S. (2026).
 | Study Characteristics | Description |
 |---|---|
 | Dose | 500 mg |
-| Route of administration | Oral |
+| Administration route | Oral |
 | Number of PK observations | 504 |
 | Number of PD observations | 504 |
 | Total observations | 1008 |
-| Original modeling software | NONMEM VI |
-| Modeling approach | Sequential PK/PD analysis |
-| Bootstrap resampling | 1000 |
 
 ## **Structural Model**
 
 - PK: One-compartment model; first-order absorption and elimination.
 - PD: Three-step signal transduction model with a sigmoidal Emax function.
-- Biomarker: Percentage glucose-lowering effect relative to the control condition.
+- Biomarker: % glucose-lowering effect in relation to the control.
 - Covariate: Creatinine clearance (CLCR) on CL/F.
 
 ## **Model Equations**
@@ -77,11 +74,11 @@ $$
 C_p = \frac{1000 \times A_{CENT}}{V}
 $$
 
-The administered dose is expressed in mg, and plasma metformin concentration is expressed in ng/mL.
+The dose is in mg, and metformin plasma concentration is in ng/mL.
 
-### **Pharmacodynamic Model**
+### **PD Model**
 
-The systemic metformin concentration drives a sigmoidal Emax function, followed by three sequential signal transduction compartments.
+The systemic metformin concentration drives a sigmoidal Emax function, followed by 3 signal transduction compartments.
 
 Drug stimulation function:
 
@@ -108,7 +105,7 @@ $$
 \frac{M_2-M_3}{\tau}
 $$
 
-Predicted pharmacodynamic response:
+Predicted PD:
 
 $$
 R = M_3
@@ -145,7 +142,7 @@ The population PK/PD parameters were reconstructed from Table 2 of Chae et al. (
 | EC50 | Half-maximal stimulation concentration | 3680 | ng/mL | 3.89 |
 | HILL | Hill coefficient | 0.55 | — | 9.05 |
 
-The reported EC50 of 3.68 µg/mL was converted to 3680 ng/mL for consistency with the plasma concentration units used in the IndiPHARM database.
+The reported EC50 of 3.68 µg/mL was converted to 3680 ng/mL for consistency of the IndiPHARM database.
 
 ## **Covariates**
 
@@ -178,8 +175,6 @@ $$
 
 IIV was implemented using exponential random effects.
 
-The reported IIV values were converted from CV (%) to variance (ω²), assuming lognormal parameter distributions.
-
 $$
 \omega^2 =
 \ln\left(1+\left(\frac{CV}{100}\right)^2\right)
@@ -191,16 +186,16 @@ $$
 | V/F | 22.1 | 0.047686 |
 | HILL | 4.05 | 0.001639 |
 
-No IIV estimates were reported in Table 2 for KA, TAU, EMAX, or EC50.
+No IIV estimates were reported for KA, TAU, EMAX, or EC50.
 
-A diagonal OMEGA matrix was assumed in this reconstruction.
+A diagonal OMEGA matrix was assumed.
 
 $$
 \Omega =
 \begin{bmatrix}
-0.084533 & 0 & 0 \\
-0 & 0.047686 & 0 \\
-0 & 0 & 0.001639
+0.085 & 0 & 0 \\
+0 & 0.048 & 0 \\
+0 & 0 & 0.0016
 \end{bmatrix}
 $$
 
@@ -211,7 +206,7 @@ An additive residual error model was implemented for PK, and a proportional resi
 | Component | Error Model | Estimate | Unit | RSE (%) | Variance (σ²) |
 |---|---|---:|---|---:|---:|
 | PK | Additive | 23.0 | ng/mL | 11.7 | 529 |
-| PD | Proportional | 40.4 | % | 1.52 | 0.163216 |
+| PD | Proportional | 40.4 | % | 1.52 | 0.16 |
 
 ### **PK Residual Error**
 
@@ -230,7 +225,7 @@ R_{obs} = R_{pred}(1+\epsilon_{PD})
 $$
 
 $$
-\epsilon_{PD} \sim N(0,0.163216)
+\epsilon_{PD} \sim N(0,0.16)
 $$
 
 ## **Model Reconstruction and Simulation**
