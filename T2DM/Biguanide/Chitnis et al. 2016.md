@@ -4,7 +4,7 @@
 
 **Model type:** PopPK model
 
-**Patient population:** Healthy volunteers (n = 336) from several trials 
+**Patient population:** Healthy volunteers (n = 336) from eight bioequivalence studies 
 
 **Model implementation:** R (mrgsolve), NONMEM
 
@@ -46,15 +46,10 @@ Xie, M. H., Lacroix, M., Rodda, R., Lyashchenko, A. K., & Cremers, S. (2026).
 | Black | 19 (5.65) |
 | Others | 2 (0.595) |
 
-Data were pooled from eight bioequivalence studies comparing
-metformin/vildagliptin fixed-dose combination products with
-country-sourced immediate-release metformin tablets.
-
 ## **Structural Model**
 
 - Two-compartment model: first-order absorption and elimination.
-- Body weight as a covariate on CL/F and V2/F.
-- Age as a covariate on V2/F.
+- Covariate: BW as a covariate on CL/F and V2/F; age as a covariate on V2/F.
 
 ## **Model Equations**
 
@@ -70,7 +65,7 @@ K_a A_{GUT}
 +\frac{Q}{V_3}A_{PERI}
 ```
 
-```math
+```
 \frac{dA_{PERI}}{dt} =
 \frac{Q}{V_2}A_{CENT}
 -\frac{Q}{V_3}A_{PERI}
