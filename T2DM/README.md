@@ -101,10 +101,10 @@ If you use models or data from this repository in academic work, please cite the
 
 **Clinical Pharmacology and Toxicology Laboratory (CPTL@cumc.columbia.edu)**
 
-**Columbia University Irving Medical Center**  
+**Dept of Pathology and Cell Biology, Columbia University Irving Medical Center, New York, NY**  
 
 ---
 
-## Disclaimer
+## Acknowledgments
 
-The models in this repository are reconstructions of published pharmacokinetic models and are provided for research purposes only. 
+Funding: This study was supported by the Advanced Research Projects Agency for Health (ARPA-H; Grant D24AC00345) through the IndiPHARM initiative.​ We gratefully acknowledge all members of the IndiPHARM Consortium for their support.​ 
