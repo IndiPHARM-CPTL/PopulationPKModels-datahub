@@ -91,11 +91,6 @@ If you use a model from this repository in research, please cite:
 Xie, M. H., Lacroix, M., Rodda, R., Lyashchenko, A. K., & Cremers, S. (2026). PopulationPKModels-datahub (IndiPHARM) (Version 0.1.0) [Computer software]. https://github.com/IndiPHARM-CPTL/PopulationPKModels-datahub
 ```
 
-### ⚠️ Disclaimer
-
-This repository is intended for academic use only. It is not intended for clinical decision-making.
-
-
 ### About IndiPHARM-CPTL
 
 🌐 IndiPHARM 
