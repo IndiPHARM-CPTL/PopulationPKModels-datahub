@@ -4,7 +4,7 @@
 
 **Model type:** Maternal–fetal PopPK model - late pregnancy
 
-**Patient population:** Women with gestational diabetes or T2DM
+**Patient population:** Gestational diabetes or T2DM
 
 **Model implementation:** R (mrgsolve), NONMEM
 
@@ -30,19 +30,36 @@ Xie, M. H., Lacroix, M., Rodda, R., Lyashchenko, A. K., & Cremers, S. (2026).
 
 ## **Study Population**
 
+## **Study Population**
+
+### **Patient Baseline Characteristics**
+
+| Maternal Characteristics | Value |
+|---|---|
+| Number of patients | 27 |
+| Number of pregnancies | 29 |
+| Both maternal and cord samples | 8 |
+| Maternal samples only | 4 |
+| Cord samples only | 17 |
+| Age (years) | 32 (26–43) |
+| Body weight (kg) | 88 (50–150) |
+| Daily metformin dose (mg/day) | 2000 (1000–3000) |
+| Number of maternal plasma samples | 28 |
+| Number of samples per patient | 2 (1–7) |
+| Sampling time after last maternal dose (h) | 8.1 (0.25–41.2) |
+| Maternal plasma concentration (mg/L) | 1.2 (0.1–2.9) |
+
+### **Neonatal Characteristics**
+
 | Baseline Characteristics | Value |
 |---|---|
-| Patient population | Women with gestational diabetes or T2DM |
-| Pregnancy stage | Third trimester |
-| Pregnancies with maternal PK sampling | 12 |
-| History of PCOS | 5 patients |
-| Maternal plasma concentration (mg/L) | 1.2 (0.1–2.9) |
-| Umbilical cord plasma concentration (mg/L) | 0.81 (0.1–2.6) |
-| Bioanalytical method | HPLC |
-| Original modeling software | NONMEM |
-| Estimation method | FOCE with interaction |
+| Sex (male/female) | 6:15 |
+| Birth weight (kg) | 3.39 (2.53–4.48) |
+| Maternal metformin dose (mg/day) | 2000 (1000–3000) |
+| Number of cord plasma samples | 21 |
+| Cord blood sampling time after last maternal dose (h) | 13.4 (2.5–41.4) |
+| Cord plasma concentration (mg/L) | 0.8 (0.1–2.6) |
 
-Concentration values are presented as mean (range).
 
 ## **Structural Model**
 
@@ -50,10 +67,8 @@ Concentration values are presented as mean (range).
 - Maternal dosing compartment (GUT).
 - Maternal central compartment (MAT).
 - Fetal distribution compartment (FET).
-- First-order equilibration between maternal and fetal compartments.
-- Maternal oral bioavailability fixed at 0.5.
-- Maternal–fetal partition coefficient (PMF).
-- Allometric scaling of maternal CL and V2 using maternal body weight.
+- First-order equilibration between MAT and FET.
+- Maternal oral bioavailability fixed at 0.5; Maternal–fetal partition coefficient (PMF).
 
 ## **Model Equations**
 
