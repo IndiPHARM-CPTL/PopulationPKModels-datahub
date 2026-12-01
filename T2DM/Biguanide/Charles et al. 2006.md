@@ -2,19 +2,19 @@
 
 **Drug class:** Biguanide
 
-**Model type:** Maternal–fetal PopPK model
+**Model type:** Maternal–fetal PopPK model - late pregnancy
 
-**Patient population:** Women with gestational diabetes or T2DM during late pregnancy
+**Patient population:** Women with gestational diabetes or T2DM
 
 **Model implementation:** R (mrgsolve), NONMEM
 
 ## **Original Publication**
 
+```
 Charles B, Norris R, Xiao X, Hague W.
 Population pharmacokinetics of metformin in late pregnancy.
-Ther Drug Monit. 2006;28(1):67–72.
-
-DOI: [10.1097/01.ftd.0000184161.52573.0e](https://doi.org/10.1097/01.ftd.0000184161.52573.0e)
+Ther Drug Monit. 2006;28(1):67–72. DOI: [10.1097/01.ftd.0000184161.52573.0e](https://doi.org/10.1097/01.ftd.0000184161.52573.0e)
+```
 
 ## **Citation**
 
@@ -22,10 +22,11 @@ If you use this model or its simulation outputs in academic or research work, pl
 
 ### **IndiPHARM Model Repository**
 
+```
 Xie, M. H., Lacroix, M., Rodda, R., Lyashchenko, A. K., & Cremers, S. (2026).
 *PopulationPKModels-datahub (IndiPHARM)* (Version 0.1.0) [Computer software].
-
 [GitHub Repository](https://github.com/IndiPHARM-CPTL/PopulationPKModels-datahub)
+```
 
 ## **Study Population**
 
