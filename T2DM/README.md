@@ -4,7 +4,7 @@ This page directs PK modeling resources for medications commonly used in the man
 
 > **Repository:** PopulationPKModels-datahub  
 > **Therapeutic area:** Type 2 Diabetes Mellitus  
-> **Modeling framework:** Population pharmacokinetics / pharmacokinetic-pharmacodynamic modeling
+> **Models:** PopPK/PK-PD
 
 ---
 
