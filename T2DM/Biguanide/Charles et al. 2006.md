@@ -200,8 +200,6 @@ $$
 Q_i = V_{3,i} \times K_{EQ}
 $$
 
-The partition coefficient was applied to the predicted fetal concentration rather than directly to the intercompartmental transfer rates, consistent with Appendix 2 of the original publication.
-
 ## **Derived PK Parameters**
 
 | Parameter | Description | Value reported in publication | Unit |
