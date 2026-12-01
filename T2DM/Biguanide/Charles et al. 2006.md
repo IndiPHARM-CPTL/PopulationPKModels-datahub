@@ -209,7 +209,6 @@ $$
 | Q | Intercompartmental clearance | 90.7 | L/h |
 | V3 | Fetal compartment volume | 10.9 | L |
 
-For a typical 70 kg patient, the reconstructed model gives:
 
 $$
 V_3 = 190 \times \frac{4}{70}
@@ -229,11 +228,7 @@ $$
 
 This expression does not represent the exact terminal half-life of the complete two-compartment model.
 
-## **Interindividual Variability (IIV)**
-
-IIV was implemented using exponential random effects.
-
-The reported CV (%) values were converted to variances assuming lognormally distributed individual parameters.
+## **IIV**
 
 $$
 \omega^2 =
