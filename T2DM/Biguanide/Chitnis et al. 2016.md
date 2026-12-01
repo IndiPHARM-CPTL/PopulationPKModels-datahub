@@ -187,7 +187,7 @@ Proportional residual error variance:
 
 ## **NONMEM Code**
 
-```NONMEM
+```
 $PROBLEM CHITNIS METFORMIN POPPK MODEL 2016
 
 $INPUT ID TIME AMT DV EVID MDV CMT RATE WT AGE
@@ -208,29 +208,22 @@ POWWTCL = THETA(6)
 POWWTV2 = THETA(7)
 POWAGE  = THETA(8)
 
-; Provisional reference covariate values
 REFWT  = 64.7
 REFAGE = 25
 
 KA = TVKA*EXP(ETA(3))
-
 CL = TVCL*(WT/REFWT)**POWWTCL*EXP(ETA(1))
-
 V2 = TVV2*(WT/REFWT)**POWWTV2
 V2 = V2*(AGE/REFAGE)**POWAGE*EXP(ETA(2))
-
 Q = TVQ*EXP(ETA(4))
-
 V3 = TVV3*EXP(ETA(5))
 
-; Plasma concentration in ng/mL
 S2 = V2/1000
 
 $ERROR
 
 IPRED = F
 
-; Provisional combined residual error model
 Y = IPRED*(1+EPS(2))+EPS(1)
 
 IRES = DV-IPRED
@@ -246,32 +239,27 @@ $THETA
 -0.2         ; AGE exponent on V2
 
 $OMEGA
-0.049385     ; ETA_CL
-0.079152     ; ETA_V2
-0.180674     ; ETA_KA
-0.207339     ; ETA_Q
-0.446287     ; ETA_V3
+0.049     ; ETA_CL
+0.079     ; ETA_V2
+0.18     ; ETA_KA
+0.21     ; ETA_Q
+0.45     ; ETA_V3
 
 $SIGMA
 1288.81      ; Provisional additive variance
-0.00128881   ; Provisional proportional variance
+0.0013       ; Provisional proportional variance
 
 $SIMULATION (123456) ONLYSIM
 
 $TABLE ID TIME AMT DV EVID MDV CMT
 IPRED WT AGE KA CL V2 Q V3
-NOPRINT ONEHEADER NOAPPEND
+
 FILE=metformin_chitnis_tab.csv
 ```
 
-The NONMEM control stream is configured for simulation using
-the published parameter estimates. IPRED should be used for
-systemic exposure simulations until the residual error
-parameterization has been verified.
-
 ## **R Code**
 
-```r
+```
 library(mrgsolve)
 library(dplyr)
 library(ggplot2)
