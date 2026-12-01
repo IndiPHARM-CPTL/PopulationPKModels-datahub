@@ -46,16 +46,16 @@ Xie, M. H., Lacroix, M., Rodda, R., Lyashchenko, A. K., & Cremers, S. (2026).
 |---|---|
 | Dose | 500 mg |
 | Administration route | Oral |
-| Number of PK observations | 504 |
-| Number of PD observations | 504 |
+| PK observations | 504 |
+| PD observations | 504 |
 | Total observations | 1008 |
 
 ## **Structural Model**
 
 - PK: One-compartment model; first-order absorption and elimination.
-- PD: Three-step signal transduction model with a sigmoidal Emax function.
-- Biomarker: % glucose-lowering effect in relation to the control.
-- Covariate: Creatinine clearance (CLCR) on CL/F.
+- PD: Signal transduction model with sigmoidal Emax function.
+- Biomarker: % glucose-lowering.
+- Covariate: CrCl on CL/F.
 
 ## **Model Equations**
 
@@ -77,8 +77,6 @@ $$
 The dose is in mg, and metformin plasma concentration is in ng/mL.
 
 ### **PD Model**
-
-The systemic metformin concentration drives a sigmoidal Emax function, followed by 3 signal transduction compartments.
 
 Drug stimulation function:
 
@@ -111,13 +109,13 @@ $$
 R = M_3
 $$
 
-Initial conditions in the absence of metformin:
+Initial conditions without metformin:
 
 $$
 M_1(0)=M_2(0)=M_3(0)=0
 $$
 
-The PD response represents the percentage glucose-lowering effect.
+PD: % glucose-lowering effect.
 
 ## **Population PK/PD Parameters**
 
@@ -159,7 +157,7 @@ $$
 \times e^{\eta_{CL}}
 $$
 
-Individual volume of distribution calculation:
+Individual Vd calculation:
 
 $$
 (V/F)_i = 113 \times e^{\eta_V}
@@ -171,7 +169,7 @@ $$
 \gamma_i = 0.55 \times e^{\eta_{\gamma}}
 $$
 
-## **Interindividual Variability (IIV)**
+## **IIV**
 
 IIV was implemented using exponential random effects.
 
@@ -188,7 +186,7 @@ $$
 
 No IIV estimates were reported for KA, TAU, EMAX, or EC50.
 
-A diagonal OMEGA matrix was assumed.
+Diagonal OMEGA matrix.
 
 $$
 \Omega =
@@ -199,9 +197,9 @@ $$
 \end{bmatrix}
 $$
 
-## **Residual Unexplained Variability (RUV)**
+## **RUV**
 
-An additive residual error model was implemented for PK, and a proportional residual error model was implemented for PD.
+An additive residual error model was for PK, and a proportional residual error model was for PD.
 
 | Component | Error Model | Estimate | Unit | RSE (%) | Variance (σ²) |
 |---|---|---:|---|---:|---:|
@@ -424,7 +422,7 @@ mod <- mcode("metformin_chae_pkpd", metformin_pkpd)
 ```
 
 ## **Note**
-
+One limitation in this study was that the PK/PD samples were limited on healthy Korean males. 
 
 
 Updated 11/30/2026, by Merilyn.
