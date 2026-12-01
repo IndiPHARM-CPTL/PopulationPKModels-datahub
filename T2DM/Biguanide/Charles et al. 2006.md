@@ -109,11 +109,11 @@ C_{FET} =
 \times PMF
 $$
 
-The metformin dose is expressed in mg, and maternal and fetal plasma concentrations are expressed in ng/mL.
+The metformin dose is in mg, and maternal and fetal plasma concentrations are in ng/mL.
 
 ## **Population PK Parameters**
 
-The final population PK parameters were reconstructed from Table 2 of Charles et al. (2006).
+The final population PK parameters were reconstructed from Table 2 of Charles et al., 2006.
 
 | Parameter | Description | Estimate | Unit |
 |---|---|---:|---|
@@ -200,13 +200,9 @@ Q = 10.857 \times 8.318
 = 90.31 \text{ L/h}
 $$
 
-The individual maternal elimination half-life proxy was calculated as:
-
 $$
 t_{1/2,i} = \frac{\ln(2)V_{2,i}}{CL_i}
 $$
-
-This expression does not represent the exact terminal half-life of the complete two-compartment model.
 
 ## **IIV**
 
