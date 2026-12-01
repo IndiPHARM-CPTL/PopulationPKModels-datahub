@@ -128,19 +128,15 @@ The final population PK parameters were reconstructed from Table 2 of Charles et
 | POW_V | Body weight exponent on V2 | 1 | — |
 | WT_FET | Assumed fetal and amniotic fluid weight equivalent | 4 | kg |
 
-KA, TEQ, and F1 were fixed during model development.
-
-Unlike models estimating apparent clearance (CL/F) and apparent volume of distribution (V/F), this model explicitly incorporates a fixed oral bioavailability.
+KA, TEQ, and F1 are fixed.
 
 ## **Covariates**
 
-| Covariate | Associated PK Parameter | Relationship |
+| Covariate | Associated PK Parameter |
 |---|---|---|
-| Maternal body weight (WT) | CL | Allometric |
-| Maternal body weight (WT) | V2 | Linear |
-| Maternal body weight (WT) | V3 | Derived from V2 and WT |
-
-Individual maternal clearance calculation:
+| Maternal body weight (WT) | CL |
+| Maternal body weight (WT) | V2 |
+| Maternal body weight (WT) | V3 |
 
 $$
 CL_i =
@@ -149,8 +145,6 @@ CL_i =
 \times e^{\eta_{CL}}
 $$
 
-Individual maternal volume of distribution calculation:
-
 $$
 V_{2,i} =
 190 \times
@@ -158,29 +152,19 @@ V_{2,i} =
 \times e^{\eta_{V2}}
 $$
 
-Individual maternal–fetal partition coefficient:
-
 $$
 PMF_i = 1.07 \times e^{\eta_{PMF}}
 $$
 
-Maternal body weight scaling was incorporated a priori. Neither maternal age nor additional body weight effects were identified as significant predictors of PK in the original analysis.
-
 ## **Maternal–Fetal Drug Transfer**
-
-The maternal–fetal equilibration rate constant was calculated from the fixed equilibration half-life:
 
 $$
 K_{EQ} = \frac{\ln(2)}{T_{EQ}}
 $$
 
-The equilibration half-life was converted from minutes to hours:
-
 $$
 T_{EQ} = \frac{5}{60} \text{ h}
 $$
-
-Therefore:
 
 $$
 K_{EQ} =
@@ -188,13 +172,9 @@ K_{EQ} =
 = 8.318 \text{ h}^{-1}
 $$
 
-Fetal compartment volume:
-
 $$
 V_{3,i} = V_{2,i} \times \frac{4}{WT_i}
 $$
-
-Intercompartmental clearance:
 
 $$
 Q_i = V_{3,i} \times K_{EQ}
@@ -202,10 +182,10 @@ $$
 
 ## **Derived PK Parameters**
 
-| Parameter | Description | Value reported in publication | Unit |
+| Parameter | Description | Reported in publication | Unit |
 |---|---|---:|---|
 | t1/2 | Maternal elimination half-life | 5.1 | h |
-| KEQ | Maternal–fetal equilibration rate constant | 0.139 | min⁻¹ (corrected unit) |
+| KEQ | Maternal–fetal equilibration rate constant | 0.139 | min⁻¹ |
 | Q | Intercompartmental clearance | 90.7 | L/h |
 | V3 | Fetal compartment volume | 10.9 | L |
 
@@ -245,16 +225,15 @@ No IIV was estimated for KA, TEQ, or F1.
 
 ### **Correlation between CL and V2**
 
-The correlation coefficient between ETA_CL and ETA_V2 was reported as 0.55.
-
 $$
-\rho_{CL,V2} = 0.55
+\rho_{CL,V2} = 0.55 (reported)
 $$
 
 Covariance calculation:
 
+
 $$
-Cov(\eta_{CL},\eta_{V2})
+Cov(\eta_{CL}, \eta_{V2})
 =
 0.55 \times
 \sqrt{0.028822}
