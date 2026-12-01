@@ -26,4 +26,48 @@ Metformin was a first-line antihyperglycemic drug for T2DM. It primarily reduces
 | **Timmins et al. (2005)** | Extended-release metformin formulation (ER/XR) | [Timmins](./Timmins%20et%20al.%20ER_XR%20formulation) |
 
 
+---
 
+## Intended Use
+
+This repository is designed as a **research and pharmacometric resource** for:
+
+- Population PK model reconstruction
+- Model comparison for selected drugs such as metformin
+- PK modeling and simulation
+- MIPD (Model-informed precision dosing)-related research
+- TDM (therapeutic drug monitoring) research and future patient care
+
+The repository is intended for **research and educational purposes** and should not be used as prescribing information or independent clinical decision-making.
+
+---
+
+## Contributing
+
+We welcome contributions, comments, and constructive critiques that could help improve our database.
+
+---
+
+## Citation
+
+If you use models or data from this repository in academic work, please cite the original publication in addition to citing this repository.
+
+---
+
+## Authors
+
+**Merilyn H. Xie  (mhx2000@cumc.columbia.edu)**  
+**Mathilde Lacroix**  
+**Ramesh Rodda**  
+**Alex K. Lyashchenko**  
+**Serge Cremers**
+
+**Clinical Pharmacology and Toxicology Laboratory (CPTL@cumc.columbia.edu)**
+
+**Columbia University Irving Medical Center**  
+
+---
+
+## Disclaimer
+
+The models in this repository are reconstructions of published pharmacokinetic models and are provided for research purposes only. 
