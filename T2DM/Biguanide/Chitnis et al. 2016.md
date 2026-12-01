@@ -246,14 +246,12 @@ $OMEGA
 0.45     ; ETA_V3
 
 $SIGMA
-1288.81      ; Provisional additive variance
-0.0013       ; Provisional proportional variance
+1288.81      ; additive 
+0.0013       ; proportional
 
 $SIMULATION (123456) ONLYSIM
 
-$TABLE ID TIME AMT DV EVID MDV CMT
-IPRED WT AGE KA CL V2 Q V3
-
+$TABLE ID TIME AMT DV EVID MDV CMT IPRED WT AGE KA CL V2 Q V3
 FILE=metformin_chitnis_tab.csv
 ```
 
@@ -266,9 +264,7 @@ library(ggplot2)
 
 metformin_pk <- '
 $PROB
-- Chitnis 2016 metformin
-- Two-compartment population PK model
-- DOI: 10.1002/cpdd.191
+- Chitnis model 2016 
 
 $PARAM @annotated
 KA       : 0.636 : Absorption rate constant (1/h)
@@ -293,11 +289,11 @@ CENT : Central compartment (mg)
 PERI : Peripheral compartment (mg)
 
 $OMEGA @labels ETA_CL ETA_V2 ETA_KA ETA_Q ETA_V3
-0.049385
-0.079152
-0.180674
-0.207339
-0.446287
+0.049
+0.079
+0.181
+0.207
+0.446
 
 $SIGMA @labels EPS_ADD EPS_PROP
 1288.81
@@ -335,40 +331,16 @@ dxdt_PERI = (Qi/V2i) * CENT
 $TABLE
 
 capture CP_ngmL = 1000.0 * CENT/V2i;
-
 capture IPRED = CP_ngmL;
-
-// Provisional combined residual error model
 capture DV = IPRED * (1.0 + EPS_PROP) + EPS_ADD;
 
 $CAPTURE
-KAi CLi V2i Qi V3i WT AGE
-REF_WT REF_AGE POW_WT_CL POW_WT_V2 POW_AGE
+KAi CLi V2i Qi V3i WT AGE CP_ngmL IPRED DV
 '
-
 mod <- mcode("metformin_chitnis_pk", metformin_pk)
 ```
 
 ## **Note**
-
-The original population PK model was developed using pooled
-data from eight bioequivalence studies involving 336 healthy
-volunteers.
-
-The study found no clinically relevant influence of
-country-sourced metformin formulations or race/ethnicity
-on metformin pharmacokinetics.
-
-The model was primarily developed to evaluate bioequivalence
-rather than individualized systemic metformin exposure in
-patients with T2DM.
-
-The current reconstruction uses the final population parameter
-estimates reported in Table 4. The reference covariate values,
-functional forms of covariate relationships, IIV conversion
-convention, residual error parameterization, and original dose
-convention require further verification.
-
 
 
 
