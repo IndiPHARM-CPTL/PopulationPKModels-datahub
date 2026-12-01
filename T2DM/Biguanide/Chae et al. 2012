@@ -1,1 +1,429 @@
+# **Metformin – Chae et al. (2012)**
+
+**Drug class:** Biguanide
+
+**Model type:** PopPK/PD model (signal transduction model)
+
+**Patient population:** Healthy male volunteers (n = 42)
+
+**Model implementation:** R (mrgsolve), NONMEM
+
+## **Original Publication**
+
+```
+Chae JW, Baek IH, Lee BY, Cho SK, Kwon KI.
+Population PK/PD analysis of metformin using the signal transduction model.
+Br J Clin Pharmacol. 2012;74(5):815–823.
+DOI: [10.1111/j.1365-2125.2012.04260.x](https://doi.org/10.1111/j.1365-2125.2012.04260.x)
+```
+
+## **Citation**
+
+If you use this model or its simulation outputs in academic or research work, please cite both the original publication and the IndiPHARM model repository.
+
+### **IndiPHARM Model Repository**
+
+```
+Xie, M. H., Lacroix, M., Rodda, R., Lyashchenko, A. K., & Cremers, S. (2026).
+*PopulationPKModels-datahub (IndiPHARM)* (Version 0.1.0) [Computer software].
+[GitHub Repository](https://github.com/IndiPHARM-CPTL/PopulationPKModels-datahub)
+```
+
+## **Study Population**
+
+| Baseline Characteristics | Mean (SD) | Median | Range |
+|---|---:|---:|---:|
+| Sample size | 42 males | — | — |
+| Age (years) | 26 (4) | 27 | 21–31 |
+| Body weight (kg) | 69 (8) | 69 | 61–78 |
+| Height (m) | 1.8 (0.1) | 1.7 | 1.6–1.8 |
+| FPG (mg/dL) | 98 (7) | 98 | 92–105 |
+| CrCL (mL/min) | 107 (16) | 106 | 90–123 |
+| Total bilirubin (mg/dL) | 1.1 (0.3) | 1.1 | 0.8–1.6 |
+| Hemoglobin (g/dL) | 16 (0.8) | 16 | 15–17 |
+
+| Study Characteristics | Description |
+|---|---|
+| Dose | 500 mg |
+| Administration route | Oral |
+| PK observations | 504 |
+| PD observations | 504 |
+| Total observations | 1008 |
+
+## **Structural Model**
+
+- PK: One-compartment model; first-order absorption and elimination.
+- PD: Signal transduction model with sigmoidal Emax function.
+- Biomarker: % glucose-lowering.
+- Covariate: CrCl on CL/F.
+
+## **Model Equations**
+
+### **Pharmacokinetic Model**
+
+$$
+\frac{dA_{GUT}}{dt} = -K_a A_{GUT}
+$$
+
+$$
+\frac{dA_{CENT}}{dt} =
+K_a A_{GUT} - \frac{CL}{V}A_{CENT}
+$$
+
+$$
+C_p = \frac{1000 \times A_{CENT}}{V}
+$$
+
+The dose is in mg, and metformin plasma concentration is in ng/mL.
+
+### **PD Model**
+
+Drug stimulation function:
+
+$$
+DR =
+\frac{E_{max}C_p^{\gamma}}
+{EC_{50}^{\gamma}+C_p^{\gamma}}
+$$
+
+Signal transduction compartments:
+
+$$
+\frac{dM_1}{dt} =
+\frac{DR-M_1}{\tau}
+$$
+
+$$
+\frac{dM_2}{dt} =
+\frac{M_1-M_2}{\tau}
+$$
+
+$$
+\frac{dM_3}{dt} =
+\frac{M_2-M_3}{\tau}
+$$
+
+Predicted PD:
+
+$$
+R = M_3
+$$
+
+Initial conditions without metformin:
+
+$$
+M_1(0)=M_2(0)=M_3(0)=0
+$$
+
+PD: % glucose-lowering effect.
+
+## **Population PK/PD Parameters**
+
+The population PK/PD parameters were reconstructed from Table 2 of Chae et al. (2012).
+
+### **Pharmacokinetic Parameters**
+
+| Parameter | Description | Estimate | Unit | RSE (%) |
+|---|---|---:|---|---:|
+| KA | Absorption rate constant | 0.41 | h⁻¹ | 2.43 |
+| CL/F | Apparent clearance | 52.6 | L/h | 4.18 |
+| V/F | Apparent volume of distribution | 113 | L | 56.6 |
+| POW_CLCR | Power coefficient of CLCR on CL/F | 0.782 | — | — |
+| REF_CLCR | Reference creatinine clearance | 106.5 | mL/min | — |
+
+### **Pharmacodynamic Parameters**
+
+| Parameter | Description | Estimate | Unit | RSE (%) |
+|---|---|---:|---|---:|
+| TAU | Mean transit time per compartment | 0.50 | h | 2.97 |
+| EMAX | Maximum stimulation | 19.8 | % | 3.17 |
+| EC50 | Half-maximal stimulation concentration | 3680 | ng/mL | 3.89 |
+| HILL | Hill coefficient | 0.55 | — | 9.05 |
+
+The reported EC50 of 3.68 µg/mL was converted to 3680 ng/mL for consistency of the IndiPHARM database.
+
+## **Covariates**
+
+| Covariate | Associated PK Parameter | Relationship |
+|---|---|---|
+| Creatinine clearance (CLCR) | CL/F | Power |
+
+Individual clearance calculation:
+
+$$
+(CL/F)_i =
+52.6 \times
+\left(\frac{CLCR_i}{106.5}\right)^{0.782}
+\times e^{\eta_{CL}}
+$$
+
+Individual Vd calculation:
+
+$$
+(V/F)_i = 113 \times e^{\eta_V}
+$$
+
+Individual Hill coefficient calculation:
+
+$$
+\gamma_i = 0.55 \times e^{\eta_{\gamma}}
+$$
+
+## **IIV**
+
+IIV was implemented using exponential random effects.
+
+$$
+\omega^2 =
+\ln\left(1+\left(\frac{CV}{100}\right)^2\right)
+$$
+
+| Parameter | IIV (CV%) | Variance (ω²) |
+|---|---:|---:|
+| CL/F | 29.7 | 0.085 |
+| V/F | 22.1 | 0.048 |
+| HILL | 4.05 | 0.0016 |
+
+No IIV estimates were reported for KA, TAU, EMAX, or EC50.
+
+Diagonal OMEGA matrix.
+
+$$
+\Omega =
+\begin{bmatrix}
+0.085 & 0 & 0 \\
+0 & 0.048 & 0 \\
+0 & 0 & 0.0016
+\end{bmatrix}
+$$
+
+## **RUV**
+
+An additive residual error model was for PK, and a proportional residual error model was for PD.
+
+| Component | Error Model | Estimate | Unit | RSE (%) | Variance (σ²) |
+|---|---|---:|---|---:|---:|
+| PK | Additive | 23.0 | ng/mL | 11.7 | 529 |
+| PD | Proportional | 40.4 | % | 1.52 | 0.16 |
+
+### **PK Residual Error**
+
+$$
+C_{obs} = C_{pred} + \epsilon_{PK}
+$$
+
+$$
+\epsilon_{PK} \sim N(0,529)
+$$
+
+### **PD Residual Error**
+
+$$
+R_{obs} = R_{pred}(1+\epsilon_{PD})
+$$
+
+$$
+\epsilon_{PD} \sim N(0,0.16)
+$$
+
+## **Model Reconstruction and Simulation**
+
+The Chae PK/PD model was reconstructed based on the reported population PK/PD parameters in NONMEM and R with the mrgsolve package. The model used Crcl as a covariate on CL/F and a 3-step signal transduction PD model for the delayed pharmacodynamic response.
+
+## **NONMEM Code**
+
+```
+$PROBLEM CHAE METFORMIN POPPKPD MODEL 2012
+
+$INPUT ID TIME AMT DV EVID MDV CMT RATE CLCR
+
+$DATA metformin_chae_nonmem1234.csv IGNORE=@
+
+$SUBROUTINES ADVAN6 TRANS1 TOL=6
+
+$MODEL
+COMP=(GUT,DEFDOSE)
+COMP=(CENT,DEFOBSERVATION)
+COMP=(M1)
+COMP=(M2)
+COMP=(M3)
+
+$PK
+
+TVKA   = THETA(1)
+TVCL   = THETA(2)
+TVV    = THETA(3)
+POW    = THETA(4)
+
+TAU    = THETA(5)
+EMAX   = THETA(6)
+EC50   = THETA(7)
+TVHILL = THETA(8)
+
+REFCLCR = 106.5
+
+KA = TVKA
+
+CL = TVCL*(CLCR/REFCLCR)**POW*EXP(ETA(1))
+
+V = TVV*EXP(ETA(2))
+
+HILL = TVHILL*EXP(ETA(3))
+
+S2 = V/1000
+
+S5 = 1
+
+$DES
+
+CP = MAX(0,1000*A(2)/V)
+
+DR = EMAX*CP**HILL/(EC50**HILL+CP**HILL)
+
+DADT(1) = -KA*A(1)
+
+DADT(2) = KA*A(1)-(CL/V)*A(2)
+
+DADT(3) = (DR-A(3))/TAU
+
+DADT(4) = (A(3)-A(4))/TAU
+
+DADT(5) = (A(4)-A(5))/TAU
+
+$ERROR
+
+IPRED = F
+
+Y = IPRED + EPS(1)
+
+IF (CMT.EQ.5) THEN
+  Y = IPRED*(1+EPS(2))
+ENDIF
+
+IRES = DV-IPRED
+
+CPRED = 1000*A(2)/V
+RPD = A(5)
+
+$THETA
+(0, 0.41)     ; KA (1/h)
+(0, 52.6)     ; CL/F (L/h)
+(0, 113)      ; V/F (L)
+(0, 0.782)    ; CLCR power coefficient
+(0, 0.50)     ; TAU (h)
+(0, 19.8)     ; EMAX (%)
+(0, 3680)     ; EC50 (ng/mL)
+(0, 0.55)     ; HILL
+
+$OMEGA
+0.084      ; ETA_CL
+0.047      ; ETA_V
+0.0016     ; ETA_HILL
+
+$SIGMA
+529           ; Additive PK error variance
+0.16          ; Proportional PD error variance
+
+$SIMULATION (123456) ONLYSIM
+
+$TABLE ID TIME AMT DV EVID MDV CMT IPRED CPRED FILE=metformin_chae_tab.csv
+```
+
+## **R Code**
+
+```
+library(mrgsolve)
+library(dplyr)
+library(ggplot2)
+
+metformin_pkpd <- '
+$PROB
+- Chae 2012 metformin; One-compartment PK model
+
+$PARAM @annotated
+KA       : 0.41  : Absorption rate constant (1/h)
+CL       : 52.6  : Apparent clearance (L/h)
+V        : 113   : Apparent volume of distribution (L)
+
+POW      : 0.782 : CLCR exponent on CL/F
+CLCR     : 106.5 : Creatinine clearance (mL/min)
+REF_CLCR : 106.5 : Reference creatinine clearance (mL/min)
+
+TAU      : 0.50  : Mean transit time (h)
+EMAX     : 19.8  : Maximum stimulation (%)
+EC50     : 3680  : Half-maximal stimulation concentration (ng/mL)
+HILL     : 0.55  : Hill coefficient
+
+$CMT @annotated
+GUT  : Dosing/absorption compartment (mg)
+CENT : Central compartment (mg)
+M1   : First signal transduction compartment (%)
+M2   : Second signal transduction compartment (%)
+M3   : Third signal transduction compartment (%)
+
+$OMEGA @labels ETA_CL ETA_V ETA_HILL
+0.084
+0.048
+0.0016
+
+$SIGMA @labels EPS_ADD_PK EPS_PROP_PD
+529
+0.16
+
+$MAIN
+
+double KAi = KA;
+
+double CLi = CL *
+             pow(CLCR/REF_CLCR, POW) *
+             exp(ETA_CL);
+
+double Vi = V * exp(ETA_V);
+
+double HILLi = HILL * exp(ETA_HILL);
+
+$ODE
+
+dxdt_GUT = -KAi * GUT;
+
+dxdt_CENT = KAi * GUT - (CLi/Vi) * CENT;
+
+double CP_ODE = fmax(0.0, 1000.0 * CENT/Vi);
+
+double DR = EMAX *
+            pow(CP_ODE, HILLi) /
+            (pow(EC50, HILLi) + pow(CP_ODE, HILLi));
+
+dxdt_M1 = (DR-M1)/TAU;
+
+dxdt_M2 = (M1-M2)/TAU;
+
+dxdt_M3 = (M2-M3)/TAU;
+
+$TABLE
+
+capture CP_ngmL = 1000.0 * CENT/Vi;
+
+capture IPRED_PK = CP_ngmL;
+
+capture IPRED_PD = M3;
+
+capture DV_PK = IPRED_PK + EPS_ADD_PK;
+
+capture DV_PD = IPRED_PD * (1.0 + EPS_PROP_PD);
+
+capture PD_EFFECT = M3;
+
+$CAPTURE
+KAi CLi Vi HILLi CP_ngmL DV_PK DV_PD PD_EFFECT
+'
+
+mod <- mcode("metformin_chae_pkpd", metformin_pkpd)
+```
+
+## **Note**
+One limitation in this study was that the PK/PD samples were limited on healthy Korean males. 
+
+
+Updated 11/30/2026, by Merilyn.
 
