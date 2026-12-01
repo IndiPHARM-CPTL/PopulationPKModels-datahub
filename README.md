@@ -109,3 +109,24 @@ https://www.publichealth.columbia.edu/research/centers/center-innovative-exposom
 https://www.pathology.columbia.edu/diagnostic-specialties/laboratory-medicine-division/clinical-pharmacology-and-toxicology-laboratory
 
 🧩 IndiPHARM-CPTL / PopulationPKModels-datahub
+
+
+---
+
+## Authors
+
+**Merilyn H. Xie  (mhx2000@cumc.columbia.edu)**  
+**Mathilde Lacroix**  
+**Ramesh Rodda**  
+**Alex K. Lyashchenko**  
+**Serge Cremers**
+
+**Clinical Pharmacology and Toxicology Laboratory (CPTL@cumc.columbia.edu)**
+
+**Dept of Pathology and Cell Biology, Columbia University Irving Medical Center, New York, NY**  
+
+---
+
+## Acknowledgments
+
+Funding: This study was supported by the Advanced Research Projects Agency for Health (ARPA-H; Grant D24AC00345) through the IndiPHARM initiative.​ We gratefully acknowledge all members of the IndiPHARM Consortium for their support.​ 
