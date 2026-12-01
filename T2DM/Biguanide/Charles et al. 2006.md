@@ -30,8 +30,6 @@ Xie, M. H., Lacroix, M., Rodda, R., Lyashchenko, A. K., & Cremers, S. (2026).
 
 ## **Study Population**
 
-## **Study Population**
-
 ### **Patient Baseline Characteristics**
 
 | Maternal Characteristics | Value |
