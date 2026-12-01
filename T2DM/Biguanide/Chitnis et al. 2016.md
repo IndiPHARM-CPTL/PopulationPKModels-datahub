@@ -65,7 +65,7 @@ K_a A_{GUT}
 +\frac{Q}{V_3}A_{PERI}
 ```
 
-```
+```math
 \frac{dA_{PERI}}{dt} =
 \frac{Q}{V_2}A_{CENT}
 -\frac{Q}{V_3}A_{PERI}
@@ -75,13 +75,7 @@ K_a A_{GUT}
 C_p = \frac{1000 \times A_{CENT}}{V_2}
 ```
 
-The metformin dose is expressed in mg, and plasma concentration
-is expressed in ng/mL.
-
 ## **Population PK Parameters**
-
-The final population PK parameters were extracted from Table 4
-of Chitnis et al. (2016).
 
 | Parameter | Description | Estimate | Unit | RSE (%) |
 |---|---|---:|---|---:|
@@ -94,9 +88,6 @@ of Chitnis et al. (2016).
 | POW_WT_V2 | Effect of body weight on V2 | 0.497 | — | 19 |
 | POW_AGE_V2 | Effect of age on V2 | -0.2 | — | 22 |
 
-The distribution volumes and intercompartmental clearance are
-treated as apparent parameters in this oral PK reconstruction.
-
 ## **Covariates**
 
 | Covariate | Associated PK Parameter | Relationship used in reconstruction |
@@ -105,16 +96,6 @@ treated as apparent parameters in this oral PK reconstruction.
 | Body weight (WT) | V2/F | Power |
 | Age (AGE) | V2/F | Power |
 
-The median body weight (64.7 kg) and median age (25 years)
-reported in Table 3 were provisionally adopted as reference
-covariate values.
-
-| Reference Covariate | Value |
-|---|---:|
-| REF_WT (kg) | 64.7 |
-| REF_AGE (years) | 25 |
-
-Individual clearance calculation:
 
 ```math
 (CL/F)_i =
@@ -122,8 +103,6 @@ Individual clearance calculation:
 \left(\frac{WT_i}{64.7}\right)^{0.51}
 \times e^{\eta_{CL}}
 ```
-
-Individual central volume of distribution calculation:
 
 ```math
 (V_2/F)_i =
@@ -134,35 +113,19 @@ Individual central volume of distribution calculation:
 \times e^{\eta_{V2}}
 ```
 
-Individual absorption rate constant:
-
 ```math
 K_{a,i} = 0.636 \times e^{\eta_{KA}}
 ```
-
-Individual intercompartmental clearance:
 
 ```math
 (Q/F)_i = 6.2 \times e^{\eta_Q}
 ```
 
-Individual peripheral volume of distribution:
-
 ```math
 (V_3/F)_i = 106 \times e^{\eta_{V3}}
 ```
 
-**Note:** The functional forms of the covariate relationships and
-reference covariate values require verification against the
-original Methods section or model control stream.
-
-## **Interindividual Variability (IIV)**
-
-IIV was implemented using exponential random effects.
-
-The reported IIV percentages were provisionally interpreted as
-lognormal coefficients of variation and converted to OMEGA
-variances.
+## **IIV**
 
 ```math
 \omega^2 =
@@ -171,30 +134,24 @@ variances.
 
 | Parameter | Reported IIV (%) | Variance (ω²) | RSE (%) |
 |---|---:|---:|---:|
-| CL/F | 22.5 | 0.049385 | 3 |
-| V2 | 28.7 | 0.079152 | 4 |
-| KA | 44.5 | 0.180674 | 4 |
-| Q | 48.0 | 0.207339 | 4 |
-| V3 | 75.0 | 0.446287 | 5 |
-
-A diagonal OMEGA matrix was assumed because correlations
-between random effects were not provided in Table 4.
+| CL/F | 22.5 | 0.0493 | 3 |
+| V2 | 28.7 | 0.079 | 4 |
+| KA | 44.5 | 0.18 | 4 |
+| Q | 48.0 | 0.21 | 4 |
+| V3 | 75.0 | 0.45 | 5 |
 
 ```math
 \Omega =
 \begin{bmatrix}
-0.049385 & 0 & 0 & 0 & 0 \\
-0 & 0.079152 & 0 & 0 & 0 \\
-0 & 0 & 0.180674 & 0 & 0 \\
-0 & 0 & 0 & 0.207339 & 0 \\
-0 & 0 & 0 & 0 & 0.446287
+0.049 & 0 & 0 & 0 & 0 \\
+0 & 0.079 & 0 & 0 & 0 \\
+0 & 0 & 0.18 & 0 & 0 \\
+0 & 0 & 0 & 0.21 & 0 \\
+0 & 0 & 0 & 0 & 0.45
 \end{bmatrix}
 ```
 
 ## **Residual Unexplained Variability (RUV)**
-
-A combined additive and proportional residual error model was
-reported in the original publication.
 
 ```math
 C_{obs,ij} =
@@ -204,16 +161,8 @@ C_{pred,ij}(1+\epsilon_{prop,ij})
 
 | Parameter | Reported Estimate | RSE (%) |
 |---|---:|---:|
-| Additive error (ADD) | 0.0359 | 2 |
+| Additive error (ADD) | 0.036 | 2 |
 | Proportional error (Prop) | 3.59 | 11 |
-
-The units and variance/standard deviation conventions of the
-reported residual error estimates were not specified in the
-available table.
-
-For the provisional implementation below, ADD is interpreted
-as an additive standard deviation in mg/L and Prop as a
-proportional standard deviation expressed as a percentage.
 
 Additive residual error variance:
 
@@ -234,25 +183,7 @@ Proportional residual error variance:
 | Parameter | Provisional SD | Provisional Variance (σ²) |
 |---|---:|---:|
 | Additive | 35.9 ng/mL | 1288.81 |
-| Proportional | 0.0359 | 0.00128881 |
-
-These residual error conversions require verification before
-the model is used to simulate observed drug concentrations.
-
-## **Model Reconstruction and Simulation**
-
-The Chitnis PK model was reconstructed based on the reported
-population PK parameters in NONMEM and R with the mrgsolve
-package for single-dose and multiple-dose simulations of
-concentration-time profiles and derivation of systemic
-metformin exposure.
-
-The model incorporates body weight as a covariate on CL/F
-and central volume of distribution, and age as a covariate
-on central volume of distribution.
-
-The current implementation is provisional pending verification
-of the covariate and residual error parameterizations.
+| Proportional | 0.0359 | 0.0013 |
 
 ## **NONMEM Code**
 
