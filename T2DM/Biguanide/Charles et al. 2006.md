@@ -229,58 +229,6 @@ $$
 \rho_{CL,V2} = 0.55 (reported)
 $$
 
-
-Covariance calculation:
-
-```math
-\operatorname{Cov}(\eta_{CL},\eta_{V2})
-= 0.55 \times \sqrt{0.028822} \times \sqrt{0.194225}
-= 0.041150
-```
-
-Variance-covariance matrix:
-
-```math
-\Omega =
-\begin{bmatrix}
-0.028822 & 0.041150 & 0 \\
-0.041150 & 0.194225 & 0 \\
-0 & 0 & 0.123782
-\end{bmatrix}
-```
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Covariance calculation:
-
-
-$$
-Cov(\eta_{CL}, \eta_{V2})
-=
-0.55 \times
-\sqrt{0.028822}
-\times
-\sqrt{0.194225}
-= 0.041150
-$$
-
 Variance-covariance matrix:
 
 $$
