@@ -133,7 +133,7 @@ KA, TEQ, and F1 are fixed.
 ## **Covariates**
 
 | Covariate | Associated PK Parameter |
-|---|---|---|
+|---|---|
 | Maternal body weight (WT) | CL |
 | Maternal body weight (WT) | V2 |
 | Maternal body weight (WT) | V3 |
@@ -217,9 +217,9 @@ $$
 
 | Parameter | IIV (CV%) | Variance (ω²) |
 |---|---:|---:|
-| CL | 17.1 | 0.028822 |
-| V2 | 46.3 | 0.194225 |
-| PMF | 36.3 | 0.123782 |
+| CL | 17.1 | 0.029 |
+| V2 | 46.3 | 0.19 |
+| PMF | 36.3 | 0.12 |
 
 No IIV was estimated for KA, TEQ, or F1.
 
@@ -228,6 +228,45 @@ No IIV was estimated for KA, TEQ, or F1.
 $$
 \rho_{CL,V2} = 0.55 (reported)
 $$
+
+
+Covariance calculation:
+
+```math
+\operatorname{Cov}(\eta_{CL},\eta_{V2})
+= 0.55 \times \sqrt{0.028822} \times \sqrt{0.194225}
+= 0.041150
+```
+
+Variance-covariance matrix:
+
+```math
+\Omega =
+\begin{bmatrix}
+0.028822 & 0.041150 & 0 \\
+0.041150 & 0.194225 & 0 \\
+0 & 0 & 0.123782
+\end{bmatrix}
+```
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 Covariance calculation:
 
