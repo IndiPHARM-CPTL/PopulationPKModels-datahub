@@ -234,9 +234,9 @@ Variance-covariance matrix:
 $$
 \Omega =
 \begin{bmatrix}
-0.028822 & 0.041150 & 0 \\
-0.041150 & 0.194225 & 0 \\
-0 & 0 & 0.123782
+0.029 & 0.041 & 0 \\
+0.041 & 0.19 & 0 \\
+0 & 0 & 0.12
 \end{bmatrix}
 $$
 
@@ -264,18 +264,16 @@ $$
 \epsilon_{ADD} \sim N(0,102400)
 $$
 
-The same residual variance was applied to both maternal and fetal observations, with independent residual errors for individual observations.
+Same residual variance was applied to both maternal and fetal.
 
 ## **Model Reconstruction and Simulation**
 
 The Charles maternal–fetal PK model was reconstructed based on the reported PK parameters in NONMEM and R with the mrgsolve package for single-dose and multiple-dose simulations of maternal and fetal metformin concentration-time profiles.
 
-The model incorporates maternal body weight, fixed oral bioavailability, maternal–fetal equilibration, placental partitioning, and correlated IIV between maternal clearance and volume of distribution.
-
 ## **NONMEM Code**
 
 ```NONMEM
-$PROBLEM CHARLES METFORMIN MATERNAL-FETAL POPPK MODEL 2006
+$PROBLEM METFORMIN MATERNAL-FETAL POPPK MODEL CHARLES 2006
 
 $INPUT ID TIME AMT DV EVID MDV CMT RATE AGE WT
 
@@ -306,10 +304,8 @@ Q = V3*KEQ
 
 F1 = THETA(6)
 
-; Concentrations in ng/mL
 S2 = V2/1000
 
-; Fetal concentration includes partition coefficient
 S3 = V3/(1000*PMF)
 
 CLKG = CL/WT
@@ -336,21 +332,21 @@ IRES = DV-IPRED
 
 $THETA
 
-0.30 FIX        ; KA (1/h)
+(0.30 FIX)      ; KA (1/h)
 (0,28)          ; Maternal CL (L/h/70 kg)
 (0,190)         ; Maternal V2 (L/70 kg)
 (0,1.07)        ; Maternal-fetal partition coefficient
-0.083333333 FIX ; Equilibration half-life (h)
-0.5 FIX         ; Oral bioavailability
+(0.083 FIX)     ; Equilibration half-life (h)
+(0.5 FIX)       ; Oral bioavailability
 
 $OMEGA BLOCK(2)
 
-0.02882164
-0.04115041 0.19422460
+0.029
+0.041 0.19
 
 $OMEGA
 
-0.12378190      ; ETA_PMF
+0.12            ; ETA_PMF
 
 $SIGMA
 
@@ -361,26 +357,9 @@ $ESTIMATION METHOD=1 INTERACTION MAXEVAL=9999 PRINT=5 NOABORT
 $COVARIANCE
 
 $TABLE ID TIME AMT DV EVID MDV CMT AGE WT
-IPRED IRES CM CF KA CL V2 V3 Q PMF TEQ KEQ
-CLKG V2KG HLIFE
-NOPRINT ONEHEADER NOAPPEND
-FILE=metformin_charles_tab.csv
+IPRED IRES 
+FILE=metformin_charles_tab12.csv
 ```
-
-### **NONMEM Dataset**
-
-| Variable | Description | Unit |
-|---|---|---|
-| ID | Patient identifier | — |
-| TIME | Time after first dose | h |
-| AMT | Administered metformin dose | mg |
-| DV | Observed maternal or fetal concentration | ng/mL |
-| EVID | Event identifier | — |
-| MDV | Missing dependent variable indicator | — |
-| CMT | Compartment identifier | — |
-| RATE | Administration rate | mg/h |
-| AGE | Maternal age | years |
-| WT | Maternal body weight | kg |
 
 Compartment identifiers:
 
@@ -392,7 +371,7 @@ Compartment identifiers:
 
 ## **R Code**
 
-```r
+```
 library(mrgsolve)
 library(dplyr)
 library(ggplot2)
@@ -400,22 +379,20 @@ library(ggplot2)
 metformin_pk <- '
 $PROB
 - Charles 2006 metformin
-- Maternal-fetal population PK model
-
 $PARAM @annotated
 KA      : 0.30     : Maternal absorption rate constant (1/h)
 CL      : 28       : Maternal systemic clearance (L/h/70 kg)
 V2      : 190      : Maternal volume of distribution (L/70 kg)
 PMF     : 1.07     : Maternal-fetal partition coefficient
-TEQ     : 0.083333333 : Equilibration half-life (h)
+TEQ     : 0.083    : Equilibration half-life (h)
 BIO     : 0.5      : Maternal oral bioavailability
 
 WT      : 70       : Maternal body weight (kg)
 REF_WT  : 70       : Reference maternal body weight (kg)
-WT_FET  : 4        : Assumed fetal weight equivalent (kg)
+WT_FET  : 4        : Fetal weight equivalent (kg)
 
-POW_CL  : 0.75     : Body weight exponent on CL
-POW_V   : 1        : Body weight exponent on V2
+POW_CL  : 0.75     : Body weight on CL
+POW_V   : 1        : Body weight on V2
 
 $CMT @annotated
 GUT : Maternal dosing/absorption compartment (mg)
@@ -423,11 +400,11 @@ MAT : Maternal central compartment (mg)
 FET : Fetal distribution compartment (mg)
 
 $OMEGA @block @labels ETA_CL ETA_V2
-0.02882164
-0.04115041 0.19422460
+0.029
+0.041 0.19
 
 $OMEGA @labels ETA_PMF
-0.12378190
+0.12
 
 $SIGMA @labels EPS_ADD
 102400
@@ -435,150 +412,50 @@ $SIGMA @labels EPS_ADD
 $MAIN
 
 double FSZCL = pow(WT/REF_WT, POW_CL);
-
 double FSZV = pow(WT/REF_WT, POW_V);
-
 double KAi = KA;
-
 double CLi = CL * FSZCL * exp(ETA_CL);
-
 double V2i = V2 * FSZV * exp(ETA_V2);
-
 double PMFi = PMF * exp(ETA_PMF);
-
 double KEQ = log(2.0)/TEQ;
-
 double V3i = V2i * WT_FET/WT;
-
 double Qi = V3i * KEQ;
-
 F_GUT = BIO;
-
 double CLKG = CLi/WT;
-
 double V2KG = V2i/WT;
-
 double HLIFE = log(2.0)*V2i/CLi;
 
 $ODE
 
 dxdt_GUT = -KAi * GUT;
-
 dxdt_MAT = KAi * GUT
            - (CLi/V2i) * MAT
            - (Qi/V2i) * MAT
            + (Qi/V3i) * FET;
-
 dxdt_FET = (Qi/V2i) * MAT
            - (Qi/V3i) * FET;
 
 $TABLE
 
 capture CM_ngmL = 1000.0 * MAT/V2i;
-
 capture CF_ngmL = 1000.0 * FET/V3i * PMFi;
-
 capture IPRED_MAT = CM_ngmL;
-
 capture IPRED_FET = CF_ngmL;
-
 capture DV_MAT = IPRED_MAT + EPS_ADD;
-
 capture DV_FET = IPRED_FET + EPS_ADD;
 
 $CAPTURE
-KAi CLi V2i V3i PMFi Qi KEQ TEQ
-WT BIO CLKG V2KG HLIFE
-
+CM_ngmL CF_ngmL
 '
 
 mod <- mcode("metformin_charles_pk", metformin_pk)
 ```
 
-## **Simulation**
-
-### **Multiple-Dose Administration**
-
-```r
-# Example: Metformin 500 mg BID for 7 days
-# Typical patient without IIV or RUV
-
-dose <- ev(
-  amt = 500,
-  ii = 12,
-  addl = 13,
-  cmt = 1
-)
-
-out <- mod %>%
-  param(WT = 70) %>%
-  zero_re() %>%
-  mrgsim(
-    events = dose,
-    end = 168,
-    delta = 0.1
-  ) %>%
-  as_tibble()
-```
-
-### **Maternal and Fetal Concentration-Time Profiles**
-
-```r
-library(tidyr)
-
-out_long <- out %>%
-  select(time, CM_ngmL, CF_ngmL) %>%
-  pivot_longer(
-    cols = c(CM_ngmL, CF_ngmL),
-    names_to = "Compartment",
-    values_to = "Concentration"
-  ) %>%
-  mutate(
-    Compartment = recode(
-      Compartment,
-      CM_ngmL = "Maternal",
-      CF_ngmL = "Fetal"
-    )
-  )
-
-ggplot(
-  out_long,
-  aes(time, Concentration, color = Compartment)
-) +
-  geom_line(linewidth = 0.8) +
-  labs(
-    title = "Metformin - Charles et al. (2006)",
-    subtitle = "500 mg BID",
-    x = "Time (h)",
-    y = "Plasma metformin concentration (ng/mL)"
-  ) +
-  theme_classic()
-```
-
 ## **Note**
-
-The model was developed to characterize the pharmacokinetics of metformin during late pregnancy and to estimate maternal and fetal drug exposure.
-
-The model incorporates a maternal-fetal partition coefficient of 1.07, indicating substantial placental transfer of metformin, with predicted fetal plasma concentrations approaching maternal plasma concentrations at equilibrium.
-
-An inconsistency was identified between Table 2 and Appendix 2 of the original publication. KA was reported as 0.30 h⁻¹ in Table 2 but was fixed at 0.4 h⁻¹ in the Appendix 2 NONMEM control stream. The current reconstruction adopts the final parameter estimate of 0.30 h⁻¹ reported in Table 2.
-
-An apparent unit error was also identified for KEQ in Table 2. The fixed equilibration half-life of five minutes corresponds to an equilibration rate constant of 0.139 min⁻¹ or approximately 8.318 h⁻¹, rather than 0.139 h⁻¹. The latter would be inconsistent with the reported intercompartmental clearance.
-
-The final population parameter estimates reported in Table 2 were used instead of the initial parameter estimates presented in Appendix 2.
-
-## **Model Limitations**
-
-- The model was developed in women during late pregnancy and may not be applicable to earlier stages of pregnancy or the postpartum period.
-- Maternal PK sampling was sparse, limiting the characterization of absorption and distribution kinetics.
-- KA, maternal oral bioavailability, and maternal-fetal equilibration half-life were fixed during model development.
-- The fetal compartment volume was derived from maternal body weight and maternal volume of distribution rather than directly estimated from fetal measurements.
-- Fetal exposure was characterized primarily using umbilical cord plasma concentrations obtained at delivery.
-- Gestational age-dependent physiological changes and placental transporter activity were not explicitly modeled.
-- Renal function was not explicitly incorporated as a covariate on maternal clearance.
-- The model does not characterize pharmacodynamic responses or fetal safety outcomes.
-- Further validation is required before application to individualized maternal dosing or prediction of fetal exposure throughout pregnancy.
-
+- Not applicable for patients in earlier stages of pregnancy and postpartum.
+- According to the Briggs Drugs in Pregnancy and Lactation, the use of metformin in human pregnancy has been well reported. Recent meta-analyses found that metformin resulted in a significant reduction in pregnancy weight gain and neonatal hypoglycemia, along with a significant reduction in the risk of preeclampsia, induction of labor, cesarean delivery, macrosomia, NICU admission, and large for gestational age when compared with insulin. Several thousand pregnancies have been recorded, but mainly with second- and third-trimester use. Therefore, the limited human pregnancy experience with first-trimester exposure prevents a complete assessment of the embryofetal risk. The drug crosses the placenta, so fetal exposure will occur. Animal data did not show any embryofetal toxicity in two species at greater than 10 times the MRHD. ACOG and the American Diabetes Association (ADA) recommend that, despite metformin’s well-reported use in pregnancy, insulin should be used for types 1 and 2 diabetes occurring during pregnancy and, if diet therapy alone is not successful, for gestational diabetes. Oral agents such as metformin and glyburide should not be used as first-line agents, as both cross the placenta. Other oral medications and injectable glucose-lowering medications lack safety data. Four reports describing the effects of metformin use in 75 breastfed infants were located. No adverse effects were reported in the nursing infants. Metformin is excreted into breast milk, producing mean peak concentrations that range from about 0.25 to 1.1 mcg/mL. The calculated RIDs were all less than about 1.5%. If the clinical decision is to use this drug while breastfeeding, the infant should be monitored for the most common reported adult side effects of nausea, headache, indigestion, and abdominal discomfort (all leading to irritability), diarrhea, vomiting, flatulence, and lethargy.
+- Ref: Briggs GG, Ambrose PJ, Nageotte MP, et al. Excretion of metformin into breast milk and the effect on nursing infants. Obstet Gynecol. 2005;105: 1437-1441.; American Diabetes Association Professional Practice Committee. Management of diabetes in pregnancy: standards of care in diabetes—2024. Diabetes Care. 2024;47(suppl 1):S282-S294.; 
+- In this study, due to limited sampling, the PK sampling was sparse; it is limiting the ability to derive absorption and distribution PK.
 
 
 Updated 12/01/2026, by Merilyn.
