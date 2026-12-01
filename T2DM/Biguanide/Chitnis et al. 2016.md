@@ -341,7 +341,7 @@ mod <- mcode("metformin_chitnis_pk", metformin_pk)
 ```
 
 ## **Note**
-
+- study subjects are relatively healthy in the bioequivalence studies; and compared to other metformin models by Hong (2008) and Bardin (2012), no renal covariate effect on central volume of distribution was found.  
 
 
 Updated 12/01/2026, by Merilyn.
