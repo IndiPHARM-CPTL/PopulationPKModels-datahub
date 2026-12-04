@@ -509,8 +509,7 @@ capture DV = IPRED * (1.0 + PROP_SD*EPS(2))
              + ADD_SD*EPS(1);
 
 $CAPTURE
-KAi CLi V1i Qi V2i
-WT CLCR FORM FREL DUR TLAG
+KAi CLi V1i Qi V2i WT CLCR FORM FREL DUR TLAG
 OCC STUDY IOVCL IOVV1 ADD_SD PROP_SD
 '
 mod <- mcode("metformin_duong_pk", metformin_pk)
