@@ -363,7 +363,7 @@ $THETA
 (0,0.35)        ; KA (1/h)
 (0,72.72)       ; CL/F (L/h)
 (0,149)         ; V1/F (L)
-(0,12.06)         ; Q/F (L/h)
+(0,12.06)       ; Q/F (L/h)
 (0,182)         ; V2/F (L)
 (0,9.55)        ; Zero-order duration (h)
 (0,0.38)        ; Absorption lag time (h)
@@ -405,7 +405,7 @@ $PROB
 
 $PARAM @annotated
 KA       : 0.35  : First-order absorption rate constant (1/h)
-CL       : 72.7  : Apparent clearance (L/h)
+CL       : 72.72 : Apparent clearance (L/h)
 V1       : 149   : Central volume of distribution (L)
 Q        : 12.06 : Intercompartmental clearance (L/h)
 V2       : 182   : Peripheral volume of distribution (L)
@@ -443,6 +443,57 @@ $OMEGA @labels ETA_V2 IOV_CL1 IOV_V1_1 IOV_CL2 IOV_V1_2
 $SIGMA @labels EPS_ADD EPS_PROP
 1
 1
+
+$MAIN
+
+double IOVCL = ETA(5);
+double IOVV1 = ETA(6);
+
+if(OCC == 2) {
+  IOVCL = ETA(7);
+  IOVV1 = ETA(8);
+}
+
+double KAi = KA;
+
+double CLi = CL *
+             (CLCR/REF_CLCR) *
+             exp(ETA(1) + IOVCL);
+
+double V1i = V1 *
+             (WT/REF_WT) *
+             exp(ETA(2) + IOVV1);
+
+double Qi = Q * exp(ETA(3));
+
+double V2i = V2 * exp(ETA(4));
+
+F_GUT = FREL;
+F_CENT = FREL;
+
+ALAG_GUT = TLAG;
+ALAG_CENT = TLAG;
+
+D_CENT = 0.0;
+
+if(FORM == 2) {
+  D_CENT = DUR;
+}
+
+double ADD_SD = 18.0;
+double PROP_SD = 0.271;
+
+if(STUDY == 2) {
+  ADD_SD = 4.0;
+  PROP_SD = 0.245;
+}
+
+if(STUDY == 3) {
+  ADD_SD = 1.0;
+  PROP_SD = 0.131;
+}
+
+
 
 $MAIN
 
