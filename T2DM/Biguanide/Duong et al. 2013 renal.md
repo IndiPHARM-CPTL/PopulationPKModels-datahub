@@ -205,12 +205,10 @@ assuming lognormal coefficients of variation.
 
 | Parameter | IIV (CV%) | Variance (ω²) | RSE (%) | Shrinkage (%) |
 |---|---:|---:|---:|---:|
-| CL/F | 34.4 | 0.111842 | 11.6 | 9.1 |
-| V1/F | 54.1 | 0.256718 | 11.6 | 17.1 |
-| Q/F | 66.0 | 0.361583 | 12.9 | 15.7 |
-| V2/F | 75.4 | 0.450130 | 18.0 | 18.6 |
-
-No IIV estimate was reported for KA, D, or ALAG.
+| CL/F | 34.4 | 0.11 | 11.6 | 9.1 |
+| V1/F | 54.1 | 0.26 | 11.6 | 17.1 |
+| Q/F | 66.0 | 0.36 | 12.9 | 15.7 |
+| V2/F | 75.4 | 0.45 | 18.0 | 18.6 |
 
 ### **Correlation between PK Parameters**
 
@@ -223,26 +221,26 @@ No IIV estimate was reported for KA, D, or ALAG.
 Covariance calculation:
 
 ```math
-\operatorname{Cov}(\eta_i,\eta_j)
+\mathrm{Cov}(\eta_i,\eta_j)
 = \rho_{ij}\sqrt{\omega_i^2}\sqrt{\omega_j^2}
 ```
 
 ```math
-\operatorname{Cov}(\eta_{CL},\eta_{V1})
+\mathrm{Cov}(\eta_{CL},\eta_{V1})
 = 0.505 \times \sqrt{0.111842}
 \times \sqrt{0.256718}
 = 0.085570
 ```
 
 ```math
-\operatorname{Cov}(\eta_{CL},\eta_Q)
+\mathrm{Cov}(\eta_{CL},\eta_Q)
 = 0.710 \times \sqrt{0.111842}
 \times \sqrt{0.361583}
 = 0.142779
 ```
 
 ```math
-\operatorname{Cov}(\eta_{V1},\eta_Q)
+\mathrm{Cov}(\eta_{V1},\eta_Q)
 = 0.688 \times \sqrt{0.256718}
 \times \sqrt{0.361583}
 = 0.209614
@@ -260,18 +258,12 @@ Variance-covariance matrix:
 \end{bmatrix}
 ```
 
-The reported correlation structure was retained for CL/F,
-V1/F, and Q/F. Random effects on V2/F were assumed independent
-of the other PK parameters.
-
 ## **Interoccasion Variability (IOV)**
-
-IOV was reported for CL/F and V1/F.
 
 | Parameter | IOV (CV%) | Variance (ω²) | RSE (%) |
 |---|---:|---:|---:|
-| CL/F | 9.5 | 0.008985 | 45.9 |
-| V1/F | 17.9 | 0.031538 | 20.7 |
+| CL/F | 9.5 | 0.0090 | 45.9 |
+| V1/F | 17.9 | 0.032 | 20.7 |
 
 ```math
 \kappa_{CL,ij} \sim N(0,0.008985)
@@ -280,12 +272,6 @@ IOV was reported for CL/F and V1/F.
 ```math
 \kappa_{V1,ij} \sim N(0,0.031538)
 ```
-
-IOV represents variability in PK parameters between
-different occasions within the same individual.
-
-The current implementation supports two study occasions.
-Independent occasion-specific random effects were assumed.
 
 ## **Residual Unexplained Variability (RUV)**
 
