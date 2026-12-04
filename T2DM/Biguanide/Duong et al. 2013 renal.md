@@ -493,46 +493,6 @@ if(STUDY == 3) {
   PROP_SD = 0.131;
 }
 
-
-
-$MAIN
-
-double IOVCL = OCC == 2 ? ETA(7) : ETA(5);
-double IOVV1 = OCC == 2 ? ETA(8) : ETA(6);
-
-double KAi = KA;
-double CLi = CL *
-             (CLCR/REF_CLCR) *
-             exp(ETA(1) + IOVCL);
-
-double V1i = V1 *
-             (WT/REF_WT) *
-             exp(ETA(2) + IOVV1);
-
-double Qi = Q * exp(ETA(3));
-
-double V2i = V2 * exp(ETA(4));
-
-F_GUT = FREL;
-F_CENT = FREL;
-ALAG_GUT = TLAG;
-ALAG_CENT = TLAG;
-D_CENT = FORM == 2 ? DUR : 0.0;
-
-double ADD_SD = 18.0;
-
-double PROP_SD = 0.271;
-
-if(STUDY == 2) {
-  ADD_SD = 4.0;
-  PROP_SD = 0.245;
-}
-
-if(STUDY == 3) {
-  ADD_SD = 1.0;
-  PROP_SD = 0.131;
-}
-
 $ODE
 dxdt_GUT = -KAi * GUT;
 dxdt_CENT = KAi * GUT
