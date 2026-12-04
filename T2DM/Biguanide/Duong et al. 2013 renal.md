@@ -401,11 +401,11 @@ $OMEGA BLOCK(3)
 0.142779 0.209614 0.361583
 
 $OMEGA
-0.450130       ; ETA_V2
-0.008985       ; IOV_CL occasion 1
-0.031538       ; IOV_V1 occasion 1
-0.008985       ; IOV_CL occasion 2
-0.031538       ; IOV_V1 occasion 2
+0.45        ; ETA_V2
+0.009       ; IOV_CL occasion 1
+0.032       ; IOV_V1 occasion 1
+0.009       ; IOV_CL occasion 2
+0.032       ; IOV_V1 occasion 2
 
 $SIGMA
 1 FIX          ; Standardized additive error
@@ -413,46 +413,11 @@ $SIGMA
 
 $SIMULATION (123456) ONLYSIM
 
-$TABLE ID TIME AMT DV EVID MDV CMT
-WT CLCR FORM FREL OCC STUDY
+$TABLE ID TIME AMT DV EVID MDV CMT WT CLCR FORM FREL OCC STUDY
 IPRED IRES KA CL V2 Q V3 DUR TLAG
 IOVCL IOVV1 ADD_SD PROP_SD
-NOPRINT ONEHEADER NOAPPEND
 FILE=metformin_duong_tab.csv
 ```
-
-### **NONMEM Dataset**
-
-| Variable | Description | Unit or Coding |
-|---|---|---|
-| ID | Patient identifier | — |
-| TIME | Time | h |
-| AMT | Administered dose | mg |
-| DV | Plasma concentration | ng/mL |
-| WT | Total body weight | kg |
-| CLCR | Creatinine clearance | mL/min |
-| FORM | Formulation | 1 = IR; 2 = XR |
-| FREL | Relative bioavailability | Dose-specific |
-| OCC | Study occasion | 1 or 2 |
-| STUDY | Study identifier | 1 = A; 2 = B; 3 = C |
-
-| Formulation | EVID | CMT | RATE |
-|---|---:|---:|---:|
-| IR dosing | 1 | 1 | 0 |
-| XR dosing | 1 | 2 | -2 |
-| PK observation | 0 | 2 | 0 |
-
-The correct FREL must be provided according to formulation
-and dose. WT, CLCR, OCC, and STUDY must be supplied on all
-relevant records.
-
-In NONMEM ADVAN4 TRANS4, V2 represents the central volume
-and V3 represents the peripheral volume, corresponding to
-V1 and V2, respectively, in the original publication.
-
-The zero-order input is a mathematical representation of
-oral XR absorption and does not represent intravenous
-administration.
 
 ## **R Code**
 
@@ -464,9 +429,6 @@ library(ggplot2)
 metformin_pk <- '
 $PROB
 - Duong 2013 metformin
-- Two-compartment population PK model
-- IR: first-order absorption
-- XR: zero-order absorption
 
 $PARAM @annotated
 KA       : 0.35  : First-order absorption rate constant (1/h)
@@ -494,16 +456,16 @@ CENT : Central compartment (mg)
 PERI : Peripheral compartment (mg)
 
 $OMEGA @block @labels ETA_CL ETA_V1 ETA_Q
-0.111842
-0.085570 0.256718
-0.142779 0.209614 0.361583
+0.11
+0.086 0.26
+0.14 0.21 0.36
 
 $OMEGA @labels ETA_V2 IOV_CL1 IOV_V1_1 IOV_CL2 IOV_V1_2
-0.450130
-0.008985
-0.031538
-0.008985
-0.031538
+0.45
+0.009
+0.032
+0.009
+0.032
 
 $SIGMA @labels EPS_ADD EPS_PROP
 1
@@ -511,16 +473,10 @@ $SIGMA @labels EPS_ADD EPS_PROP
 
 $MAIN
 
-// Interoccasion variability
-
 double IOVCL = OCC == 2 ? ETA(7) : ETA(5);
-
 double IOVV1 = OCC == 2 ? ETA(8) : ETA(6);
 
-// Individual PK parameters
-
 double KAi = KA;
-
 double CLi = CL *
              (CLCR/REF_CLCR) *
              exp(ETA(1) + IOVCL);
@@ -533,8 +489,6 @@ double Qi = Q * exp(ETA(3));
 
 double V2i = V2 * exp(ETA(4));
 
-// Formulation-dependent absorption
-
 F_GUT = FREL;
 
 F_CENT = FREL;
@@ -544,8 +498,6 @@ ALAG_GUT = TLAG;
 ALAG_CENT = TLAG;
 
 D_CENT = FORM == 2 ? DUR : 0.0;
-
-// Study-specific residual error SDs
 
 double ADD_SD = 18.0;
 
@@ -591,119 +543,6 @@ OCC STUDY IOVCL IOVV1 ADD_SD PROP_SD
 mod <- mcode("metformin_duong_pk", metformin_pk)
 ```
 
-## **Relative Bioavailability Function**
-
-```r
-get_frel <- function(dose, formulation) {
-
-  if (formulation == "IR") {
-    return(1)
-  }
-
-  if (formulation == "XR") {
-
-    values <- c(
-      "500"  = 1.26,
-      "1000" = 1.16,
-      "1500" = 1.06,
-      "2000" = 1.00
-    )
-
-    result <- unname(values[as.character(dose)])
-
-    if (is.na(result)) {
-      stop("XR dose-dependent FREL is not established.")
-    }
-
-    return(result)
-  }
-
-  stop("Formulation must be IR or XR.")
-}
-```
-
-## **Simulation**
-
-### **Immediate-Release Formulation**
-
-```r
-dose <- 500
-
-ev_ir <- ev(
-  amt = dose,
-  cmt = 1,
-  rate = 0
-)
-
-out_ir <- mod %>%
-  param(
-    FORM = 1,
-    FREL = get_frel(dose, "IR"),
-    WT = 70,
-    CLCR = 100,
-    STUDY = 1,
-    OCC = 1
-  ) %>%
-  zero_re() %>%
-  mrgsim(
-    events = ev_ir,
-    end = 48,
-    delta = 0.1
-  ) %>%
-  as_tibble()
-```
-
-### **Extended-Release Formulation**
-
-```r
-dose <- 500
-
-ev_xr <- ev(
-  amt = dose,
-  cmt = 2,
-  rate = -2
-)
-
-out_xr <- mod %>%
-  param(
-    FORM = 2,
-    FREL = get_frel(dose, "XR"),
-    WT = 70,
-    CLCR = 100,
-    STUDY = 1,
-    OCC = 1
-  ) %>%
-  zero_re() %>%
-  mrgsim(
-    events = ev_xr,
-    end = 48,
-    delta = 0.1
-  ) %>%
-  as_tibble()
-```
-
-### **Comparison of IR and XR Formulations**
-
-```r
-out_combined <- bind_rows(
-  out_ir %>% mutate(Formulation = "IR"),
-  out_xr %>% mutate(Formulation = "XR")
-)
-
-ggplot(
-  out_combined,
-  aes(time, CP_ngmL, color = Formulation)
-) +
-  geom_line(linewidth = 0.8) +
-  labs(
-    title = "Metformin – Duong et al. (2013)",
-    subtitle = "Single-dose administration: 500 mg",
-    x = "Time (h)",
-    y = "Plasma metformin concentration (ng/mL)"
-  ) +
-  theme_classic()
-```
-
 ## **Note**
 
 - Unlike the one-compartment models reported by Hong et al. (2008)
@@ -746,7 +585,5 @@ ggplot(
   Model-derived exposure predictions do not constitute
   independently validated clinical dosing recommendations.
 
-**Model verification status:** Provisional; NONMEM and
-mrgsolve execution and cross-platform verification pending.
 
-Updated 12/04/2026.
+Updated 12/04/2026, by Merilyn
