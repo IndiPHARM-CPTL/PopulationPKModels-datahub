@@ -253,17 +253,14 @@ Variance-covariance matrix:
 | V1/F | 17.9 | 0.032 | 20.7 |
 
 ```math
-\kappa_{CL,ij} \sim N(0,0.008985)
+\kappa_{CL,ij} \sim N(0,0.009)
 ```
 
 ```math
-\kappa_{V1,ij} \sim N(0,0.031538)
+\kappa_{V1,ij} \sim N(0,0.032)
 ```
 
 ## **Residual Unexplained Variability (RUV)**
-
-A combined additive and proportional residual error model
-was reported separately for each study.
 
 | Study | Additive Error (mg/L) | Proportional Error (reported) |
 |---|---:|---:|
@@ -271,28 +268,18 @@ was reported separately for each study.
 | Study B | 0.004 | 0.245 |
 | Study C | 0.001 | 0.131 |
 
-The proportional estimates were provisionally interpreted
-as fractional standard deviations (27.1%, 24.5%, and 13.1%),
-and the additive estimates as standard deviations in mg/L.
-
 After conversion to ng/mL:
 
 | Study | Additive SD (ng/mL) | Additive Variance | Proportional Variance |
 |---|---:|---:|---:|
-| Study A | 18 | 324 | 0.073441 |
-| Study B | 4 | 16 | 0.060025 |
-| Study C | 1 | 1 | 0.017161 |
+| Study A | 18 | 324 | 0.073 |
+| Study B | 4 | 16 | 0.060 |
+| Study C | 1 | 1 | 0.017 |
 
 ```math
 C_{obs} =
 C_{pred}(1+\epsilon_{PROP})+\epsilon_{ADD}
 ```
-
-Study A corresponds to patients with T2DM and is therefore
-the default residual error model for this implementation.
-
-The original RUV parameterization and proportional error
-units require further verification.
 
 ## **Model Reconstruction and Simulation**
 
@@ -347,23 +334,14 @@ Q = TVQ*EXP(ETA(3))
 
 V3 = TVV2*EXP(ETA(4))
 
-; IR: first-order absorption into GUT
-
 F1 = FREL
 ALAG1 = TLAG
-
-; XR: zero-order input into central compartment
-; RATE = -2 on XR dosing records
 
 F2 = FREL
 D2 = DUR
 ALAG2 = TLAG
 
-; Concentration in ng/mL
-
 S2 = V2/1000
-
-; Study-specific residual error SDs
 
 ADD_SD = 18
 PROP_SD = 0.271
