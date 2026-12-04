@@ -2,7 +2,7 @@
 
 **Drug class:** Biguanide
 
-**Model type:** PopPK model
+**Model type:** PopPK model (two-compartment metformin model)
 
 **Patient population:** Healthy, patients with T2DM (n = 305)
 
@@ -518,45 +518,6 @@ mod <- mcode("metformin_duong_pk", metformin_pk)
 
 ## **Note**
 
-- Unlike the one-compartment models reported by Hong et al. (2008)
-  and Bardin et al. (2012), this model describes metformin
-  pharmacokinetics using a two-compartment model.
-
-- The model incorporates both IR and XR formulations with different
-  absorption kinetics and dose-dependent relative bioavailability.
-
-- Creatinine clearance and total body weight were identified as
-  significant covariates on CL/F and central volume of
-  distribution, respectively.
-
-- None of the 57 investigated transporter SNPs were retained
-  as significant covariates.
-
-- Relatively high IIV was reported for central volume,
-  intercompartmental clearance, and peripheral volume of
-  distribution.
-
-- The linear relationship between CL/F and CLCR predicts
-  zero clearance at CLCR = 0. Extrapolation to patients with
-  anuria, end-stage renal disease, or dialysis requires a
-  separate model or further evaluation.
-
-- The relatively high RSE of several residual error and
-  interoccasion variability estimates should be considered
-  when interpreting population simulation results.
-
-- The current reconstruction assumes independent IOV effects
-  and supports two study occasions. An occasion should not
-  automatically be interpreted as each individual dose.
-
-- The exact formulation-specific lag time assignment, dose
-  convention, IIV conversion convention, and residual error
-  parameterization require further verification against the
-  original Methods section.
-
-- The reconstructed model is intended for research purposes.
-  Model-derived exposure predictions do not constitute
-  independently validated clinical dosing recommendations.
 
 
 Updated 12/04/2026, by Merilyn
