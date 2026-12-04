@@ -214,23 +214,23 @@ Covariance calculation:
 
 ```math
 \mathrm{Cov}(\eta_{CL},\eta_{V1})
-= 0.505 \times \sqrt{0.111842}
-\times \sqrt{0.256718}
-= 0.085570
+= 0.505 \times \sqrt{0.11}
+\times \sqrt{0.26}
+= 0.086
 ```
 
 ```math
 \mathrm{Cov}(\eta_{CL},\eta_Q)
-= 0.710 \times \sqrt{0.111842}
-\times \sqrt{0.361583}
-= 0.142779
+= 0.710 \times \sqrt{0.11}
+\times \sqrt{0.36}
+= 0.14
 ```
 
 ```math
 \mathrm{Cov}(\eta_{V1},\eta_Q)
-= 0.688 \times \sqrt{0.256718}
-\times \sqrt{0.361583}
-= 0.209614
+= 0.688 \times \sqrt{0.26}
+\times \sqrt{0.36}
+= 0.21
 ```
 
 Variance-covariance matrix:
@@ -291,8 +291,7 @@ The Duong PK model was reconstructed based on the reported PK parameters in NONM
 ```NONMEM
 $PROBLEM DUONG METFORMIN POPPK MODEL 2013
 
-$INPUT ID TIME AMT DV EVID MDV CMT RATE
-WT CLCR FORM FREL OCC STUDY
+$INPUT ID TIME AMT DV EVID MDV CMT RATE WT CLCR FORM FREL OCC STUDY
 
 $DATA metformin_duong_nonmem.csv IGNORE=@
 
@@ -312,8 +311,6 @@ TLAG  = THETA(7)
 REFWT   = 70
 REFCLCR = 100
 
-; Interoccasion variability
-
 IOVCL = ETA(5)
 IOVV1 = ETA(6)
 
@@ -321,8 +318,6 @@ IF (OCC.EQ.2) THEN
   IOVCL = ETA(7)
   IOVV1 = ETA(8)
 ENDIF
-
-; Individual PK parameters
 
 KA = TVKA
 
@@ -374,9 +369,9 @@ $THETA
 (0,0.4)        ; Absorption lag time (h)
 
 $OMEGA BLOCK(3)
-0.111842
-0.085570 0.256718
-0.142779 0.209614 0.361583
+0.11
+0.086 0.26
+0.14 0.21 0.36
 
 $OMEGA
 0.45        ; ETA_V2
