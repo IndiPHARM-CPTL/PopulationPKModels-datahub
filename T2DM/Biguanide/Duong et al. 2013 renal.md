@@ -360,13 +360,13 @@ Y = IPRED*(1+PROP_SD*EPS(2))+ADD_SD*EPS(1)
 IRES = DV-IPRED
 
 $THETA
-(0,0.35)       ; KA (1/h)
-(0,72.72)      ; CL/F (L/h)
-(0,149)        ; V1/F (L)
-(0,12.06)      ; Q/F (L/h)
-(0,182)        ; V2/F (L)
-(0,9.55)       ; Zero-order duration (h)
-(0,0.4)        ; Absorption lag time (h)
+(0,0.35)        ; KA (1/h)
+(0,72.72)       ; CL/F (L/h)
+(0,149)         ; V1/F (L)
+(0,12.06)         ; Q/F (L/h)
+(0,182)         ; V2/F (L)
+(0,9.55)        ; Zero-order duration (h)
+(0,0.38)        ; Absorption lag time (h)
 
 $OMEGA BLOCK(3)
 0.11
@@ -405,7 +405,7 @@ $PROB
 
 $PARAM @annotated
 KA       : 0.35  : First-order absorption rate constant (1/h)
-CL       : 72.72 : Apparent clearance (L/h)
+CL       : 72.7  : Apparent clearance (L/h)
 V1       : 149   : Central volume of distribution (L)
 Q        : 12.06 : Intercompartmental clearance (L/h)
 V2       : 182   : Peripheral volume of distribution (L)
@@ -463,13 +463,9 @@ double Qi = Q * exp(ETA(3));
 double V2i = V2 * exp(ETA(4));
 
 F_GUT = FREL;
-
 F_CENT = FREL;
-
 ALAG_GUT = TLAG;
-
 ALAG_CENT = TLAG;
-
 D_CENT = FORM == 2 ? DUR : 0.0;
 
 double ADD_SD = 18.0;
@@ -487,23 +483,17 @@ if(STUDY == 3) {
 }
 
 $ODE
-
 dxdt_GUT = -KAi * GUT;
-
 dxdt_CENT = KAi * GUT
             - (CLi/V1i) * CENT
             - (Qi/V1i) * CENT
             + (Qi/V2i) * PERI;
-
 dxdt_PERI = (Qi/V1i) * CENT
             - (Qi/V2i) * PERI;
 
 $TABLE
-
 capture CP_ngmL = 1000.0 * CENT/V1i;
-
 capture IPRED = CP_ngmL;
-
 capture DV = IPRED * (1.0 + PROP_SD*EPS(2))
              + ADD_SD*EPS(1);
 
@@ -512,7 +502,6 @@ KAi CLi V1i Qi V2i
 WT CLCR FORM FREL DUR TLAG
 OCC STUDY IOVCL IOVV1 ADD_SD PROP_SD
 '
-
 mod <- mcode("metformin_duong_pk", metformin_pk)
 ```
 
