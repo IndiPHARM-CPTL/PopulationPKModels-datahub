@@ -23,8 +23,7 @@ If you use this model or its simulation outputs in academic or research work, pl
 ### **IndiPHARM Model Repository**
 
 ```
-Xie, M. H., Lacroix, M., Rodda, R., Lyashchenko, A. K., & Cremers, S. (2026).
-*PopulationPKModels-datahub (IndiPHARM)* (Version 0.1.0) [Computer software].
+Xie, M. H., Lacroix, M., Rodda, R., Lyashchenko, A. K., & Cremers, S. (2026). *PopulationPKModels-datahub (IndiPHARM)* (Version 0.1.0) [Computer software].
 [GitHub Repository](https://github.com/IndiPHARM-CPTL/PopulationPKModels-datahub)
 ```
 
@@ -141,17 +140,15 @@ Q/F = 201 \times \frac{60}{1000}
 | XR 1500 mg | 1.06 | 2.6 |
 | XR 2000 mg and reference IR formulation | 1.00 | Fixed |
 
-Relative bioavailability values greater than 1 represent
-bioavailability relative to the reference formulation and
-do not represent absolute oral bioavailability.
+XR = ER = extended release
 
 ## **Covariates**
 
 | Covariate | Associated PK Parameter | Relationship |
 |---|---|---|
-| Creatinine clearance (CLCR) | CL/F | Linear scaling |
-| Total body weight (TBW) | V1/F | Linear scaling |
-| Formulation | Absorption and FREL | Categorical |
+| CrCl | CL/F | Linear |
+| Total BW (TBW) | V1/F | Linear |
+| Formulation | Absorption and Frel | Categorical |
 | Dose | FREL | Categorical |
 
 Individual clearance calculation:
@@ -184,19 +181,9 @@ Individual peripheral volume of distribution calculation:
 (V_2/F)_i = 182 \times e^{\eta_{V2,i}}
 ```
 
-CLCR is expressed in mL/min and total body weight in kg.
-The reference CLCR of 100 mL/min is equivalent to 6 L/h.
+## **IIV**
 
-The effects of 57 single-nucleotide polymorphisms (SNPs)
-in OCT1, OCT2, OCT3, MATE1, and PMAT were investigated.
-None were retained as significant covariates.
-
-## **Interindividual Variability (IIV)**
-
-IIV was implemented using exponential random effects.
-
-The reported IIV percentages were converted to variances
-assuming lognormal coefficients of variation.
+exponential equation 
 
 ```math
 \omega^2 =
@@ -251,10 +238,10 @@ Variance-covariance matrix:
 ```math
 \Omega =
 \begin{bmatrix}
-0.111842 & 0.085570 & 0.142779 & 0 \\
-0.085570 & 0.256718 & 0.209614 & 0 \\
-0.142779 & 0.209614 & 0.361583 & 0 \\
-0 & 0 & 0 & 0.450130
+0.11 & 0.086 & 0.14 & 0 \\
+0.086 & 0.26 & 0.21 & 0 \\
+0.143 & 0.21 & 0.36 & 0 \\
+0 & 0 & 0 & 0.45
 \end{bmatrix}
 ```
 
@@ -309,15 +296,8 @@ units require further verification.
 
 ## **Model Reconstruction and Simulation**
 
-The Duong PK model was reconstructed based on the reported
-PK parameters in NONMEM and R with the mrgsolve package
-for single-dose and multiple-dose simulations of
-concentration-time profiles and derivation of systemic
-metformin exposure.
+The Duong PK model was reconstructed based on the reported PK parameters in NONMEM and R with the mrgsolve package for single-dose and multiple-dose simulations of concentration-time profiles and derivation of systemic metformin exposure.
 
-The model incorporates renal function, total body weight,
-formulation- and dose-dependent bioavailability, correlated
-IIV, IOV, and study-specific residual variability.
 
 ## **NONMEM Code**
 
