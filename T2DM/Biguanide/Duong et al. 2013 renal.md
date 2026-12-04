@@ -46,18 +46,13 @@ Xie, M. H., Lacroix, M., Rodda, R., Lyashchenko, A. K., & Cremers, S. (2026).
 
 ## **Structural Model**
 
-- Two-compartment model with first-order elimination.
-- IR formulation: first-order absorption.
-- XR formulation: zero-order absorption.
-- Absorption lag time.
-- Dose- and formulation-dependent relative bioavailability.
-- Creatinine clearance as a covariate on CL/F.
-- Total body weight as a covariate on central volume of distribution.
-- Correlated IIV and interoccasion variability (IOV).
+- Two-compartment model with first-order elimination (IR: first-order absorption; ER: zero-order absorption.)
+- CrCl covariate effect on CL/F.
+- Total BW covariate effect on central Vd.
 
 ## **Model Equations**
 
-### **Immediate-Release Formulation**
+### **IR**
 
 ```math
 \frac{dA_{GUT}}{dt} = -K_a A_{GUT}
@@ -77,7 +72,7 @@ K_a A_{GUT}
 -\frac{Q}{V_2}A_{PERI}
 ```
 
-### **Extended-Release Formulation**
+### **ER**
 
 Zero-order absorption rate:
 
@@ -98,9 +93,6 @@ R_{XR}(t)
 \frac{Q}{V_1}A_{CENT}
 -\frac{Q}{V_2}A_{PERI}
 ```
-
-The zero-order input is active for the absorption duration D
-following the absorption lag time.
 
 Plasma metformin concentration:
 
