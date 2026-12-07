@@ -2,13 +2,13 @@
 
 **Drug class:** Biguanide
 
-**Model type:** PopPK model with pharmacogenetic covariates
+**Model type:** PopPK model (PGx)
 
 **Patient population:** Healthy volunteers (n = 102) and patients with type 2 diabetes (n = 133)
 
 **Model implementation:** R (mrgsolve), NONMEM
 
-**Reconstruction status:** Partial reconstruction; not all covariate coefficients are available.
+**Reconstruction status:** Not all covariate coefficients were available.
 
 ## **Original Publication**
 
@@ -55,15 +55,10 @@ Xie, M. H., Lacroix, M., Rodda, R., Lyashchenko, A. K., & Cremers, S. (2026).
 | Baseline HbA1c (%), median (range) | 7.7 (5.2–11.9) | — | — |
 | Daily metformin dose (mg), median (range) | 1000 (250–2500) | — | — |
 
-The PopPK model was constructed using data from healthy volunteers and the Kaiser Southeast patient cohort.
-
 ## **Structural Model**
 
-- Two-compartment model with first-order elimination.
-- Delayed absorption through one transit compartment followed by first-order absorption.
-- Demographic, renal function, and pharmacogenetic covariates.
-- Correlated IIV between CL/F and Vc/F.
-- Combined additive and proportional residual error models, stratified by study.
+- Two-compartment model with first-order absorption and elimination.
+- Delayed absorption (one transit compartment).
 
 ## **Model Diagram**
 
