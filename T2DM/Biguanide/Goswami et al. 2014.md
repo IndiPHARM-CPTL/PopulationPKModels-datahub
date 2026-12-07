@@ -12,15 +12,9 @@
 
 ## **Original Publication**
 
-Goswami S, Yee SW, Stocker S, Mosley JD, Kubo M, Castro R,
-Mefford JA, Wen C, Liang X, Witte J, Brett C, Maeda S,
-Simpson MD, Hedderson MM, Davis RL, Roden DM,
-Giacomini KM, Savic RM.
-Genetic variants in transcription factors are associated with
-the pharmacokinetics and pharmacodynamics of metformin.
-Clin Pharmacol Ther. 2014;96(3):370–379.
-
-DOI: [10.1038/clpt.2014.109](https://doi.org/10.1038/clpt.2014.109)
+```
+Goswami S, Yee SW, Stocker S, Mosley JD, Kubo M, Castro R, Mefford JA, Wen C, Liang X, Witte J, Brett C, Maeda S, Simpson MD, Hedderson MM, Davis RL, Roden DM, Giacomini KM, Savic RM. Genetic variants in transcription factors are associated with the pharmacokinetics and pharmacodynamics of metformin. Clin Pharmacol Ther. 2014;96(3):370–379. DOI: [10.1038/clpt.2014.109](https://doi.org/10.1038/clpt.2014.109)
+```
 
 ## **Citation**
 
@@ -28,10 +22,11 @@ If you use this model or its simulation outputs in academic or research work, pl
 
 ### **IndiPHARM Model Repository**
 
+```
 Xie, M. H., Lacroix, M., Rodda, R., Lyashchenko, A. K., & Cremers, S. (2026).
 *PopulationPKModels-datahub (IndiPHARM)* (Version 0.1.0) [Computer software].
-
 [GitHub Repository](https://github.com/IndiPHARM-CPTL/PopulationPKModels-datahub)
+```
 
 ## **Study Population**
 
