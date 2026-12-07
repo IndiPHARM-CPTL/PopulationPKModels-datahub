@@ -60,16 +60,43 @@ Xie, M. H., Lacroix, M., Rodda, R., Lyashchenko, A. K., & Cremers, S. (2026).
 - Two-compartment model with first-order absorption and elimination.
 - Delayed absorption (one transit compartment).
 
-## **Model Diagram**
+## **Model**
 
 ```mermaid
 flowchart LR
     A[Transit compartment] -->|Ktr| B[Absorption compartment]
-    B -->|Ka| C[Central compartment]
-    C -->|Q/Vc| D[Peripheral compartment]
+    B -->|Ka| C["Central compartment (Vc/F)"]
+    C -->|Q/Vc| D["Peripheral compartment (Vp/F)"]
     D -->|Q/Vp| C
-    C -->|CL/Vc| E[Elimination]
+    C -->|CL/Vc| E["Elimination (CL/F)"]
+
+    Q["Intercompartmental clearance (Q/F)"]
+    Q -.- C
+    Q -.- D
+
+    WT([Body weight]) -.-> C
+    OCT3([SLC22A3 - rs555754]) -.-> C
+    OCT2([SLC22A2 - rs316019]) -.-> C
+
+    MATE2([SLC47A2 - rs12943590]) -.-> Q
+    ETH([Ethnicity]) -.-> Q
+    ETH -.-> E
+
+    CRCL([CrCL]) -.-> E
+    SP1([SP1 - rs784888]) -.-> E
+
+    classDef compartment fill:#F5D5B8,stroke:#B67A48,color:#000
+    classDef genetic fill:#D4E7BE,stroke:#648C45,color:#000
+    classDef demographic fill:#C5E5ED,stroke:#438B9E,color:#000
+    classDef parameter fill:#F0F0F0,stroke:#777,color:#000
+
+    class A,B,C,D compartment
+    class OCT3,OCT2,MATE2,SP1 genetic
+    class WT,ETH,CRCL demographic
+    class Q,E parameter
 ```
+
+**Figure.** Schematic representation of the metformin popPK model adapted from Goswami et al. (2014). 
 
 ## **Model Equations**
 
