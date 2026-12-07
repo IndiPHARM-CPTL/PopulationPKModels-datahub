@@ -12,7 +12,7 @@ Metformin was a first-line antihyperglycemic drug for T2DM. It primarily reduces
 
 | PK Model | Patient Population | Model |
 |---|---|---|
-| **Nikolaidis et al. (2025)** | Healthy men with high-intensity interval exercise | [Nikolaidis](./Nikolaidis%20et%20al.%202025%20exercise) |
+| **Nikolaidis et al. (2025)** | Healthy men with high-intensity interval exercise | [Nikolaidis](./Nikolaidis%20et%20al.%202025.md) |
 | **Sam et al. (2017)** | Pediatric patients (SLC22A1 polymorphisms) | [Sam](./Sam%20et%20al.%202017%20SLC22A1%20Polymorphisms) |
 | **Goswami et al. (2014)** | Patients with T2DM (pharmacogenomics) | [Goswami](./Goswami%20et%20al.%202014.md) |
 | **Hong et al. (2008)** | Patients with T2DM | [Hong](./Hong%20et%20al.%202008%20T2DM.md)|
