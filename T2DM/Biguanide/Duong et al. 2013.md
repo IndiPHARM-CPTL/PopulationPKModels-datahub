@@ -151,7 +151,6 @@ XR = ER = extended release
 | Formulation | Absorption and Frel | Categorical |
 | Dose | FREL | Categorical |
 
-Individual clearance calculation:
 
 ```math
 (CL/F)_i =
@@ -160,8 +159,6 @@ Individual clearance calculation:
 \times e^{\eta_{CL,i}+\kappa_{CL,ij}}
 ```
 
-Individual central volume of distribution calculation:
-
 ```math
 (V_1/F)_i =
 149 \times
@@ -169,13 +166,9 @@ Individual central volume of distribution calculation:
 \times e^{\eta_{V1,i}+\kappa_{V1,ij}}
 ```
 
-Individual intercompartmental clearance calculation:
-
 ```math
 (Q/F)_i = 12.06 \times e^{\eta_{Q,i}}
 ```
-
-Individual peripheral volume of distribution calculation:
 
 ```math
 (V_2/F)_i = 182 \times e^{\eta_{V2,i}}
