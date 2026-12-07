@@ -98,22 +98,16 @@ flowchart LR
 
 **Figure.** Schematic representation of the metformin popPK model adapted from Goswami et al. (2014). 
 
-## **Model Equations**
-
-Transit compartment:
+## **Equations**
 
 ```math
 \frac{dA_{TR}}{dt} = -K_{tr}A_{TR}
 ```
 
-Absorption compartment:
-
 ```math
 \frac{dA_{GUT}}{dt} =
 K_{tr}A_{TR}-K_aA_{GUT}
 ```
-
-Central compartment:
 
 ```math
 \frac{dA_{CENT}}{dt} =
@@ -123,21 +117,15 @@ K_aA_{GUT}
 +\frac{Q}{V_p}A_{PERI}
 ```
 
-Peripheral compartment:
-
 ```math
 \frac{dA_{PERI}}{dt} =
 \frac{Q}{V_c}A_{CENT}
 -\frac{Q}{V_p}A_{PERI}
 ```
 
-Plasma concentration (ng/mL):
-
 ```math
 C_p = \frac{1000 \times A_{CENT}}{V_c}
 ```
-
-For this explicit one-transit-compartment reconstruction:
 
 ```math
 K_{tr} = \frac{1}{MTT}
@@ -146,11 +134,6 @@ K_{tr} = \frac{1}{MTT}
 ```math
 K_{tr} = \frac{1}{0.207} = 4.831\ h^{-1}
 ```
-
-The conversion from MTT to Ktr assumes one transfer step
-before the first-order absorption compartment. The exact
-parameterization should be verified against the original
-NONMEM control stream.
 
 ## **Population PK Parameters**
 
