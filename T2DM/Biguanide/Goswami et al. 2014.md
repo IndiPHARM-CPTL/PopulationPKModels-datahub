@@ -173,12 +173,6 @@ K_{tr} = \frac{1}{0.207} = 4.831\ h^{-1}
 \times e^{\eta_{CL}}
 ```
 
-The reference value represents an African American
-individual with CrCL of 112 mL/min and the reference
-CC genotype for rs784888.
-
-The rs784888 G allele was associated with an approximately
-12% reduction in CL/F per additional allele.
 
 ```math
 \theta_{SP1} \approx -0.12
@@ -247,16 +241,9 @@ from the original NONMEM control stream.
 
 ## **IIV**
 
-Interindividual variability was implemented using
-exponential random effects.
-
 ```math
 P_i = P_{TV,i}\times e^{\eta_i}
 ```
-
-The original publication labels IIV as percentage
-variance. Accordingly, these values were divided
-by 100 to obtain the provisional ETA variances.
 
 | Parameter | Reported IIV (% variance) | Variance (ω²) | RSE (%) | Bootstrap Median (90% CI) |
 |---|---:|---:|---:|---|
