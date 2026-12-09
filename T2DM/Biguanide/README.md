@@ -25,6 +25,8 @@ Metformin was a first-line antihyperglycemic drug for T2DM. It primarily reduces
 | **Chitnis et al. (2016)** | Healthy volunteers | [Chitnis](./Chitnis%20et%20al.%202016.md) |
 | **Timmins et al. (2005)** | Extended-release metformin formulation (ER/XR) | [Timmins](./Timmins%20et%20al.%20ER_XR%20formulation) |
 
+## **Scoring System**
+
 
 ---
 
