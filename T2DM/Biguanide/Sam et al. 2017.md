@@ -253,19 +253,11 @@ Random effect order: ETA_V, ETA_CL, ETA_KA1, ETA_KA2.
 \end{bmatrix}
 ```
 
-The covariance reported in the final parameter table was retained.
+## **IOV**
 
-No additional correlations were reported for the absorption rate constants.
+None.
 
-## **Interoccasion Variability (IOV)**
-
-No interoccasion variability was reported in the final model.
-
-## **Residual Unexplained Variability (RUV)**
-
-The original publication described an additive residual error model applied to natural log-transformed metformin concentrations.
-
-However, Table 3 reported the residual standard deviation in mg/L.
+## **RUV**
 
 | Parameter | Estimate | RSE (%) | Bootstrap Median (95% CI) |
 |---|---:|---:|---|
