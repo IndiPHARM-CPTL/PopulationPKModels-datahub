@@ -51,20 +51,9 @@ Xie, M. H., Lacroix, M., Rodda, R., Lyashchenko, A. K., & Cremers, S. (2026).
 | Predominant study regimen | 1,000 mg twice daily |
 | Formulation | Noncommercial immediate-release metformin |
 
-Continuous variables are presented as median (range).
-
-The demographic characteristics describe the 30 subjects with PK samples, of whom 28 were included in the final population PK analysis.
-
 ## **Structural Model**
 
 - One-compartment model with first-order elimination.
-- Two parallel absorption compartments with distinct first-order absorption rate constants.
-- A lag time was incorporated into the second absorption pathway.
-- Body weight was incorporated through allometric scaling of CL/F and V/F.
-- Estimated glomerular filtration rate (eGFR) was included as a covariate on CL/F.
-- Correlated interindividual variability was included for CL/F and V/F.
-
-The parallel absorption structure was selected to describe the double peaks observed in 20 of the 28 individual concentration-time profiles.
 
 ## **Model Structure**
 
@@ -85,23 +74,17 @@ flowchart TD
 
 ## **Model Equations**
 
-First absorption compartment:
-
 ```math
 \frac{dA_{GUT1}}{dt}
 =
 -K_{a1}A_{GUT1}
 ```
 
-Second absorption compartment:
-
 ```math
 \frac{dA_{GUT2}}{dt}
 =
 -K_{a2}A_{GUT2}
 ```
-
-Central compartment:
 
 ```math
 \frac{dA_{CENT}}{dt}
@@ -113,26 +96,18 @@ K_{a2}A_{GUT2}
 \frac{CL/F}{V/F}A_{CENT}
 ```
 
-Plasma concentration:
-
 ```math
 C_p =
 \frac{1000 \times A_{CENT}}{V/F}
 ```
 
-Metformin amounts are expressed in mg, time in hours, and plasma concentrations in ng/mL.
-
 ### **Dose Fraction and Delayed Absorption**
-
-At each oral dose administration:
 
 ```math
 A_{GUT1}(t^+)
 =
 A_{GUT1}(t^-)+f \times Dose
 ```
-
-The remaining fraction enters the second absorption compartment after the absorption lag time:
 
 ```math
 A_{GUT2}((t+t_x)^+)
@@ -142,25 +117,15 @@ A_{GUT2}((t+t_x)^-)
 (1-f)\times Dose
 ```
 
-The fraction entering the first absorption compartment is:
-
 ```math
 f=0.446
 ```
-
-The fraction entering the second absorption compartment is:
 
 ```math
 1-f=0.554
 ```
 
-The second absorption pathway begins 2.28 hours after dose administration.
-
-Because the model is parameterized in terms of apparent clearance and apparent volume of distribution, absolute bioavailability is not separately applied in this model reconstruction.
-
 ## **Population PK Parameters**
-
-The population PK parameters were reconstructed from Table 3 of Sam et al. (2017).
 
 | Parameter | Description | Estimate | Unit | RSE (%) |
 |---|---|---:|---|---:|
@@ -176,31 +141,15 @@ The population PK parameters were reconstructed from Table 3 of Sam et al. (2017
 | REF_WT | Reference body weight | 77.6 | kg | — |
 | REF_EGFR | Reference eGFR | 116* | mL/min/1.73 m² | — |
 
-*The reference eGFR of 116 was adopted from the reported population median. The exact reference eGFR used in the final NONMEM control stream was not explicitly specified.
-
-### **Bootstrap Results**
-
-| Parameter | Bootstrap Median | 95% CI |
-|---|---:|---|
-| KA1 | 0.292 | 0.124–0.689 |
-| KA2 | 0.141 | 0.00139–47.8 |
-| CL/F | 68.3 | 59.6–79.3 |
-| V/F | 29.2 | 1.00–61.9 |
-| TX | 2.20 | 0.0318–2.85 |
-| FRAC | 0.468 | 0.280–0.985 |
-| POW_EGFR | 1.08 | 0.008–1.84 |
-
-The bootstrap analysis was performed using 1,000 resampled datasets.
-
 ## **Covariates**
 
-| Covariate | Associated PK Parameter | Relationship |
-|---|---|---|
-| Body weight (WT) | CL/F | Allometric |
-| Body weight (WT) | V/F | Linear scaling |
-| eGFR | CL/F | Power function |
+| Covariate | Associated PK Parameter | 
+|---|---|
+| Body weight (WT) | CL/F |
+| Body weight (WT) | V/F |
+| eGFR | CL/F |
 
-### **Individual Clearance**
+### **Clearance**
 
 ```math
 (CL/F)_i =
@@ -213,7 +162,7 @@ The bootstrap analysis was performed using 1,000 resampled datasets.
 e^{\eta_{CL}}
 ```
 
-### **Individual Volume of Distribution**
+### **Volume of Distribution**
 
 ```math
 (V/F)_i =
@@ -224,7 +173,7 @@ e^{\eta_{CL}}
 e^{\eta_V}
 ```
 
-### **Individual Absorption Rate Constants**
+### **Absorption Rate Constants**
 
 ```math
 K_{a1,i}
@@ -238,39 +187,7 @@ K_{a2,i}
 0.139 \times e^{\eta_{KA2}}
 ```
 
-### **Covariate Selection**
-
-| Covariate | Associated Parameter | ΔMOFV | P-value | Retained |
-|---|---|---:|---|---|
-| Glucose | V/F | -4.674 | <0.05 | No |
-| eGFR | CL/F | -6.658 | <0.01 | Yes |
-| Left arm fat | KA1 | -6.587 | <0.01 | No |
-
-Among the additional covariates investigated, eGFR was retained in the final multivariate model (P <0.001).
-
-SLC22A1 genetic polymorphisms were investigated but were not identified as significant covariates on metformin PK parameters.
-
-## **Estimated Glomerular Filtration Rate**
-
-Renal function was estimated using the revised Schwartz equation.
-
-```math
-eGFR =
-0.413 \times
-\frac{HT}{SCr}
-```
-
-Where:
-
-- HT: Height in cm.
-- SCr: Serum creatinine in mg/dL.
-- eGFR: Estimated glomerular filtration rate in mL/min/1.73 m².
-
-The indexed eGFR is used directly in the reconstructed covariate equation.
-
-## **Interindividual Variability (IIV)**
-
-Interindividual variability was described using exponential random effects.
+## **IIV**
 
 ```math
 P_i =
@@ -281,32 +198,22 @@ P_{TV}\times e^{\eta_i}
 \eta \sim N(0,\Omega)
 ```
 
-The original publication reported IIV directly as variances (ω²). Therefore, the reported values were directly implemented without further conversion from CV%.
-
 | Parameter | Reported CV (%) | Variance (ω²) | ETA SD | RSE (%) |
 |---|---:|---:|---:|---:|
-| V/F | 63.7 | 0.406 | 0.637 | 37.7 |
-| CL/F | 28.4 | 0.0804 | 0.284 | 38.3 |
-| KA1 | 32.1 | 0.103 | 0.321 | 38.3 |
-| KA2 | 56.9 | 0.324 | 0.569 | 39.2 |
-
-The CV values reported in the publication are consistent with the approximation:
+| V/F | 63.7 | 0.41 | 0.64 | 37.7 |
+| CL/F | 28.4 | 0.081 | 0.29 | 38.3 |
+| KA1 | 32.1 | 0.10 | 0.32 | 38.3 |
+| KA2 | 56.9 | 0.32 | 0.57 | 39.2 |
 
 ```math
 CV(\%)=100\sqrt{\omega^2}
 ```
 
-The reported variances were retained rather than recalculated using an alternative CV-to-variance conversion.
-
 ### **Covariance between CL/F and V/F**
-
-The covariance between the random effects of CL/F and V/F was reported as 0.129.
 
 ```math
 \mathrm{Cov}(\eta_V,\eta_{CL})=0.129
 ```
-
-The corresponding correlation coefficient was calculated as:
 
 ```math
 \rho_{V,CL}
