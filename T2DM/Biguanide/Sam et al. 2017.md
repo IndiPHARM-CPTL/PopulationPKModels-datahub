@@ -143,7 +143,7 @@ f=0.446
 
 ## **Covariates**
 
-| Covariate | Associated PK Parameter | 
+| Covariate | PK Parameter | 
 |---|---|
 | Body weight (WT) | CL/F |
 | Body weight (WT) | V/F |
@@ -215,33 +215,13 @@ CV(\%)=100\sqrt{\omega^2}
 \mathrm{Cov}(\eta_V,\eta_{CL})=0.129
 ```
 
-```math
-\rho_{V,CL}
-=
-\frac{
-\mathrm{Cov}(\eta_V,\eta_{CL})
-}{
-\sqrt{\omega_V^2}
-\sqrt{\omega_{CL}^2}
-}
-```
 
-```math
-\rho_{V,CL}
-=
-\frac{0.129}{
-\sqrt{0.406}\times\sqrt{0.0804}
-}
-\approx 0.714
-```
 
-| Random Effects | Covariance | Calculated Correlation |
-|---|---:|---:|
-| ETA_V and ETA_CL | 0.129 | 0.714 |
+| Random Effects | Covariance | 
+|---|---:|
+| ETA_V and ETA_CL | 0.129 |
 
 ### **Variance-Covariance Matrix**
-
-Random effect order: ETA_V, ETA_CL, ETA_KA1, ETA_KA2.
 
 ```math
 \Omega =
@@ -263,43 +243,8 @@ None.
 |---|---:|---:|---|
 | Residual error SD | 1.58 | 16.9 | 1.14 (1.09–1.24) |
 
-### **Interpretation 1: Additive Error on the Original Concentration Scale**
-
-If the reported residual standard deviation represents an additive error of 1.58 mg/L:
-
-```math
-C_{obs}
-=
-C_{pred}+\epsilon_{ADD}
-```
-
-```math
-\sigma^2_{ADD}
-=
-1.58^2
-=
-2.4964
-```
-
-For concentrations expressed in ng/mL:
-
-```math
-SD_{ADD}
-=
-1.58 \times 1000
-=
-1580 \ \mathrm{ng/mL}
-```
-
-```math
-\sigma^2_{ADD}
-=
-1580^2
-=
-2496400
-```
-
-### **Interpretation 2: Additive Error on the Logarithmic Scale**
+### **Interpretation: Additive Error on the Logarithmic Scale**
+In the article of Sam et al., the authors stated that plasma concentrations of metformin were natural log-transformed before the analysis. The intersubject variability in the PK parameters was modeled assuming an exponential model. Residual variability was modeled using an additive model.
 
 If the residual standard deviation of 1.58 refers to the log-transformed concentration scale:
 
@@ -320,10 +265,6 @@ C_{obs}
 =
 C_{pred}\times e^\epsilon
 ```
-
-These two error models are not equivalent.
-
-The reconstructed model provides both interpretations as optional simulation settings. Residual error is disabled by default until the original error model can be confirmed.
 
 | ERRMODE | Residual Error Model |
 |---|---|
