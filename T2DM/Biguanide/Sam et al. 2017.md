@@ -266,25 +266,10 @@ C_{obs}
 C_{pred}\times e^\epsilon
 ```
 
-| ERRMODE | Residual Error Model |
-|---|---|
-| 0 | No residual error |
-| 1 | Additive error on original concentration scale |
-| 2 | Additive error on logarithmic concentration scale |
 
 ## **Model Reconstruction and Simulation**
 
-The Sam PopPK model was reconstructed from the reported structural parameters, covariate relationships, and variance-covariance matrix using NONMEM and R with the mrgsolve package.
-
-The model supports:
-
-- Single-dose concentration-time simulations.
-- Multiple-dose concentration-time simulations.
-- Steady-state concentration-time simulations.
-- Parallel absorption with delayed secondary absorption.
-- Simulation of interindividual variability.
-- Evaluation of body weight and eGFR as PK covariates.
-- Derivation of systemic metformin exposure.
+The Sam PopPK model was reconstructed from the reported PK parameter estimates, covariate, and variance matrix using NONMEM and R with the mrgsolve package.
 
 The original model used NONMEM ADVAN5 TRANS1. The reconstructed NONMEM model uses ADVAN13 to implement the equivalent differential equations.
 
