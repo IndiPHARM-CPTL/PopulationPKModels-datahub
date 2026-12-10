@@ -53,7 +53,7 @@ Xie, M. H., Lacroix, M., Rodda, R., Lyashchenko, A. K., & Cremers, S. (2026).
 
 ## **Structural Model**
 
-- One-compartment model with first-order elimination.
+- One-compartment model with two parallel first-order absorption paths and first-order elimination.
 
 ## **Model Structure**
 
@@ -215,8 +215,6 @@ CV(\%)=100\sqrt{\omega^2}
 \mathrm{Cov}(\eta_V,\eta_{CL})=0.129
 ```
 
-
-
 | Random Effects | Covariance | 
 |---|---:|
 | ETA_V and ETA_CL | 0.129 |
@@ -246,8 +244,6 @@ None.
 ### **Interpretation: Additive Error on the Logarithmic Scale**
 In the article of Sam et al., the authors stated that plasma concentrations of metformin were natural log-transformed before the analysis. The intersubject variability in the PK parameters was modeled assuming an exponential model. Residual variability was modeled using an additive model.
 
-If the residual standard deviation of 1.58 refers to the log-transformed concentration scale:
-
 ```math
 \ln(C_{obs})
 =
@@ -258,8 +254,6 @@ If the residual standard deviation of 1.58 refers to the log-transformed concent
 \epsilon \sim N(0,2.4964)
 ```
 
-Back-transformation gives:
-
 ```math
 C_{obs}
 =
@@ -267,19 +261,10 @@ C_{pred}\times e^\epsilon
 ```
 
 
-## **Model Reconstruction and Simulation**
-
-The Sam PopPK model was reconstructed from the reported PK parameter estimates, covariate, and variance matrix using NONMEM and R with the mrgsolve package.
-
-The original model used NONMEM ADVAN5 TRANS1. The reconstructed NONMEM model uses ADVAN13 to implement the equivalent differential equations.
-
 ## **NONMEM Code**
 
-```nonmem
+```
 $PROBLEM SAM METFORMIN PEDIATRIC POPPK MODEL 2017
-
-; One-compartment model with two parallel absorption pathways
-; Delayed input into second absorption compartment
 
 $INPUT ID TIME AMT DV EVID MDV CMT RATE WT EGFR
 
@@ -300,7 +285,6 @@ TVCL  = THETA(3)
 TVV   = THETA(4)
 TX    = THETA(5)
 FRAC  = THETA(6)
-
 POWEGFR = THETA(7)
 REFWT   = 77.6
 REFEGFR = 116
@@ -314,76 +298,52 @@ CL = CL*EXP(ETA(2))
 
 V = TVV*(WT/REFWT)*EXP(ETA(1))
 
-; Dose fraction allocated to each absorption compartment
-
 F1 = FRAC
 F2 = 1-FRAC
 
-; Delayed second absorption pathway
-
 ALAG2 = TX
 
-; Central concentration in ng/mL
-
 S3 = V/1000
-
-; Residual error setting
-; 0 = No residual error
-; 1 = Additive original concentration scale
-; 2 = Additive logarithmic concentration scale
 
 ERRMODE = 0
 RUVSD = 1.58
 
 $DES
-
 DADT(1) = -KA1*A(1)
-
 DADT(2) = -KA2*A(2)
-
 DADT(3) = KA1*A(1)
 DADT(3) = DADT(3)+KA2*A(2)
 DADT(3) = DADT(3)-(CL/V)*A(3)
 
 $ERROR
-
 IPRED = F
-
 Y = IPRED
-
 IF (ERRMODE.EQ.1) THEN
     Y = IPRED+1000*RUVSD*EPS(1)
 ENDIF
-
 IF (ERRMODE.EQ.2) THEN
     Y = IPRED*EXP(RUVSD*EPS(1))
 ENDIF
 
 $THETA
-
 (0,0.335)      ; KA1 (1/h)
 (0,0.139)      ; KA2 (1/h)
 (0,68.1)       ; CL/F (L/h)
 (0,28.8)       ; V/F (L)
 (0,2.28)       ; TX (h)
 (0,0.446,1)    ; Fraction entering GUT1
-1.10          ; eGFR exponent on CL/F
+1.10           ; eGFR exponent on CL/F
 
 $OMEGA BLOCK(2)
-
 0.406
 0.129 0.0804
 
-; ETA(1) = V/F
-; ETA(2) = CL/F
 
 $OMEGA
-
 0.103     ; ETA(3): KA1
 0.324     ; ETA(4): KA2
 
 $SIGMA
-
 1 FIX     ; Standardized residual random effect
 
 $SIMULATION (123456) ONLYSIM
@@ -394,58 +354,27 @@ NOPRINT ONEHEADER NOAPPEND
 FILE=metformin_sam_tab.csv
 ```
 
-### **NONMEM Dosing Dataset**
-
-Each oral dose must be represented by two dosing records at the same nominal administration time.
-
-The full nominal dose is entered in both dosing records because the dose fractions are applied internally using F1 and F2.
-
-Example:
-
-```csv
-ID,TIME,AMT,DV,EVID,MDV,CMT,RATE,WT,EGFR
-1,0,1000,0,1,1,1,0,77.6,116
-1,0,1000,0,1,1,2,0,77.6,116
-1,0.25,0,0,0,0,3,0,77.6,116
-1,0.5,0,0,0,0,3,0,77.6,116
-1,1,0,0,0,0,3,0,77.6,116
-1,2,0,0,0,0,3,0,77.6,116
-1,4,0,0,0,0,3,0,77.6,116
-1,8,0,0,0,0,3,0,77.6,116
-1,12,0,0,0,0,3,0,77.6,116
-```
-
-Although two nominal dosing records are entered, their effective doses sum to one administered dose.
-
-The dose should not be manually fractionated in the dataset when F1 and F2 are applied within the model.
 
 ## **R Code**
 
-```r
+```
 library(mrgsolve)
 library(dplyr)
 library(ggplot2)
 
 metformin_pk <- '
 $PROB
-- Sam et al. 2017 metformin
-- Pediatric population PK model
-- One-compartment with two parallel absorption pathways
+- Sam et al., pediatric metformin
 
 $PARAM @annotated
-
-KA1      : 0.335 : First absorption rate constant (1/h)
-KA2      : 0.139 : Second absorption rate constant (1/h)
-
+KA1      : 0.335 : Absorption rate constant 1 (1/h)
+KA2      : 0.139 : Absorption rate constant 2 (1/h)
 CL       : 68.1  : Apparent clearance (L/h)
 V        : 28.8  : Apparent volume of distribution (L)
-
-FRAC     : 0.446 : Fraction entering first absorption pathway
-TX       : 2.28  : Lag time for second absorption pathway (h)
-
+FRAC     : 0.446 : Fraction - first absorption pathway
+TX       : 2.28  : Lag time for second absorption (h)
 WT       : 77.6  : Body weight (kg)
 EGFR     : 116   : Estimated GFR (mL/min/1.73 m2)
-
 REF_WT   : 77.6  : Reference body weight (kg)
 REF_EGFR : 116   : Provisional reference eGFR
 
@@ -454,7 +383,7 @@ POW_WT_V  : 1    : Body weight exponent on V/F
 POW_EGFR  : 1.10 : eGFR exponent on CL/F
 
 ERRMODE  : 0     : Residual error model selection
-RUV_SD   : 1.58  : Reported residual error standard deviation
+RUV_SD   : 1.58  : Residual error standard deviation
 
 $CMT @annotated
 
@@ -463,21 +392,17 @@ GUT2 : Second absorption compartment (mg)
 CENT : Central compartment (mg)
 
 $OMEGA @block @labels ETA_V ETA_CL
-
 0.406
 0.129 0.0804
 
 $OMEGA @labels ETA_KA1 ETA_KA2
-
 0.103
 0.324
 
 $SIGMA @labels EPS_RUV
-
 1
 
 $MAIN
-
 double KA1i = KA1 * exp(ETA_KA1);
 double KA2i = KA2 * exp(ETA_KA2);
 
@@ -490,33 +415,21 @@ double Vi = V *
             pow(WT/REF_WT, POW_WT_V) *
             exp(ETA_V);
 
-// Relative dose fractions
-
 F_GUT1 = FRAC;
 F_GUT2 = 1.0 - FRAC;
-
-// Lag time for secondary absorption
-
 ALAG_GUT2 = TX;
 
 $ODE
-
 dxdt_GUT1 = -KA1i * GUT1;
-
 dxdt_GUT2 = -KA2i * GUT2;
-
 dxdt_CENT = KA1i * GUT1
             + KA2i * GUT2
             - (CLi/Vi) * CENT;
 
 $TABLE
-
 capture CP_ngmL = 1000.0 * CENT/Vi;
-
 capture IPRED = CP_ngmL;
-
 capture DV = IPRED;
-
 if(ERRMODE == 1) {
   DV = IPRED + 1000.0 * RUV_SD * EPS_RUV;
 }
@@ -531,33 +444,10 @@ KA1i KA2i CLi Vi CP_ngmL IPRED DV
 mod <- mcode("metformin_sam_pk", metformin_pk)
 ```
 
-
 ## **Note**
-
-- Small pediatric population (n = 28) with severe obesity and insulin resistance. The study samples may have been stored over 9 years under -80°C until analysis. 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-- The study population had relatively preserved renal function, with eGFR ranging from 93 to 180 mL/min/1.73 m². Extrapolation to patients with renal impairment requires caution.
-- The two parallel absorption pathways provide flexibility for describing double-peak concentration-time profiles but may not represent anatomically distinct absorption sites.
-- The second absorption rate constant (KA2) had a particularly wide bootstrap confidence interval (0.00139–47.8 h⁻¹), suggesting limited parameter robustness or identifiability.
-- The apparent volume of distribution also had a wide bootstrap confidence interval.
-- The model was developed primarily using steady-state PK data from a noncommercial immediate-release formulation. Its applicability to other formulations and single-dose conditions requires further evaluation.
-- The reference eGFR of 116 mL/min/1.73 m² was inferred from the reported population median.
-- The parameter labeled F in Table 3 was interpreted as the absorption fraction f, as defined in the structural model and table footnote, rather than absolute oral bioavailability.
-- The Methods section describes additive residual variability on log-transformed concentrations, whereas Table 3 reports the residual standard deviation in mg/L. The original residual error implementation requires clarification.
-- The structural model and random-effects covariance matrix are reconstructable, but the complete statistical reproduction remains provisional.
+- Small pediatric population (n = 28) with severe obesity and insulin resistance. The study samples may have been stored over 9 years under -80°C until analysis.
+- This is the only metformin model with parallel absorption, which describes double-peak concentration-time profiles. 
+- Ka2 has a wide bootstrap CI (0.00139 - 47.8), as well as Vd. 
 
 Updated 12/09/2026, by Merilyn.
 
