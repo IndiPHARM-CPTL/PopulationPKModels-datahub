@@ -21,12 +21,11 @@ Yoon H, Cho HY, Yoo HD, Kim SM, Lee YB. Influences of organic cation transporter
 If you use this model or its simulation outputs in academic or research work, please cite both the original publication and the IndiPHARM model repository.
 
 ### **IndiPHARM Model Repository**
-
+```
 Xie, M. H., Lacroix, M., Rodda, R., Lyashchenko, A. K., & Cremers, S. (2026).
 *PopulationPKModels-datahub (IndiPHARM)* (Version 0.1.0) [Computer software].
-
 [GitHub Repository](https://github.com/IndiPHARM-CPTL/PopulationPKModels-datahub)
-
+```
 ## **Study Population**
 
 | Baseline Characteristics | Mean ± SD | Range |
