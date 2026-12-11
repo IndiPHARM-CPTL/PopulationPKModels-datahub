@@ -48,7 +48,6 @@ Xie, M. H., Lacroix, M., Rodda, R., Lyashchenko, A. K., & Cremers, S. (2026).
 ## **Structural Model**
 - One-compartment model with first-order absorption and elimination, absorption lag time.
 - OCT2 and OCTN1 are genetic polymorphisms as covariate effects on CL/F, and BW as a covariate on V/F.
-- Exponential interindividual variability on CL/F, V/F, KA, and TLAG.
 
 ## **Model Structure**
 
@@ -105,11 +104,11 @@ A_{GUT}((t+T_{lag})^-)+Dose
 
 ## **Covariates**
 
-| Covariate | Associated PK Parameter | Relationship |
-|---|---|---|
-| OCT2-808G>T | CL/F | Categorical, fractional change |
-| OCTN1-917C>T | CL/F | Categorical, fractional change |
-| Body weight (WT) | V/F | Linear |
+| Covariate | Associated PK Parameter | 
+|---|---|
+| OCT2-808G>T | CL/F | 
+| OCTN1-917C>T | CL/F | 
+| Body weight (WT) | V/F | 
 
 ```math
 (CL/F)_i =
@@ -144,51 +143,6 @@ T_{lag,i}
 ```
 
 ## **Pharmacogenetic Covariates**
-
-### **Effect of OCT2 Polymorphism on CL/F**
-
-```math
-CL/F =
-136 \times (1-0.248)
-```
-
-```math
-CL/F = 102.272 \ \mathrm{L/h}
-```
-
-The OCT2 variant was associated with a 24.8% reduction in clearance.
-
-### **Effect of OCTN1 Polymorphism on CL/F**
-
-```math
-CL/F =
-136 \times (1-0.234)
-```
-
-```math
-CL/F = 104.176 \ \mathrm{L/h}
-```
-
-The OCTN1 variant was associated with a 23.4% reduction in clearance.
-
-### **Combined Effect of OCT2 and OCTN1 Polymorphisms**
-
-```math
-CL/F =
-136 \times (1-0.248)
-\times (1-0.234)
-```
-
-```math
-CL/F = 78.340 \ \mathrm{L/h}
-```
-
-```math
-\left(1-\frac{78.340}{136}\right)
-\times 100
-=
-42.40\%
-```
 
 ### **Genotype-Specific Population Clearance**
 
@@ -252,22 +206,11 @@ Random effect order: ETA_CL, ETA_V, ETA_KA, ETA_TLAG.
 \end{bmatrix}
 ```
 
-### **Bootstrap Results for IIV**
-
-| Parameter | Bootstrap Median | 95% CI |
-|---|---:|---|
-| CL/F | 0.0800 | 0.0600–0.106 |
-| V/F | 0.287 | 0.207–0.387 |
-| KA | 0.0561 | 0.0461–0.0680 |
-| TLAG | 0.278 | 0.167–0.441 |
-
 ## **IOV**
 
-No interoccasion variability was reported in the final model.
+None. 
 
 ## **RUV**
-
-A proportional residual error model was implemented.
 
 ```math
 C_{obs}
@@ -286,23 +229,6 @@ C_{pred}(1+\epsilon_{PROP})
 | Proportional residual error SD | 0.1706 | — | — |
 | Proportional residual error (%) | 17.06 | — | — |
 
-Calculation of residual error standard deviation:
-
-```math
-\sigma_{PROP}
-=
-\sqrt{0.0291}
-=
-0.1706
-```
-
-```math
-0.1706 \times 100
-=
-17.06\%
-```
-
-The proportional residual error variance of 0.0291 was directly incorporated into NONMEM and mrgsolve.
 
 ## **Model Reconstruction and Simulation**
 
@@ -310,10 +236,8 @@ The Yoon PopPK model was reconstructed based on the reported PK parameters in NO
 
 ## **NONMEM Code**
 
-```nonmem
+```
 $PROBLEM YOON METFORMIN POPPK MODEL 2013
-
-; Pharmacogenetic covariates on metformin clearance
 
 $INPUT ID TIME AMT DV EVID MDV CMT RATE WT OCT2 OCTN1
 
@@ -322,53 +246,29 @@ $DATA metformin_yoon_nonmem.csv IGNORE=@
 $SUBROUTINES ADVAN2 TRANS2
 
 $PK
-
 TVKA   = THETA(1)
 TVCL   = THETA(2)
 TVV    = THETA(3)
 TVTLAG = THETA(4)
-
 THOCT2  = THETA(5)
 THOCTN1 = THETA(6)
 THBW    = THETA(7)
-
-; Provisional reference body weight
-
 REFWT = 67.74
-
-; Individual absorption rate constant
-
 KA = TVKA*EXP(ETA(3))
-
-; Genetic effects on clearance
-
 CL = TVCL*(1+THOCT2*OCT2)
 CL = CL*(1+THOCTN1*OCTN1)
 CL = CL*EXP(ETA(1))
-
-; Body weight effect on volume
-
 V = TVV*(1+THBW*(WT-REFWT))
 V = V*EXP(ETA(2))
-
-; Absorption lag time
-
 TLAG = TVTLAG*EXP(ETA(4))
-
 ALAG1 = TLAG
-
-; Concentration in ng/mL
-
 S2 = V/1000
 
 $ERROR
-
 IPRED = F
-
 Y = IPRED*(1+EPS(1))
 
 $THETA
-
 (0,0.248)     ; KA (1/h)
 (0,136)       ; CL/F (L/h)
 (0,112)       ; V/F (L)
@@ -378,14 +278,12 @@ $THETA
 0.0183        ; Body weight effect on V/F
 
 $OMEGA
-
 0.0800        ; ETA_CL
 0.295         ; ETA_V
 0.0572        ; ETA_KA
 0.281         ; ETA_TLAG
 
 $SIGMA
-
 0.0291        ; Proportional residual variance
 
 $SIMULATION (123456) ONLYSIM
@@ -398,17 +296,14 @@ FILE=metformin_yoon_tab.csv
 
 ## **R Code**
 
-```r
+```
 library(mrgsolve)
 library(dplyr)
 library(ggplot2)
 
 metformin_pk <- '
 $PROB
-- Yoon et al. 2013 metformin
-- One-compartment model
-- First-order absorption and elimination
-- Pharmacogenetic covariates on clearance
+- Yoon et al. metformin 
 
 $PARAM @annotated
 
@@ -416,10 +311,8 @@ KA         : 0.248  : Absorption rate constant (1/h)
 CL         : 136    : Apparent clearance (L/h)
 V          : 112    : Apparent volume of distribution (L)
 TLAG       : 0.182  : Absorption lag time (h)
-
 WT         : 67.74  : Body weight (kg)
 REF_WT     : 67.74  : Provisional reference weight (kg)
-
 OCT2       : 0      : OCT2 variant carrier (0 or 1)
 OCTN1      : 0      : OCTN1 variant carrier (0 or 1)
 
@@ -485,16 +378,5 @@ mod <- mcode("metformin_yoon_pk", metformin_pk)
 
 
 ## **Note**
-
-- The model was developed exclusively in healthy Korean male volunteers, which may limit its applicability to female patients, other ethnic populations, older adults, and patients with T2DM.
-- The model was developed using single-dose bioequivalence data. Multiple-dose and steady-state simulations require further validation.
-- Renal function was not incorporated as a covariate in the final model.
-- The OCTN1 covariate coefficient had a relatively high RSE of 61.1%, indicating substantial uncertainty in its estimated effect.
-- The genetic covariates were implemented as binary variant-carrier indicators rather than allele counts.
-- No homozygous OCT2-808TT subjects were observed in the original study, limiting evaluation of allele-dose effects.
-- The reference body weight was assumed to be 67.74 kg, the reported population mean, because the exact centering value could not be confirmed.
-- The model exhibits absorption-limited terminal kinetics at the reference parameter values because KA is smaller than the elimination rate constant.
-- Independent validation of the reconstructed model against the original individual-level PK data has not been performed.
-
 Updated 12/11/2026, by Merilyn.
 
