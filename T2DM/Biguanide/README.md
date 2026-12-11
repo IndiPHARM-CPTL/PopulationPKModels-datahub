@@ -21,7 +21,7 @@ Metformin was a first-line antihyperglycemic drug for T2DM. It primarily reduces
 | **Hong et al. (2008)** | Patients with T2DM | [Hong](./Metformin_Hong%20et%20al.%202008%20T2DM.md)|
 | **Nikolaidis et al. (2025)** | Healthy men with high-intensity exercise | [Nikolaidis](./Metformin_Nikolaidis%20et%20al.%202025.md) |
 | **Sam et al. (2017)** | Pediatric patients (SLC22A1) | [Sam](./Metformin_Sam%20et%20al.%202017.md) |
-| **Sinnappah et al. (2020)** | Patients receiving intermittent hemodialysis | [Sinnappah](./Sinnappah%20et%20al.%202020%20intermittent%20haemodialysis) |
+| **Sinnappah et al. (2020)** | Patients receiving intermittent hemodialysis | [Sinnappah](./Metformin_Sinnappah%20et%20al.%202020.md) |
 | **Yoon et al. (2013)** | Healthy volunteers (PGx) | [Yoon](./Metformin_Yoon%20et%20al.%202013.md) |
 
 ## **Scoring System**
