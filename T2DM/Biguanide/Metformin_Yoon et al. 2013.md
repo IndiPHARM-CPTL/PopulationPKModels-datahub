@@ -40,10 +40,10 @@ Xie, M. H., Lacroix, M., Rodda, R., Lyashchenko, A. K., & Cremers, S. (2026).
 | Female | 0 |
 | Ethnicity | Korean |
 | Patient population | Healthy volunteers |
-| Study design | Retrospective analysis of five bioequivalence studies |
+| Study design | Retrospective analysis of 5 bioequivalence studies |
 | Dose | Single oral dose of 500 mg |
-| Formulation | Immediate-release metformin |
-| Administration condition | Fasting |
+| Formulation | IR metformin |
+| Administration | Fasting |
 
 ## **Structural Model**
 - One-compartment model with first-order absorption and elimination, absorption lag time.
@@ -145,29 +145,6 @@ T_{lag,i}
 
 ## **Pharmacogenetic Covariates**
 
-### **Genotype Coding**
-
-| Gene | Polymorphism | Genotype | Indicator |
-|---|---|---|---:|
-| SLC22A2 (OCT2) | 808G>T | GG | 0 |
-| SLC22A2 (OCT2) | 808G>T | GT or TT | 1 |
-| SLC22A4 (OCTN1) | 917C>T | CC | 0 |
-| SLC22A4 (OCTN1) | 917C>T | CT or TT | 1 |
-
-### **Reported Variant Allele Frequencies**
-
-| Gene | Polymorphism | Variant Allele Frequency | Retained in Final Model |
-|---|---|---:|---|
-| OCT1 | 1022C>T | 13.5% | No |
-| OCT2 | 602C>T | 0.5% | No |
-| OCT2 | 808G>T | 7.8% | Yes |
-| OCTN1 | 917C>T | 62.5% | Yes |
-| MATE1 | 191G>A | 0.5% | No |
-| MATE1 | 373C>T | 0.5% | No |
-| MATE2-K | 130G>A | 45.8% | No |
-
-Allele frequencies are not equivalent to the prevalence of variant carriers.
-
 ### **Effect of OCT2 Polymorphism on CL/F**
 
 ```math
@@ -179,7 +156,7 @@ CL/F =
 CL/F = 102.272 \ \mathrm{L/h}
 ```
 
-The OCT2 variant was associated with a 24.8% reduction in apparent clearance.
+The OCT2 variant was associated with a 24.8% reduction in clearance.
 
 ### **Effect of OCTN1 Polymorphism on CL/F**
 
@@ -192,7 +169,7 @@ CL/F =
 CL/F = 104.176 \ \mathrm{L/h}
 ```
 
-The OCTN1 variant was associated with a 23.4% reduction in apparent clearance.
+The OCTN1 variant was associated with a 23.4% reduction in clearance.
 
 ### **Combined Effect of OCT2 and OCTN1 Polymorphisms**
 
@@ -205,8 +182,6 @@ CL/F =
 ```math
 CL/F = 78.340 \ \mathrm{L/h}
 ```
-
-Percentage reduction in clearance:
 
 ```math
 \left(1-\frac{78.340}{136}\right)
@@ -224,18 +199,12 @@ Percentage reduction in clearance:
 | Wild type | Variant | 104.18 | -23.4 |
 | Variant | Variant | 78.34 | -42.4 |
 
-These values represent typical population clearance before incorporating individual random effects.
-
 ### **Theoretical Effect on Systemic Exposure**
-
-Assuming linear pharmacokinetics:
 
 ```math
 AUC_{0-\infty} =
 \frac{Dose}{CL/F}
 ```
-
-Relative exposure compared with the combined wild-type genotype:
 
 ```math
 AUC_{ratio}
@@ -250,11 +219,8 @@ AUC_{ratio}
 | Wild type | Variant | 1.305 | +30.5 |
 | Variant | Variant | 1.736 | +73.6 |
 
-These values are model-derived theoretical exposure ratios, not directly observed clinical outcomes.
 
 ## **IIV**
-
-Interindividual variability was described using exponential random effects.
 
 ```math
 P_i =
@@ -265,8 +231,6 @@ P_{TV} \times e^{\eta_i}
 \eta \sim N(0,\Omega)
 ```
 
-The original publication reported IIV directly as variance (ω²). Therefore, the reported estimates were incorporated without further conversion.
-
 | Parameter | Variance (ω²) | ETA SD | RSE (%) | Shrinkage (%) |
 |---|---:|---:|---:|---:|
 | CL/F | 0.0800 | 0.283 | 13.4 | 1.20 |
@@ -275,8 +239,6 @@ The original publication reported IIV directly as variance (ω²). Therefore, th
 | TLAG | 0.281 | 0.530 | 24.6 | 24.8 |
 
 ### **Variance-Covariance Matrix**
-
-No covariance terms were reported in Table III. The reconstructed model therefore assumes independent random effects.
 
 Random effect order: ETA_CL, ETA_V, ETA_KA, ETA_TLAG.
 
@@ -514,66 +476,13 @@ capture IPRED = CP_ngmL;
 capture DV = IPRED * (1.0 + EPS_PROP);
 
 $CAPTURE
-
 KAi CLi Vi TLAGi
 WT OCT2 OCTN1
-
 '
 
 mod <- mcode("metformin_yoon_pk", metformin_pk)
 ```
 
-## **Example: Genotype-Specific Simulation**
-
-```r
-genotypes <- data.frame(
-  ID = 1:4,
-  OCT2 = c(0, 1, 0, 1),
-  OCTN1 = c(0, 0, 1, 1),
-  WT = rep(67.74, 4),
-  GENOTYPE = c(
-    "OCT2 WT / OCTN1 WT",
-    "OCT2 Variant / OCTN1 WT",
-    "OCT2 WT / OCTN1 Variant",
-    "OCT2 Variant / OCTN1 Variant"
-  )
-)
-
-dose <- ev(amt = 500, cmt = 1)
-
-out <- mod %>%
-  zero_re() %>%
-  idata_set(genotypes %>% select(-GENOTYPE)) %>%
-  mrgsim(
-    events = dose,
-    end = 24,
-    delta = 0.05
-  ) %>%
-  as_tibble() %>%
-  left_join(
-    genotypes %>% select(ID, GENOTYPE),
-    by = "ID"
-  )
-
-ggplot(out, aes(
-  x = time,
-  y = CP_ngmL,
-  color = GENOTYPE
-)) +
-  geom_line(linewidth = 1) +
-  labs(
-    title = "Effect of OCT2 and OCTN1 Polymorphisms",
-    subtitle = "Yoon et al. (2013)",
-    x = "Time (h)",
-    y = "Metformin concentration (ng/mL)",
-    color = "Genotype"
-  ) +
-  theme_bw()
-```
-
-The example compares typical concentration-time profiles across four genotype combinations using the single-dose regimen investigated in the original study.
-
-These simulations are intended for research purposes rather than genotype-guided clinical dose selection.
 
 ## **Note**
 
