@@ -118,7 +118,7 @@ C_p=
 
 ## **Population PK Parameters**
 
-| Parameter | Description | [Duong et al. (2017)](./Metformin_Duong%20et%20al.%202013.md) | Sinnappah et al. (2020) | Unit | RSE (%) |
+| Parameter | Description | [Duong et al. (2013)](./Metformin_Duong%20et%20al.%202013.md) | Sinnappah et al. (2020) | Unit | RSE (%) |
 |---|---|---:|---:|---|---:|
 | CLNR/F | Apparent nonrenal clearance | 1.6 | 0.49 | L/h | 37.4 |
 | CLR/F | Renal clearance parameter | 17 | 0 | L/h | Fixed |
@@ -264,8 +264,6 @@ CV(\%)=
 
 ### **Variance-Covariance Matrix**
 
-No off-diagonal covariance terms were retained in the final model.
-
 Random effect order: ETA_CL, ETA_V2, ETA_F1.
 
 ```math
@@ -327,8 +325,6 @@ SD_{ADD}
 =
 100
 ```
-
-
 
 ## **NONMEM Code**
 
