@@ -4,7 +4,7 @@
 
 **Model type:** PopPK model - OCT - transporters
 
-**Patient population:** Healthy Korean male volunteers (n = 96)
+**Patient population:** Healthy Korean male (n = 96)
 
 **Model implementation:** R (mrgsolve), NONMEM
 
@@ -46,13 +46,9 @@ Xie, M. H., Lacroix, M., Rodda, R., Lyashchenko, A. K., & Cremers, S. (2026).
 | Administration condition | Fasting |
 
 ## **Structural Model**
-
-- One-compartment model with first-order absorption and elimination.
-- Absorption lag time.
-- OCT2 and OCTN1 genetic polymorphisms as covariates on CL/F.
-- Body weight as a covariate on V/F.
+- One-compartment model with first-order absorption and elimination, absorption lag time.
+- OCT2 and OCTN1 are genetic polymorphisms as covariate effects on CL/F, and BW as a covariate on V/F.
 - Exponential interindividual variability on CL/F, V/F, KA, and TLAG.
-- Proportional residual error model.
 
 ## **Model Structure**
 
@@ -88,19 +84,13 @@ C_p =
 \frac{1000 \times A_{CENT}}{V/F}
 ```
 
-At each oral dose administration, metformin enters the absorption compartment after the absorption lag time:
-
 ```math
 A_{GUT}((t+T_{lag})^+)
 =
 A_{GUT}((t+T_{lag})^-)+Dose
 ```
 
-Metformin amounts are expressed in mg, time in hours, and serum concentrations in ng/mL.
-
 ## **Population PK Parameters**
-
-The final population PK parameters were reconstructed from Table III of Yoon et al. (2013).
 
 | Parameter | Description | Estimate | Unit | RSE (%) |
 |---|---|---:|---|---:|
@@ -113,22 +103,6 @@ The final population PK parameters were reconstructed from Table III of Yoon et 
 | THETA_BW | Effect of body weight on V/F | 0.0183 | kg⁻¹* | 42.8 |
 | REF_WT | Reference body weight | 67.74* | kg | — |
 
-*The reference body weight was assumed to be the reported population mean of 67.74 kg. The coefficient was implemented as a linear effect of body weight centered on this reference value.
-
-### **Bootstrap Results**
-
-| Parameter | Bootstrap Median | 95% CI |
-|---|---:|---|
-| KA | 0.248 | 0.234–0.263 |
-| CL/F | 135 | 104–172 |
-| V/F | 112 | 97.4–129 |
-| TLAG | 0.182 | 0.147–0.217 |
-| THETA_OCT2 | -0.222 | -0.329 to -0.0814 |
-| THETA_OCTN1 | -0.234 | -0.399 to -0.0150 |
-| THETA_BW | 0.0180 | 0.00330–0.0343 |
-
-The bootstrap validation was performed using 1,000 replicates.
-
 ## **Covariates**
 
 | Covariate | Associated PK Parameter | Relationship |
@@ -136,8 +110,6 @@ The bootstrap validation was performed using 1,000 replicates.
 | OCT2-808G>T | CL/F | Categorical, fractional change |
 | OCTN1-917C>T | CL/F | Categorical, fractional change |
 | Body weight (WT) | V/F | Linear |
-
-### **Individual Clearance**
 
 ```math
 (CL/F)_i =
@@ -150,8 +122,6 @@ The bootstrap validation was performed using 1,000 replicates.
 e^{\eta_{CL}}
 ```
 
-### **Individual Volume of Distribution**
-
 ```math
 (V/F)_i =
 112
@@ -161,17 +131,11 @@ e^{\eta_{CL}}
 e^{\eta_V}
 ```
 
-The body weight effect was implemented as a centered linear relationship for model reconstruction.
-
-### **Individual Absorption Rate Constant**
-
 ```math
 K_{a,i}
 =
 0.248 \times e^{\eta_{KA}}
 ```
-
-### **Individual Absorption Lag Time**
 
 ```math
 T_{lag,i}
@@ -182,8 +146,6 @@ T_{lag,i}
 ## **Pharmacogenetic Covariates**
 
 ### **Genotype Coding**
-
-The genetic covariates were implemented using a dominant genetic model. Heterozygous and homozygous variant carriers were categorized together.
 
 | Gene | Polymorphism | Genotype | Indicator |
 |---|---|---|---:|
