@@ -365,6 +365,6 @@ mod_alog <- mcode("alogliptin_dudkowski_pk", alogliptin_pk)
 ```
 
 ## **Note**
-
+- original model was PK/PD - please see below. 
 
 Updated 12/14/2026, by Merilyn.
