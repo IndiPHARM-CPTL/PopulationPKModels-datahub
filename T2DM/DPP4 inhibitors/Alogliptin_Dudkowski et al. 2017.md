@@ -148,8 +148,6 @@ C_p = \frac{1000 \times A_{CENT}}{V_2}
 P_i = TVP \times e^{\eta_i}
 ```
 
-Variance conversion for lognormal variability:
-
 ```math
 \omega^2 =
 \ln\left(1+\left(\frac{CV}{100}\right)^2\right)
