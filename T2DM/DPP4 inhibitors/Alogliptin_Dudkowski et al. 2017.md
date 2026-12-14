@@ -365,6 +365,233 @@ mod_alog <- mcode("alogliptin_dudkowski_pk", alogliptin_pk)
 ```
 
 ## **Note**
-- original model was PK/PD - please see below. 
+- original model was PK/PD - please see below.
+
+## **PK/PD NONMEM Code**
+
+```
+$PROBLEM DUDKOWSKI ALOGLIPTIN POPPKPD MODEL 2017
+
+$INPUT ID TIME AMT DV EVID MDV CMT RATE WT ADULT DVID
+
+$DATA pkpdalogliptin_dudkowski_nonmem.csv IGNORE=@
+
+$SUBROUTINES ADVAN4 TRANS4
+
+$PK
+
+KAPED    = THETA(1)
+KAADULT  = THETA(2)
+CLPED    = THETA(3)
+CLADULT  = THETA(4)
+TVV2     = THETA(5)
+TVV3     = THETA(6)
+TVQ      = THETA(7)
+
+EC50PED  = THETA(8)
+EC50ADULT = THETA(9)
+E0       = THETA(10)
+EMAX     = THETA(11)
+HILL     = THETA(12)
+
+REFWT = 70
+
+KA     = KAPED
+TVCL   = CLPED
+TVEC50 = EC50PED
+
+IF (ADULT.EQ.1) THEN
+  KA     = KAADULT
+  TVCL   = CLADULT
+  TVEC50 = EC50ADULT
+ENDIF
+
+CL = TVCL*(WT/REFWT)**0.75*EXP(ETA(1))
+
+V2 = TVV2*(WT/REFWT)*EXP(ETA(2))
+
+V3 = TVV3*(WT/REFWT)
+
+Q = TVQ*(WT/REFWT)**0.75
+
+EC50 = TVEC50*EXP(ETA(3))
+
+S2 = V2/1000
+
+$ERROR
+
+CP = F
+
+IF (CP.LT.0) CP = 0
+
+DPP4INH = E0 + EMAX*CP**HILL/
+          (EC50**HILL+CP**HILL)
+
+IPRED = CP
+
+Y = IPRED*(1+EPS(1))+EPS(2)
+
+IF (DVID.EQ.2) THEN
+  IPRED = DPP4INH
+  Y = IPRED+EPS(3)
+ENDIF
+
+$THETA
+
+(0,0.590) ; KA pediatric (1/h)
+(0,1.66)  ; KA adult (1/h)
+(0,14.4)  ; CL/F pediatric (L/h)
+(0,13.0)  ; CL/F adult (L/h)
+(0,125)   ; V2/F (L)
+(0,117)   ; V3/F (L)
+(0,11.7)  ; Q/F (L/h)
+
+(0,6.38)  ; EC50 pediatric (ng/mL)
+(0,5.45)  ; EC50 adult (ng/mL)
+0 FIX     ; Baseline response (%)
+(0,99.3)  ; EMAX (%)
+(0,0.857) ; Hill coefficient
+
+$OMEGA
+
+0.03365   ; ETA_CL
+0.08673   ; ETA_V2
+0.05876   ; ETA_EC50
+
+$SIGMA
+
+0.0820       ; PK proportional variance
+0.0100 FIX   ; PK additive variance
+3.67         ; PD additive variance
+
+$SIMULATION (123456) ONLYSIM
+
+$TABLE ID TIME AMT DV EVID MDV CMT DVID IPRED CP DPP4INH WT ADULT KA CL V2 V3 Q EC50 EMAX HILL NOPRINT ONEHEADER NOAPPEND
+FILE=pkpdalogliptin_dudkowski_pkpd_tab.csv
+```
+
+
+## **PK/PD R Code**
+
+```r
+library(mrgsolve)
+library(dplyr)
+library(ggplot2)
+
+alogliptin_pkpd <- '
+$PROB
+- Dudkowski et al. 2017
+
+$PARAM @annotated
+KA_PED   : 0.590 : Pediatric absorption rate constant (1/h)
+KA_ADULT : 1.66  : Adult absorption rate constant (1/h)
+CL_PED   : 14.4  : Pediatric apparent clearance (L/h)
+CL_ADULT : 13.0  : Adult apparent clearance (L/h)
+V2       : 125   : Apparent central volume (L)
+V3       : 117   : Apparent peripheral volume (L)
+Q        : 11.7  : Apparent intercompartmental clearance (L/h)
+EC50_PED   : 6.38 : Pediatric EC50 (ng/mL)
+EC50_ADULT : 5.45 : Adult EC50 (ng/mL)
+E0       : 0     : Baseline DPP-4 inhibition (%)
+EMAX     : 99.3  : Maximum DPP-4 inhibition (%)
+GAMMA    : 0.857 : Hill coefficient
+WT       : 70    : Body weight (kg)
+REF_WT   : 70    : Reference body weight (kg)
+POW_CL   : 0.75  : Weight exponent on CL/F
+POW_V    : 1     : Weight exponent on volume
+POW_Q    : 0.75  : Provisional weight exponent on Q/F
+ADULT    : 0     : 0 = pediatric, 1 = adult
+
+$CMT @annotated
+GUT      : Dosing/absorption compartment (mg)
+CENT     : Central compartment (mg)
+PERIPH   : Peripheral compartment (mg)
+
+$OMEGA @labels ETA_CL ETA_V2 ETA_EC50
+0.034
+0.087
+0.059
+
+$SIGMA @labels PROP_PK ADD_PK ADD_PD
+0.082
+0.010
+3.67
+
+$MAIN
+
+double TVCL   = CL_PED;
+double KAi    = KA_PED;
+double TVEC50 = EC50_PED;
+
+if (ADULT == 1) {
+  TVCL   = CL_ADULT;
+  KAi    = KA_ADULT;
+  TVEC50 = EC50_ADULT;
+}
+
+double CLi = TVCL *
+             pow(WT/REF_WT, POW_CL) *
+             exp(ETA_CL);
+
+double V2i = V2 *
+             pow(WT/REF_WT, POW_V) *
+             exp(ETA_V2);
+
+double V3i = V3 *
+             pow(WT/REF_WT, POW_V);
+
+double Qi = Q *
+            pow(WT/REF_WT, POW_Q);
+
+double EC50i = TVEC50 *
+               exp(ETA_EC50);
+
+$ODE
+
+dxdt_GUT = -KAi * GUT;
+
+dxdt_CENT = KAi * GUT
+            - (CLi/V2i) * CENT
+            - (Qi/V2i) * CENT
+            + (Qi/V3i) * PERIPH;
+
+dxdt_PERIPH = (Qi/V2i) * CENT
+              - (Qi/V3i) * PERIPH;
+
+$TABLE
+capture CP_ngmL = 1000.0 * CENT/V2i;
+
+capture IPRED_PK = CP_ngmL;
+
+capture DV_PK = IPRED_PK * (1.0 + EPS(1)) + EPS(2);
+
+double CP_POS = CP_ngmL;
+
+if (CP_POS < 0.0) {
+  CP_POS = 0.0;
+}
+
+double CP_HILL = pow(CP_POS, GAMMA);
+
+double EC50_HILL = pow(EC50i, GAMMA);
+
+capture DPP4_INHIB = E0 +
+                     EMAX * CP_HILL /
+                     (EC50_HILL + CP_HILL);
+
+capture IPRED_PD = DPP4_INHIB;
+
+capture DV_PD = IPRED_PD + EPS(3);
+
+$CAPTURE
+KAi CLi V2i V3i Qi EC50i TVCL TVEC50 WT REF_WT ADULT E0 EMAX GAMMA
+'
+mod_alog <- mcode("alogliptin_dudkowski_pkpd", alogliptin_pkpd)
+```
+
+
+
+
+
 
 Updated 12/14/2026, by Merilyn.
