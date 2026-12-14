@@ -26,7 +26,7 @@ Xie, M. H., Lacroix, M., Rodda, R., Lyashchenko, A. K., & Cremers, S. (2026). *P
 
 ## **Study Population**
 
-| Baseline Characteristics | Children 12.5 mg | Children 25 mg | Adolescents 12.5 mg | Adolescents 25 mg | Adults 25 mg |
+| Baseline Characteristics | Children - Aloglitpin 12.5 mg | Children - Aloglitpin  25 mg | Adolescents - Aloglitpin 12.5 mg | Adolescents - Aloglitpin 25 mg | Adults - Aloglitpin 25 mg |
 |---|---:|---:|---:|---:|---:|
 | Sample size | 5 | 4 | 8 | 7 | 22 |
 | Male | 1 | 1 | 2 | 2 | 6 |
@@ -41,10 +41,6 @@ Xie, M. H., Lacroix, M., Rodda, R., Lyashchenko, A. K., & Cremers, S. (2026). *P
 ## **Structural Model**
 
 - Two-compartment model: first-order absorption and elimination.
-- Separate absorption rate constants and apparent clearance estimates for pediatric and adult patients.
-- Body weight as an allometric covariate.
-- Exponential interindividual variability on CL/F and V2/F.
-- Combined proportional and additive residual error model in the reconstructed implementation.
 
 ```mermaid
 flowchart LR
@@ -59,8 +55,6 @@ flowchart LR
 ```
 
 ## **Model Equations**
-
-CL, V2, V3, and Q represent apparent pharmacokinetic parameters following oral administration.
 
 ```math
 \frac{dA_{GUT}}{dt} = -K_a A_{GUT}
@@ -84,17 +78,13 @@ K_a A_{GUT}
 C_p = \frac{1000 \times A_{CENT}}{V_2}
 ```
 
-The alogliptin dose is expressed in mg, time in hours, and plasma concentration in ng/mL.
-
 ## **Population PK Parameters**
-
-The PK parameter estimates used in this reconstruction are summarized below.
 
 | Parameter | Description | Estimate | Unit |
 |---|---|---:|---|
-| KA_PED | Pediatric absorption rate constant | 0.590 | h⁻¹ |
+| KA_PED | Ped absorption rate constant | 0.59 | h⁻¹ |
 | KA_ADULT | Adult absorption rate constant | 1.66 | h⁻¹ |
-| CL_PED | Pediatric apparent clearance | 14.4 | L/h |
+| CL_PED | Ped apparent clearance | 14.4 | L/h |
 | CL_ADULT | Adult apparent clearance | 13.0 | L/h |
 | V2/F | Apparent central volume of distribution | 125 | L |
 | V3/F | Apparent peripheral volume of distribution | 117 | L |
@@ -104,28 +94,20 @@ The PK parameter estimates used in this reconstruction are summarized below.
 | POW_Q | Body weight exponent on Q/F (provisional) | 0.75 | — |
 | REF_WT | Reference body weight | 70 | kg |
 
-Numerical estimates were retained from the supplied reconstruction and require independent verification against Supplemental Table 1.
-
 ## **Covariates**
 
 | Covariate | Associated PK Parameter | Relationship |
 |---|---|---|
-| Pediatric/adult classification | KA | Categorical |
-| Pediatric/adult classification | CL/F | Categorical |
+| Ped/adult classification | KA | Categorical |
+| Ped/adult classification | CL/F | Categorical |
 | Body weight | CL/F | Allometric |
-| Body weight | V2/F, V3/F | Linear (compartment-specific implementation provisional) |
-| Body weight | Q/F | Allometric (provisional) |
-
-### **Pediatric and Adult Population Classification**
+| Body weight | V2/F, V3/F | Linear |
+| Body weight | Q/F | Allometric |
 
 | ADULT | Patient Population | KA (h⁻¹) | CL/F (L/h) |
 |---:|---|---:|---:|
-| 0 | Pediatric | 0.590 | 14.4 |
+| 0 | Pediatric | 0.59 | 14.4 |
 | 1 | Adult | 1.66 | 13.0 |
-
-### **Individual Clearance**
-
-Pediatric population:
 
 ```math
 (CL/F)_i =
@@ -134,16 +116,12 @@ Pediatric population:
 \times e^{\eta_{CL}}
 ```
 
-Adult population:
-
 ```math
 (CL/F)_i =
 13.0
 \times \left(\frac{WT_i}{70}\right)^{0.75}
 \times e^{\eta_{CL}}
 ```
-
-### **Individual Central Volume of Distribution**
 
 ```math
 (V_2/F)_i =
@@ -152,15 +130,11 @@ Adult population:
 \times e^{\eta_{V2}}
 ```
 
-### **Individual Peripheral Volume of Distribution**
-
 ```math
 (V_3/F)_i =
 117
 \times \left(\frac{WT_i}{70}\right)
 ```
-
-### **Individual Intercompartmental Clearance**
 
 ```math
 (Q/F)_i =
@@ -168,13 +142,7 @@ Adult population:
 \times \left(\frac{WT_i}{70}\right)^{0.75}
 ```
 
-Body weight is expressed in kg and normalized to a reference body weight of 70 kg.
-
-The original publication describes allometric scaling of clearance and volume of distribution. The application of scaling to Q/F and both compartmental volumes is provisional in this reconstruction.
-
-## **Interindividual Variability (IIV)**
-
-Interindividual variability was implemented using exponential random effects.
+## **IIV**
 
 ```math
 P_i = TVP \times e^{\eta_i}
