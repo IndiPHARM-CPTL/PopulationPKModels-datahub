@@ -217,21 +217,6 @@ SD_{ADD} =
 
 The supplied SIGMA values are provisionally interpreted as variances on the ng/mL concentration scale.
 
-## **Model Reconstruction and Simulation**
-
-The Dudkowski PK model was reconstructed in NONMEM and R with the mrgsolve package for single-dose and multiple-dose simulations of concentration-time profiles and derivation of systemic alogliptin exposure.
-
-The original publication described the pharmacokinetics and pharmacodynamics of alogliptin in pediatric and adult patients with T2DM. The model included separate estimates of KA and CL/F for the two populations, with body weight incorporated through allometric scaling.
-
-The reconstructed PK model can be used to derive exposure metrics, including:
-
-- AUC
-- Cmax
-- Tmax
-- Cmin
-
-Individual model-predicted concentrations (IPRED), rather than concentrations containing residual error (DV), should be used for exposure calculations.
-
 ## **NONMEM Code**
 
 ```text
