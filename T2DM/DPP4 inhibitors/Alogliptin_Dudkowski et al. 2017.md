@@ -160,14 +160,6 @@ Variance conversion for lognormal variability:
 | CL/F | 18.5 | 0.03365 |
 | V2/F | 30.1 | 0.08673 |
 
-The CV values were back-calculated from the supplied ETA variances.
-
-No additional IIV on KA, Q/F, or V3/F is implemented.
-
-### **Variance-Covariance Matrix**
-
-An independent random-effects structure was assumed.
-
 ```math
 \Omega =
 \begin{bmatrix}
@@ -176,9 +168,7 @@ An independent random-effects structure was assumed.
 \end{bmatrix}
 ```
 
-## **Residual Unexplained Variability (RUV)**
-
-A combined proportional and additive residual error model was provisionally implemented.
+## **RUV**
 
 ```math
 C_{obs,ij} =
@@ -188,10 +178,10 @@ C_{pred,ij}(1+\epsilon_{PROP,ij})
 
 | Parameter | Assumed Variance (σ²) | Calculated SD | SD Unit |
 |---|---:|---:|---|
-| Proportional error | 0.0820 | 0.28636 | — |
-| Additive error | 0.0100 | 0.10 | ng/mL |
+| Proportional | 0.082 | 0.28636 | — |
+| Additive | 0.010 | 0.10 | ng/mL |
 
-Proportional residual error:
+Proportional:
 
 ```math
 \epsilon_{PROP} \sim N(0,0.0820)
@@ -203,7 +193,7 @@ SD_{PROP} =
 = 0.28636
 ```
 
-Additive residual error:
+Additive:
 
 ```math
 \epsilon_{ADD} \sim N(0,0.0100)
@@ -214,8 +204,6 @@ SD_{ADD} =
 \sqrt{0.0100}
 = 0.10
 ```
-
-The supplied SIGMA values are provisionally interpreted as variances on the ng/mL concentration scale.
 
 ## **NONMEM Code**
 
@@ -229,7 +217,6 @@ $DATA alogliptin_dudkowski_nonmem.csv IGNORE=@
 $SUBROUTINES ADVAN4 TRANS4
 
 $PK
-
 KAPED   = THETA(1)
 KAADULT = THETA(2)
 CLPED   = THETA(3)
@@ -237,9 +224,7 @@ CLADULT = THETA(4)
 TVV2    = THETA(5)
 TVV3    = THETA(6)
 TVQ     = THETA(7)
-
 REFWT = 70
-
 KA   = KAPED
 TVCL = CLPED
 
@@ -252,13 +237,9 @@ CL = TVCL*(WT/REFWT)**0.75*EXP(ETA(1))
 
 V2 = TVV2*(WT/REFWT)*EXP(ETA(2))
 
-; Provisional allometric scaling
-
 V3 = TVV3*(WT/REFWT)
 
 Q = TVQ*(WT/REFWT)**0.75
-
-; Plasma concentration in ng/mL
 
 S2 = V2/1000
 
@@ -283,7 +264,7 @@ $OMEGA
 
 $SIGMA
 0.0820    ; Proportional error variance
-0.0100    ; Additive error variance (provisional ng/mL scale)
+0.0100    ; Additive error variance 
 
 $SIMULATION (123456) ONLYSIM
 
@@ -293,7 +274,6 @@ NOPRINT ONEHEADER NOAPPEND
 FILE=alogliptin_dudkowski_tab.csv
 ```
 
-The NONMEM control stream is configured for simulation using the supplied population parameter estimates. Oral dose administration is assigned to CMT = 1, and central concentration observations to CMT = 2.
 
 ## **R Code**
 
@@ -305,26 +285,20 @@ library(ggplot2)
 alogliptin_pk <- '
 $PROB
 - Dudkowski et al. (2017): Alogliptin population PK
-- Adult and pediatric patients with T2DM
 
 $PARAM @annotated
 KA_PED   : 0.590 : Pediatric absorption rate constant (1/h)
 KA_ADULT : 1.66  : Adult absorption rate constant (1/h)
-
 CL_PED   : 14.4  : Pediatric apparent clearance (L/h)
 CL_ADULT : 13.0  : Adult apparent clearance (L/h)
-
 V2       : 125   : Apparent central volume (L)
 V3       : 117   : Apparent peripheral volume (L)
 Q        : 11.7  : Apparent intercompartmental clearance (L/h)
-
 WT       : 70    : Body weight (kg)
 REF_WT   : 70    : Reference body weight (kg)
-
 POW_CL   : 0.75  : Weight exponent on CL/F
 POW_V    : 1.0   : Weight exponent on volume
 POW_Q    : 0.75  : Provisional weight exponent on Q/F
-
 ADULT    : 0     : 0 = pediatric, 1 = adult
 
 $CMT @annotated
@@ -337,11 +311,10 @@ $OMEGA @labels ETA_CL ETA_V2
 0.08673
 
 $SIGMA @labels PROP_PK ADD_PK
-0.0820
-0.0100
+0.082
+0.010
 
 $MAIN
-
 double TVCL = CL_PED;
 double KAi  = KA_PED;
 
@@ -357,8 +330,6 @@ double CLi = TVCL *
 double V2i = V2 *
              pow(WT/REF_WT, POW_V) *
              exp(ETA_V2);
-
-// Provisional allometric scaling
 
 double V3i = V3 *
              pow(WT/REF_WT, POW_V);
@@ -387,9 +358,7 @@ capture IPRED = CP_ngmL;
 capture DV_PK = IPRED * (1.0 + EPS(1)) + EPS(2);
 
 $CAPTURE
-KAi CLi V2i V3i Qi TVCL
-CL_PED CL_ADULT KA_PED KA_ADULT
-WT REF_WT ADULT
+KAi CLi V2i V3i Qi TVCL CL_PED CL_ADULT KA_PED KA_ADULT WT REF_WT ADULT
 '
 
 mod_alog <- mcode("alogliptin_dudkowski_pk", alogliptin_pk)
@@ -397,14 +366,5 @@ mod_alog <- mcode("alogliptin_dudkowski_pk", alogliptin_pk)
 
 ## **Note**
 
-- The original model was developed from a relatively small phase I study involving 24 pediatric and 22 adult patients with T2DM.
-- The pediatric population consisted of patients aged 10–17 years with relatively high body weights. Extrapolation to younger children or populations with substantially different body weights has not been established.
-- Patients with renal impairment were excluded from the original study. Although renal function is an important determinant of alogliptin exposure, no renal function covariate is included in this reconstructed model.
-- The original study collected single-dose PK data. Multiple-dose and steady-state exposures were evaluated through model-based simulations.
-- This reconstruction describes only the PK portion of the original PK/PD model. The pharmacodynamic model describing DPP-4 inhibition is not included.
-- The numerical parameter estimates, compartment-specific allometric scaling, covariance structure, and residual error parameterization require verification against Supplemental Table 1. In particular, if the additive residual error variance was originally expressed in (mg/L)², conversion to (ng/mL)² is required.
-- The reconstructed model has not yet been independently validated against the original publication's simulation outputs and is intended for research purposes.
-
-[Supplemental Table 1](https://static-content.springer.com/esm/art%3A10.1007%2Fs00228-016-2175-1/MediaObjects/228_2016_2175_MOESM4_ESM.docx)
 
 Updated 12/14/2026, by Merilyn.
