@@ -2,7 +2,7 @@
 
 **Drug class:** DPP-4 inhibitor
 
-**Model type:** PopPK model reconstructed from a PK/PD model
+**Model type:** PK/PD model
 
 **Patient population:** Pediatric and adult patients with T2DM (n = 46)
 
@@ -10,12 +10,9 @@
 
 ## **Original Publication**
 
-Dudkowski C, Tsai M, Liu J, Zhao Z, Schmidt E, Xie J.
-The pharmacokinetics and pharmacodynamics of alogliptin in children, 
-adolescents, and adults with type 2 diabetes mellitus.
-Eur J Clin Pharmacol. 2017;73(3):279–288.
-
-DOI: [10.1007/s00228-016-2175-1](https://doi.org/10.1007/s00228-016-2175-1)
+```
+Dudkowski C, Tsai M, Liu J, Zhao Z, Schmidt E, Xie J. The pharmacokinetics and pharmacodynamics of alogliptin in children,  adolescents, and adults with type 2 diabetes mellitus. Eur J Clin Pharmacol. 2017;73(3):279–288. DOI: [10.1007/s00228-016-2175-1](https://doi.org/10.1007/s00228-016-2175-1)
+```
 
 ## **Citation**
 
@@ -23,14 +20,11 @@ If you use this model or its simulation outputs in academic or research work, pl
 
 ### **IndiPHARM Model Repository**
 
-Xie, M. H., Lacroix, M., Rodda, R., Lyashchenko, A. K., & Cremers, S. (2026).
-*PopulationPKModels-datahub (IndiPHARM)* (Version 0.1.0) [Computer software].
-
-[GitHub Repository](https://github.com/IndiPHARM-CPTL/PopulationPKModels-datahub)
+```
+Xie, M. H., Lacroix, M., Rodda, R., Lyashchenko, A. K., & Cremers, S. (2026). *PopulationPKModels-datahub (IndiPHARM)* (Version 0.1.0) [Computer software]. [GitHub Repository](https://github.com/IndiPHARM-CPTL/PopulationPKModels-datahub)
+```
 
 ## **Study Population**
-
-A total of 46 patients with T2DM were enrolled, including 24 pediatric patients and 22 adult patients. Of these, 45 patients completed the study.
 
 | Baseline Characteristics | Children 12.5 mg | Children 25 mg | Adolescents 12.5 mg | Adolescents 25 mg | Adults 25 mg |
 |---|---:|---:|---:|---:|---:|
@@ -42,12 +36,7 @@ A total of 46 patients with T2DM were enrolled, including 24 pediatric patients 
 | BMI (kg/m²) | 33.22 (4.62) | 36.16 (3.42) | 40.92 (9.19) | 36.46 (6.76) | 32.84 (4.49) |
 | CrCL | 111.46 (11.53) | 114.84 (30.09) | 124.88 (23.78) | 112.63 (30.75) | 87.69 (21.50) |
 
-Continuous variables are presented as mean (SD).
-
-- Children: 10 to <14 years.
-- Adolescents: 14 to <18 years.
-- Adults: 18–65 years (eligibility range).
-- CrCL was expressed in mL/min/1.73 m² in pediatric patients and mL/min in adult patients.
+- Age category: Children: 10-13 years; Adolescents: 14-18 years; Adults: 18–65 years.
 
 ## **Structural Model**
 
