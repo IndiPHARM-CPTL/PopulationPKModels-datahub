@@ -378,8 +378,6 @@ F, CL, KA, Vc, and Bmax,c.
 \kappa_{F,io}\sim N(0,0.1484)
 ```
 
-A separate random effect is assigned to each defined occasion for each individual.
-
 ```math
 F_{io}
 =
