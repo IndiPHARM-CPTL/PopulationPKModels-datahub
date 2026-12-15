@@ -5,7 +5,7 @@
 
 **Model type:** PopPK
 
-**Patient population:** Patients with type 2 diabetes mellitus (T2DM; n = 462)
+**Patient population:** Patients with T2DM; n = 462
 
 **Model implementation:** R (mrgsolve), NONMEM
 
@@ -51,17 +51,12 @@ Xie, M. H., Lacroix, M., Rodda, R., Lyashchenko, A. K., & Cremers, S. (2026). *P
 | Study 3 | 170 | 0.5, 2.5, 5 | Tablet 2 | 12 weeks |
 | Study 4 | 196 | 1, 5, 10 | Tablet 2 | 12 weeks |
 
-Study 4 included concomitant metformin administration.
+Study 4 - patients were also taking metformin.
 
 ## **Structural Model**
 
 - Two-compartment model with first-order absorption.
-- Saturable binding in the central and peripheral compartments.
-- Elimination from the unbound central drug pool.
-- Intercompartmental distribution driven by unbound drug concentrations.
-- Study-specific absorption rate constants.
-- Study-specific relative bioavailability.
-- Interindividual and interoccasion variability.
+- Saturable binding in the central and peripheral compartments; Elimination from the unbound central drug pool.
 
 ```mermaid
 flowchart TD
@@ -78,8 +73,6 @@ flowchart TD
 
 ## **Model Equations**
 
-### **Absorption Compartment**
-
 ```math
 \frac{dA_{GUT}}{dt}=-K_aA_{GUT}
 ```
@@ -90,8 +83,6 @@ At each oral dose administration:
 A_{GUT}(t^+)=A_{GUT}(t^-)+F_i\times Dose_{nmol}
 ```
 
-### **Central Compartment**
-
 ```math
 \frac{dA_{CENT}}{dt}
 =
@@ -100,28 +91,15 @@ K_aA_{GUT}
 -Q_p(C_{u,c}-C_{u,p})
 ```
 
-### **Peripheral Compartment**
-
 ```math
 \frac{dA_{PERI}}{dt}
 =
 Q_p(C_{u,c}-C_{u,p})
 ```
 
-Where:
-
-- C(u,c): unbound central linagliptin concentration.
-- C(u,p): unbound peripheral linagliptin concentration.
-- CL: clearance associated with unbound drug.
-- Qp: intercompartmental clearance.
-- A(CENT): total central drug amount.
-- A(PERI): total peripheral drug amount.
 
 ## **Saturable Binding Model**
 
-Linagliptin binding is described using a saturable equilibrium binding relationship.
-
-### **Central Compartment**
 
 ```math
 C_{b,c}
@@ -136,8 +114,6 @@ Total central concentration:
 C_{tot,c}=C_{u,c}+C_{b,c}
 ```
 
-Total central amount:
-
 ```math
 A_{CENT}
 =
@@ -147,16 +123,12 @@ V_cC_{u,c}
 {K_d+C_{u,c}}
 ```
 
-### **Peripheral Compartment**
-
 ```math
 C_{b,p}
 =
 \frac{(A_{max,p}/V_p)C_{u,p}}
 {K_d+C_{u,p}}
 ```
-
-Total peripheral amount:
 
 ```math
 A_{PERI}
@@ -167,21 +139,13 @@ V_pC_{u,p}
 {K_d+C_{u,p}}
 ```
 
-### **Calculation of Unbound Concentration**
-
-For a compartment with volume V, total drug amount A, and total binding capacity B:
-
 ```math
 A=VC_u+\frac{BC_u}{K_d+C_u}
 ```
 
-Rearranging gives:
-
 ```math
 VC_u^2+(VK_d+B-A)C_u-AK_d=0
 ```
-
-The non-negative solution is:
 
 ```math
 C_u=
@@ -204,8 +168,6 @@ For the peripheral compartment:
 ```math
 B=A_{max,p}
 ```
-
-### **Predicted Plasma Concentration**
 
 ```math
 C_{pred}=\frac{A_{CENT}}{V_c}
