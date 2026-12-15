@@ -1,37 +1,29 @@
 
-# **Saxagliptin and 5-Hydroxysaxagliptin – Bristol-Myers Squibb (2008), FDA (2009)**
+# **Saxagliptin and 5-Hydroxysaxagliptin – Bristol-Myers Squibb (2008) model, submitted to FDA (2009)**
 
-**Drug class:** Dipeptidyl peptidase-4 (DPP-4) inhibitor
+**Drug class:** DPP-4 inhibitor
 
-**Model type:** Parent–metabolite population pharmacokinetic (PopPK) model
+**Model type:** Parent–metabolite PopPK model
 
-**Patient population:** Healthy volunteers and patients with type 2 diabetes mellitus (T2DM; n = 414)
+**Patient population:** Healthy volunteers and patients with T2DM; n = 414
 
-**Parent drug:** Saxagliptin (BMS-477118)
-
-**Active metabolite:** 5-Hydroxysaxagliptin (BMS-510849)
+**Drug and metabolite:** Saxagliptin (BMS-477118) and 5-Hydroxysaxagliptin (BMS-510849)
 
 **Model implementation:** R (mrgsolve), NONMEM
 
-**Reconstruction status:** Provisional reconstruction based on publicly available regulatory documentation
-
 ## **Original Reference**
 
-Bristol-Myers Squibb Research and Development.
-
-Saxagliptin and BMS-510849 Population Pharmacokinetic Analyses in Healthy Subjects and Subjects with Type 2 Diabetes Mellitus and Exposure-Response Analyses for Efficacy and Safety in Subjects with Type 2 Diabetes Mellitus.
-
-2008. Document Control No. 930027419.
+```
+Bristol-Myers Squibb - Clinical Pharmacology - Saxagliptin and BMS-510849 Population Pharmacokinetic Analyses in Healthy Subjects and Subjects with Type 2 Diabetes Mellitus and Exposure-Response Analyses for Efficacy and Safety in Subjects with Type 2 Diabetes Mellitus. 2008. Document Control No. 930027419.
+```
 
 ### **Regulatory Reference**
 
-U.S. Food and Drug Administration (FDA).
-
-Onglyza (saxagliptin). Clinical Pharmacology and Biopharmaceutics Review. NDA 022350. 2009.
-
+```
+U.S. Food and Drug Administration (FDA). Onglyza (saxagliptin). Clinical Pharmacology and Biopharmaceutics Review. NDA 022350. 2009.
 Pharmacometric Review, Section 2.2, Tables 11 and 12, pp. 178–185.
-
 [FDA Clinical Pharmacology Review – Part 2](https://www.accessdata.fda.gov/drugsatfda_docs/nda/2009/022350s000_ClinPharmR_P2.pdf)
+```
 
 ## **Citation**
 
@@ -39,10 +31,11 @@ If you use this model or its simulation outputs in academic or research work, pl
 
 ### **IndiPHARM Model Repository**
 
+```
 Xie, M. H., Lacroix, M., Rodda, R., Lyashchenko, A. K., & Cremers, S. (2026).
 *PopulationPKModels-datahub (IndiPHARM)* (Version 0.1.0) [Computer software].
-
 [GitHub Repository](https://github.com/IndiPHARM-CPTL/PopulationPKModels-datahub)
+```
 
 ## **Study Population**
 
@@ -60,15 +53,8 @@ Xie, M. H., Lacroix, M., Rodda, R., Lyashchenko, A. K., & Cremers, S. (2026).
 
 ## **Structural Model**
 
-- Two-compartment model for saxagliptin with first-order absorption and elimination.
-- Two-compartment model for the active metabolite, BMS-510849, with first-order distribution and elimination.
-- First-order formation of BMS-510849 from saxagliptin.
+- Two-compartment model for saxagliptin and its metabolite with first-order absorption and elimination.
 - Fixed metabolite formation fraction of 0.358.
-- Lognormal interindividual variability.
-- Correlated random effects between apparent clearance and central volume for both parent and metabolite.
-- Study-specific residual error models.
-
-The original metabolite model was developed sequentially, conditional on individual parent PK parameter estimates.
 
 ```mermaid
 flowchart TD
