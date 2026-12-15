@@ -304,15 +304,11 @@ B_{sex,i}
 e^{\eta_{Bmax,i}}
 ```
 
-## **Interindividual Variability (IIV)**
-
-Interindividual variability was described using exponential random effects.
+## **IIV**
 
 ```math
 P_i=P_{TV}e^{\eta_i}
 ```
-
-Conversion of reported CV (%) to variance:
 
 ```math
 \omega^2=
@@ -321,13 +317,11 @@ Conversion of reported CV (%) to variance:
 
 | Parameter | Reported IIV (CV%) | Variance (ω²) |
 |---|---:|---:|
-| F | 47.4 | 0.2027 |
-| CL/F | 27.5 | 0.0729 |
-| KA | 76.4 | 0.4598 |
-| Vc/F | 24.4 | 0.0578 |
-| Bmax,c | 15.0 | 0.0223 |
-
-No additional IIV was implemented for the remaining structural parameters.
+| F | 47.4 | 0.20 |
+| CL/F | 27.5 | 0.07 |
+| KA | 76.4 | 0.46 |
+| Vc/F | 24.4 | 0.058 |
+| Bmax,c | 15.0 | 0.022 |
 
 ### **Correlation Between PK Parameters**
 
@@ -337,8 +331,6 @@ The reported correlation coefficient between ETA_F and ETA_CL was -0.765.
 \rho_{F,CL}=-0.765
 ```
 
-Covariance calculation:
-
 ```math
 Cov(\eta_F,\eta_{CL})
 =
@@ -347,31 +339,28 @@ Cov(\eta_F,\eta_{CL})
 ```
 
 ```math
-Cov(\eta_F,\eta_{CL})\approx-0.0930
+Cov(\eta_F,\eta_{CL})\approx-0.093
 ```
 
 | Random Effects | Correlation | Covariance |
 |---|---:|---:|
-| ETA_F and ETA_CL | -0.765 | -0.0930 |
+| ETA_F and ETA_CL | -0.765 | -0.093 |
 
 ### **Variance-Covariance Matrix**
 
-The parameter order is F, CL, KA, Vc, and Bmax,c.
-
+F, CL, KA, Vc, and Bmax,c.
 ```math
 \Omega=
 \begin{bmatrix}
-0.2027 & -0.0930 & 0 & 0 & 0\\
--0.0930 & 0.0729 & 0 & 0 & 0\\
-0 & 0 & 0.4598 & 0 & 0\\
-0 & 0 & 0 & 0.0578 & 0\\
-0 & 0 & 0 & 0 & 0.0223
+0.20 & -0.093 & 0 & 0 & 0\\
+-0.093 & 0.073 & 0 & 0 & 0\\
+0 & 0 & 0.46 & 0 & 0\\
+0 & 0 & 0 & 0.058 & 0\\
+0 & 0 & 0 & 0 & 0.022
 \end{bmatrix}
 ```
 
-## **Interoccasion Variability (IOV)**
-
-Interoccasion variability was reported for relative bioavailability.
+## **IOV**
 
 | Parameter | Reported IOV (CV%) | Variance |
 |---|---:|---:|
