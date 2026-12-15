@@ -95,7 +95,7 @@ K_aA_{GUT}
 Q_p(C_{u,c}-C_{u,p})
 ```
 
-## **Saturable Binding Model**
+## **PopPK Model - Saturable Binding Model**
 
 ```math
 C_{b,c}
