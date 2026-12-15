@@ -424,11 +424,10 @@ C_{pred,ij}e^{\epsilon_{ij}}
 
 ## **NONMEM Code**
 
-```NONMEM
+```
 $PROBLEM RETLICH LINAGLIPTIN POPPK MODEL 2015
 
-$INPUT ID TIME AMT DV EVID MDV CMT RATE
-       WT AGE SEX GGT DPP DOSE STUDY IOVF
+$INPUT ID TIME AMT DV EVID MDV CMT RATE WT AGE SEX GGT DPP DOSE STUDY IOVF
 
 $DATA linagliptin_retlich_nonmem.csv IGNORE=@
 
@@ -547,29 +546,6 @@ NOPRINT ONEHEADER NOAPPEND
 FILE=linagliptin_retlich_tab.csv
 ```
 
-### **NONMEM Dataset Requirements**
-
-| Variable | Description | Unit |
-|---|---|---|
-| ID | Subject identifier | — |
-| TIME | Time | h |
-| AMT | Administered drug amount | nmol |
-| DV | Total linagliptin concentration | nmol/L |
-| EVID | Event identifier | — |
-| MDV | Missing dependent variable indicator | — |
-| CMT | Compartment identifier | — |
-| RATE | Administration rate | nmol/h |
-| WT | Body weight | kg |
-| AGE | Age | years |
-| SEX | 0 = male; 1 = female | — |
-| GGT | Gamma-glutamyl transferase | U/L |
-| DPP | Baseline DPP-4 activity | RFU |
-| DOSE | Administered dose | mg |
-| STUDY | Study identifier (1–4) | — |
-| IOVF | Occasion-specific random effect on F | — |
-
-The NONMEM implementation is intended for simulation on the original concentration scale rather than re-estimation of the original log-transformed dataset.
-
 ## **R Code**
 
 ```r
@@ -580,8 +556,6 @@ library(ggplot2)
 linagliptin_pk <- '
 $PROB
 - Retlich et al. (2015) linagliptin PopPK model
-- Two-compartment model with saturable binding
-- DOI: 10.1007/s40262-014-0232-4
 
 $PARAM @annotated
 WT           : 88      : Body weight (kg)
@@ -643,10 +617,6 @@ $SIGMA @labels EPS_STUDY12 EPS_STUDY34
 0.13688
 
 $GLOBAL
-
-// Calculate the non-negative unbound concentration
-// using a numerically stable quadratic solution.
-
 double cunb(double Atot, double V, double Btot, double Kd) {
 
   if(Atot <= 0.0) {
