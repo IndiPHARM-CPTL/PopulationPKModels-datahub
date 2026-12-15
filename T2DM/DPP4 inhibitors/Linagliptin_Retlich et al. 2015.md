@@ -364,7 +364,7 @@ F, CL, KA, Vc, and Bmax,c.
 
 | Parameter | IOV (CV%) | Variance |
 |---|---:|---:|
-| F | 40.0 | 0.1484 |
+| F | 40.0 | 0.15 |
 
 ```math
 \omega^2_{IOV,F}
@@ -602,17 +602,17 @@ CENT : Total central drug amount (nmol)
 PERI : Total peripheral drug amount (nmol)
 
 $OMEGA @block @labels ETA_F ETA_CL
-0.2027
--0.0930 0.0729
+0.20
+-0.093 0.073
 
 $OMEGA @labels ETA_KA ETA_VC ETA_BMAX
-0.4598
-0.0578
-0.0223
+0.46
+0.058
+0.022
 
 $SIGMA @labels EPS_STUDY12 EPS_STUDY34
-0.01833
-0.13688
+0.018
+0.137
 
 $GLOBAL
 double cunb(double Atot, double V, double Btot, double Kd) {
