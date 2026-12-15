@@ -77,8 +77,6 @@ flowchart TD
 \frac{dA_{GUT}}{dt}=-K_aA_{GUT}
 ```
 
-At each oral dose administration:
-
 ```math
 A_{GUT}(t^+)=A_{GUT}(t^-)+F_i\times Dose_{nmol}
 ```
@@ -97,9 +95,7 @@ K_aA_{GUT}
 Q_p(C_{u,c}-C_{u,p})
 ```
 
-
 ## **Saturable Binding Model**
-
 
 ```math
 C_{b,c}
@@ -107,8 +103,6 @@ C_{b,c}
 \frac{B_{max,c}C_{u,c}}
 {K_d+C_{u,c}}
 ```
-
-Total central concentration:
 
 ```math
 C_{tot,c}=C_{u,c}+C_{b,c}
@@ -163,8 +157,6 @@ For the central compartment:
 B=V_cB_{max,c}
 ```
 
-For the peripheral compartment:
-
 ```math
 B=A_{max,p}
 ```
@@ -173,21 +165,13 @@ B=A_{max,p}
 C_{pred}=\frac{A_{CENT}}{V_c}
 ```
 
-The observed linagliptin plasma concentration corresponds to total central concentration.
-
 ## **Unit Conversion**
-
-The molecular weight of linagliptin is approximately 472.54 g/mol.
-
-All compartment amounts are expressed in nmol, whereas administered doses are generally reported in mg.
 
 ```math
 Dose_{nmol}
 =
 \frac{Dose_{mg}\times10^6}{472.54}
 ```
-
-For example, a 5 mg dose corresponds to:
 
 ```math
 Dose_{nmol}
@@ -196,17 +180,11 @@ Dose_{nmol}
 \approx10581.96
 ```
 
-Conversion of plasma concentration from nmol/L to ng/mL:
-
 ```math
 C_{ng/mL}=C_{nmol/L}\times0.47254
 ```
 
-The DOSE covariate remains expressed in mg.
-
 ## **Population PK Parameters**
-
-The final population PK parameters were reconstructed from Table 4 of Retlich et al. (2015).
 
 | Parameter | Description | Estimate | Unit |
 |---|---|---:|---|
@@ -246,8 +224,6 @@ The final population PK parameters were reconstructed from Table 4 of Retlich et
 | Baseline DPP-4 activity | 12,497 | RFU |
 | Sex | Male | — |
 
-The reference body weight of 88 kg was retained as reported in the final PK model, although the study population median was 89 kg.
-
 ## **Covariates**
 
 | Covariate | Associated PK Parameter | Relationship |
@@ -261,8 +237,6 @@ The reference body weight of 88 kg was retained as reported in the final PK mode
 | Dose | Bmax,c | Linear |
 | Age | Bmax,c | Linear |
 | Sex | Bmax,c | Additive categorical |
-
-### **Relative Bioavailability**
 
 ```math
 F_{study}
@@ -279,10 +253,6 @@ F_{study}
 \left[1-0.00958(WT_i-88)\right]
 e^{\eta_{F,i}+\kappa_{F,io}}
 ```
-
-F represents relative bioavailability rather than absolute bioavailability.
-
-### **Absorption Rate Constant**
 
 ```math
 K_{a,study}
@@ -302,8 +272,6 @@ K_{a,study}
 e^{\eta_{KA,i}}
 ```
 
-### **Individual Clearance**
-
 ```math
 CL_i
 =
@@ -312,13 +280,9 @@ CL_i
 e^{\eta_{CL,i}}
 ```
 
-### **Individual Central Volume of Distribution**
-
 ```math
 V_{c,i}=715e^{\eta_{Vc,i}}
 ```
-
-### **Central Binding Capacity**
 
 Sex is coded as:
 
@@ -342,8 +306,6 @@ B_{sex,i}
 \left[1+0.00561(AGE_i-60)\right]
 e^{\eta_{Bmax,i}}
 ```
-
-Baseline DPP-4 activity is retained as a covariate affecting the central binding capacity in this PK-only reconstruction.
 
 ## **Interindividual Variability (IIV)**
 
@@ -802,16 +764,12 @@ double cunb(double Atot, double V, double Btot, double Kd) {
 
 $MAIN
 
-// Convert percentage covariate effects to fractions.
-
 double wtF   = WT_F/100.0;
 double dKa   = doseKa/100.0;
 double ggtCL = GGT_CL/100.0;
 double dppB  = TH_DPP_Bmax/100.0;
 double doseB = TH_DOSE_Bmax/100.0;
 double ageB  = TH_AGE_Bmax/100.0;
-
-// Study-specific absorption rate constant.
 
 double KAtyp = Ka34;
 
@@ -825,8 +783,6 @@ if(STUDY == 1) {
 
 }
 
-// Study-specific relative bioavailability.
-
 double Ftyp = FREF;
 
 if(STUDY == 4) {
@@ -835,19 +791,13 @@ if(STUDY == 4) {
 
 }
 
-// Individual relative bioavailability.
-
 double Fi = Ftyp *
             (1.0 + wtF*(WT - WTmed)) *
             exp(ETA_F + IOV_F);
 
-// Individual absorption rate constant.
-
 double KAi = KAtyp *
              (1.0 + dKa*(DOSE - REF_DOSE)) *
              exp(ETA_KA);
-
-// Individual clearance and distribution.
 
 double CLi = CL *
              (1.0 + ggtCL*(GGT - GGTmed)) *
@@ -859,8 +809,6 @@ double VPi = Vp;
 
 double QPi = Qp;
 
-// Individual central binding capacity.
-
 double BmaxCi = (Bmax_male + TH_SEX_Bmax*SEX) *
                 (1.0 + dppB*(DPP - DPPmed)) *
                 (1.0 + doseB*(DOSE - REF_DOSE)) *
@@ -869,19 +817,13 @@ double BmaxCi = (Bmax_male + TH_SEX_Bmax*SEX) *
 
 double Bmax_tot = BmaxCi*VCi;
 
-// Apply relative bioavailability at dose administration.
-
 F_GUT = Fi;
 
 $ODE
 
-// Unbound concentrations.
-
 double Ccu_ode = cunb(CENT, VCi, Bmax_tot, Kd);
 
 double Cpu_ode = cunb(PERI, VPi, Amax, Kd);
-
-// Differential equations.
 
 dxdt_GUT = -KAi*GUT;
 
@@ -893,31 +835,21 @@ dxdt_PERI = QPi*(Ccu_ode - Cpu_ode);
 
 $TABLE
 
-// Model-defined unbound concentrations (nmol/L).
-
 double Ccu = cunb(CENT, VCi, Bmax_tot, Kd);
 
 double Cpu = cunb(PERI, VPi, Amax, Kd);
-
-// Bound concentrations (nmol/L).
 
 double Ccb = BmaxCi*Ccu/(Kd + Ccu);
 
 double Cpb = (Amax/VPi)*Cpu/(Kd + Cpu);
 
-// Total central plasma concentration (nmol/L).
-
 double Ctot = CENT/VCi;
 
 double IPRED = Ctot;
 
-// Conversion to ng/mL.
-
 double CP_ngmL = IPRED*MW/1000.0;
 
 double CU_ngmL = Ccu*MW/1000.0;
-
-// Study-specific lognormal residual variability.
 
 double DV;
 
@@ -934,8 +866,7 @@ if(STUDY <= 2) {
 double DV_ngmL = DV*MW/1000.0;
 
 $CAPTURE
-IPRED DV Ctot CP_ngmL DV_ngmL
-Ccu Cpu Ccb Cpb CU_ngmL
+IPRED DV Ctot CP_ngmL DV_ngmL Ccu Cpu Ccb Cpb CU_ngmL
 KAi Fi CLi VCi VPi QPi BmaxCi
 WT AGE SEX GGT DPP DOSE STUDY IOV_F
 '
@@ -943,91 +874,6 @@ WT AGE SEX GGT DPP DOSE STUDY IOV_F
 mod <- mcode("linagliptin_retlich_pk", linagliptin_pk)
 ```
 
-## **Simulation Example**
-
-### **Single-Dose Administration**
-
-```r
-dose_mg <- 5
-
-dose_nmol <- dose_mg*1e6/472.54
-
-mod_typical <- mod %>%
-  param(DOSE = dose_mg, STUDY = 3, IOV_F = 0) %>%
-  zero_re()
-
-dose_event <- ev(
-  amt = dose_nmol,
-  cmt = 1
-)
-
-out <- mod_typical %>%
-  mrgsim(
-    events = dose_event,
-    end = 168,
-    delta = 0.25
-  ) %>%
-  as_tibble()
-
-ggplot(out, aes(time, CP_ngmL)) +
-  geom_line(linewidth = 1, color = "steelblue") +
-  labs(
-    x = "Time (h)",
-    y = "Linagliptin concentration (ng/mL)"
-  ) +
-  theme_classic()
-```
-
-### **Multiple-Dose Administration**
-
-```r
-dose_event <- ev(
-  amt = 5*1e6/472.54,
-  cmt = 1,
-  ii = 24,
-  addl = 13
-)
-
-out_md <- mod_typical %>%
-  mrgsim(
-    events = dose_event,
-    end = 336,
-    delta = 0.25
-  ) %>%
-  as_tibble()
-
-ggplot(out_md, aes(time, CP_ngmL)) +
-  geom_line(linewidth = 1, color = "steelblue") +
-  labs(
-    x = "Time (h)",
-    y = "Linagliptin concentration (ng/mL)"
-  ) +
-  theme_classic()
-```
-
-### **Simulation of Interoccasion Variability**
-
-When simulating IOV, generate an independent random effect for each defined occasion within each individual.
-
-```r
-set.seed(123)
-
-occasion_data <- data.frame(
-  ID = c(1, 1, 2, 2),
-  OCC = c(1, 2, 1, 2)
-) %>%
-  mutate(
-    IOV_F = rnorm(
-      n(),
-      mean = 0,
-      sd = sqrt(0.1484)
-    )
-  )
-```
-
-The occasion-specific random effects can be merged with the simulation dataset according to ID and OCC.
-
-A single ETA per individual should not be used to represent interoccasion variability across all occasions.
 
 ## **Note**
 
