@@ -70,13 +70,9 @@ flowchart TD
 
 ### **Parent Drug: Saxagliptin**
 
-Absorption compartment:
-
 ```math
 \frac{dA_{GUT}}{dt}=-K_aA_{GUT}
 ```
-
-Central compartment:
 
 ```math
 \frac{dA_{CENT}}{dt}
@@ -90,8 +86,6 @@ K_aA_{GUT}
 \frac{Q}{V_3}A_{PERI}
 ```
 
-Peripheral compartment:
-
 ```math
 \frac{dA_{PERI}}{dt}
 =
@@ -102,8 +96,6 @@ Peripheral compartment:
 
 ### **Metabolite: BMS-510849**
 
-Metabolite formation rate:
-
 ```math
 R_M=
 F_M
@@ -112,8 +104,6 @@ F_M
 \times
 \frac{MW_M}{MW_P}
 ```
-
-Central metabolite compartment:
 
 ```math
 \frac{dA_{MCENT}}{dt}
@@ -127,8 +117,6 @@ R_M
 \frac{Q_M}{V_{3M}}A_{MPERI}
 ```
 
-Peripheral metabolite compartment:
-
 ```math
 \frac{dA_{MPERI}}{dt}
 =
@@ -139,19 +127,13 @@ Peripheral metabolite compartment:
 
 ### **Plasma Concentrations**
 
-Saxagliptin:
-
 ```math
 C_P=\frac{1000A_{CENT}}{V_2}
 ```
 
-BMS-510849:
-
 ```math
 C_M=\frac{1000A_{MCENT}}{V_{2M}}
 ```
-
-Compartment amounts are expressed in mg, time in hours, and plasma concentrations in ng/mL.
 
 ## **Parent–Metabolite Conversion**
 
@@ -164,21 +146,13 @@ Compartment amounts are expressed in mg, time in hours, and plasma concentration
 MWR=\frac{331.41}{315.41}\approx1.0507
 ```
 
-The fraction of the administered saxagliptin dose assigned to metabolite formation was fixed at:
-
 ```math
 F_M=0.358
 ```
 
-A molecular-weight correction is included in this reconstruction by interpreting the reported formation fraction on a molar basis.
-
-The original sponsor's exact mass-versus-molar scaling convention could not be independently confirmed. MWR can be set to 1 if the original model is subsequently confirmed to use direct mass-based scaling.
-
 ## **Population PK Parameters**
 
 ### **Saxagliptin**
-
-Parameter estimates were obtained from Table 11 of the FDA pharmacometric review.
 
 | Parameter | Description | Estimate | Unit | RSE (%) | 95% CI |
 |---|---|---:|---|---:|---|
@@ -945,92 +919,6 @@ FM MWR WT BSA CRCLP CRCLM FED RACE S011 PERR
 mod <- mcode("saxagliptin_pk", saxagliptin_pk)
 ```
 
-## **Simulation Example**
-
-### **Single-Dose Administration**
-
-```r
-mod_typical <- mod %>%
-  zero_re()
-
-dose_event <- ev(
-  amt = 5,
-  cmt = 1
-)
-
-out_sd <- mod_typical %>%
-  mrgsim(
-    events = dose_event,
-    end = 48,
-    delta = 0.1
-  ) %>%
-  as_tibble()
-
-out_sd %>%
-  select(time, CP_ngmL, CM_ngmL) %>%
-  pivot_longer(
-    cols = c(CP_ngmL, CM_ngmL),
-    names_to = "Analyte",
-    values_to = "Concentration"
-  ) %>%
-  mutate(
-    Analyte = recode(
-      Analyte,
-      CP_ngmL = "Saxagliptin",
-      CM_ngmL = "5-Hydroxysaxagliptin"
-    )
-  ) %>%
-  ggplot(aes(time, Concentration, color = Analyte)) +
-  geom_line(linewidth = 1) +
-  labs(
-    x = "Time (h)",
-    y = "Plasma concentration (ng/mL)",
-    color = "Analyte"
-  ) +
-  theme_classic()
-```
-
-### **Multiple-Dose Administration**
-
-```r
-dose_event <- ev(
-  amt = 5,
-  ii = 24,
-  addl = 9,
-  cmt = 1
-)
-
-out_md <- mod_typical %>%
-  mrgsim(
-    events = dose_event,
-    end = 240,
-    delta = 0.1
-  ) %>%
-  as_tibble()
-
-out_md %>%
-  select(time, CP_ngmL, CM_ngmL) %>%
-  pivot_longer(
-    cols = c(CP_ngmL, CM_ngmL),
-    names_to = "Analyte",
-    values_to = "Concentration"
-  ) %>%
-  mutate(
-    Analyte = recode(
-      Analyte,
-      CP_ngmL = "Saxagliptin",
-      CM_ngmL = "5-Hydroxysaxagliptin"
-    )
-  ) %>%
-  ggplot(aes(time, Concentration, color = Analyte)) +
-  geom_line(linewidth = 1) +
-  labs(
-    x = "Time (h)",
-    y = "Plasma concentration (ng/mL)",
-    color = "Analyte"
-  ) +
-  theme_classic()
-```
 
 ## **Note**
 
