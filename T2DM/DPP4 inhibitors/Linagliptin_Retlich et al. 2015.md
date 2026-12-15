@@ -68,8 +68,7 @@ flowchart TD
     G["DPP-4 activity, dose, age and sex"] -.-> D
     H["GGT"] -.-> F
 ```
-    G["Body weight and study"] -.-> A
-    H["Dose and study"] -.-> A
+
 ## **Model Equations**
 
 ```math
