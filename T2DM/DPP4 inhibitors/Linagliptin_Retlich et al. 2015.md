@@ -284,10 +284,7 @@ e^{\eta_{CL,i}}
 V_{c,i}=715e^{\eta_{Vc,i}}
 ```
 
-Sex is coded as:
-
-- 0 = male
-- 1 = female
+Sex is coded as: 0 = male; 1 = female.
 
 ```math
 B_{sex,i}=4.97+0.457SEX_i
