@@ -218,10 +218,7 @@ e^{-0.995FED_i}
 e^{\eta_{KA,i}}
 ```
 
-Food covariate:
-
-- FED = 0: reference condition (fasting).
-- FED = 1: fed condition where the original food effect is applicable.
+Food covariate: FED = 0: fasting; FED = 1: fed. 
 
 ```math
 \frac{K_{a,fed}}{K_{a,fasted}}
@@ -249,7 +246,7 @@ e^{\eta_{CLM,i}}
 e^{\eta_{V2M,i}}
 ```
 
-- RACE = 0: White (reference group); RACE = 1: Non-White (combined group).
+- RACE = 0: White; RACE = 1: Non-White.
 
 ```math
 \frac{CL_{M,non-White}}{CL_{M,White}}
@@ -296,16 +293,12 @@ P_i=P_{TV,i}e^{\eta_i}
 | CLM/F | 0.156 | 0.395 | 11.1 |
 | V2M/F | 0.218 | 0.467 | 16.4 |
 
-No additional IIV estimates were reported for the remaining structural PK parameters.
-
 ### **Covariance Between Clearance and Central Volume**
 
 | Random Effects | Reported Covariance | Reported Correlation | RSE (%) |
 |---|---:|---:|---:|
 | ETA_CL and ETA_V2 | 0.0565 | 0.855 | 20.4 |
 | ETA_CLM and ETA_V2M | 0.0824 | 0.447 | 21.5 |
-
-The off-diagonal values are reported covariances and can be directly implemented in the OMEGA matrix.
 
 ### **Variance-Covariance Matrix**
 
@@ -322,11 +315,8 @@ Parameter order: KA, CL/F, V2/F, CLM/F, V2M/F.
 \end{bmatrix}
 ```
 
-Cross-analyte random-effect covariances were not reported and are therefore set to zero in this reconstruction.
+## **RUV**
 
-## **Residual Unexplained Variability (RUV)**
-
-A proportional error model was used for clinical pharmacology studies, whereas a combined proportional and additive error model was used for Phase 3 study CV181011.
 
 ### **Clinical Pharmacology Studies**
 
@@ -370,39 +360,10 @@ C_{pred,ij}(1+\epsilon_{PROP,ij})
 | Proportional, Phase 3 | 0.0687 | 0.262 | 9.53 |
 | Additive, Phase 3 | 7.29 | 2.70 ng/mL | 34.8 |
 
-The primary implementation uses the parent residual estimates from Table 11 and the metabolite-specific residual estimates from Table 12.
-
-The alternative parent residual estimates from Table 12 are available as an optional simulation setting.
-
-### **Residual Error Settings**
-
-| Variable | Value | Description |
-|---|---:|---|
-| S011 | 0 | Clinical pharmacology study |
-| S011 | 1 | Phase 3 study CV181011 |
-| PERR | 0 | Parent residual error from Table 11 |
-| PERR | 1 | Parent residual error from Table 12 |
-
-## **Model Reconstruction and Simulation**
-
-The parent–metabolite PK model was reconstructed based on the reported parameter estimates in NONMEM and R with the mrgsolve package.
-
-The reconstruction allows:
-
-- Single-dose and multiple-dose simulations.
-- Individual and population concentration-time profiles.
-- Independent prediction of saxagliptin and BMS-510849 concentrations.
-- Investigation of covariate effects.
-- Estimation of parent and metabolite systemic exposures.
-
-Both parent and metabolite are simulated within a single linked five-compartment model.
-
 ## **NONMEM Code**
 
 ```NONMEM
 $PROBLEM SAXAGLIPTIN AND BMS-510849 POPPK MODEL
-; FDA Clinical Pharmacology Review, NDA 022350, 2009
-; Tables 11 and 12
 
 $INPUT ID TIME AMT DV EVID MDV CMT RATE DVID
        WT BSA CRCLP CRCLM FED RACE S011 PERR
@@ -420,118 +381,64 @@ COMP=(MPERI)
 
 $PK
 
-; Reference covariate values
-
 REFWT   = 84
 REFBSA  = 1.9
 REFCRCL = 84
 
-; Parent PK parameters
-
 KA = THETA(1)*EXP(THETA(8)*FED+ETA(1))
-
 CL = THETA(2)*(CRCLP/REFCRCL)**THETA(7)
 CL = CL*EXP(ETA(2))
-
 V2 = THETA(3)*(BSA/REFBSA)**THETA(6)
 V2 = V2*EXP(ETA(3))
-
 V3 = THETA(4)
-
 Q = THETA(5)
-
-; Metabolite PK parameters
-
 CLM = THETA(9)*(CRCLM/REFCRCL)**THETA(13)
-
 CLM = CLM*(WT/REFWT)**THETA(14)
-
 CLM = CLM*EXP(THETA(15)*RACE+ETA(4))
-
 QM = THETA(10)
-
 V2M = THETA(11)*(WT/REFWT)**THETA(16)
 V2M = V2M*EXP(ETA(5))
-
 V3M = THETA(12)
-
-; Metabolite formation
-
 FM = THETA(17)
-
 MWR = THETA(18)
-
-; Rate constants
-
 K20 = CL/V2
 K23 = Q/V2
 K32 = Q/V3
-
 K40 = CLM/V2M
 K45 = QM/V2M
 K54 = QM/V3M
-
-; Concentration scaling (ng/mL)
-
 S2 = V2/1000
 S4 = V2M/1000
 
 $DES
-
-; Parent compartment equations
-
 DADT(1) = -KA*A(1)
-
-DADT(2) = KA*A(1)-K20*A(2)
-          -K23*A(2)+K32*A(3)
-
+DADT(2) = KA*A(1)-K20*A(2) - K23*A(2)+K32*A(3)
 DADT(3) = K23*A(2)-K32*A(3)
-
-; Metabolite formation and disposition
-
 RM = FM*MWR*K20*A(2)
-
-DADT(4) = RM-K40*A(4)
-          -K45*A(4)+K54*A(5)
-
+DADT(4) = RM-K40*A(4) - K45*A(4)+K54*A(5)
 DADT(5) = K45*A(4)-K54*A(5)
 
 $ERROR
-
 CP = A(2)*1000/V2
-
 CM = A(4)*1000/V2M
-
 IPRED = CP
-
-; Parent observations
-
 IF (DVID.EQ.1) THEN
-
   IF (PERR.EQ.0) THEN
-
     IF (S011.EQ.0) THEN
       Y = CP*(1+EPS(1))
     ELSE
       Y = CP*(1+EPS(2))+EPS(3)
     ENDIF
-
   ELSE
-
     IF (S011.EQ.0) THEN
       Y = CP*(1+EPS(4))
     ELSE
       Y = CP*(1+EPS(5))+EPS(6)
     ENDIF
-
   ENDIF
-
 ELSE
 
-; Metabolite observations
-
   IPRED = CM
-
   IF (S011.EQ.0) THEN
     Y = CM*(1+EPS(7))
   ELSE
@@ -543,7 +450,6 @@ ENDIF
 IRES = DV-IPRED
 
 $THETA
-
 (0,0.776)       ; 1: KA (1/h)
 (0,45.3)        ; 2: CL/F (L/h)
 (0,151)         ; 3: V2/F (L)
@@ -552,7 +458,6 @@ $THETA
 0.448           ; 6: BSA effect on V2/F
 1.23            ; 7: CRCL effect on CL/F
 -0.995          ; 8: Food effect on KA
-
 (0,7.89)        ; 9: CLM/F (L/h)
 (0,1.02)        ; 10: QM/F (L/h)
 (0,4.23)        ; 11: V2M/F (L)
@@ -561,7 +466,6 @@ $THETA
 0.656           ; 14: WT effect on CLM/F
 -0.304          ; 15: Race effect on CLM/F
 0.719           ; 16: WT effect on V2M/F
-
 0.358 FIX       ; 17: Metabolite formation fraction
 1.05073 FIX     ; 18: Molecular weight ratio
 
@@ -577,21 +481,12 @@ $OMEGA BLOCK(2)
 0.0824 0.218    ; ETA_V2M
 
 $SIGMA
-
-; Parent model residual error (Table 11)
-
 0.0911          ; EPS(1): Proportional, non-011
 0.0698          ; EPS(2): Proportional, 011
 3.48            ; EPS(3): Additive, 011
-
-; Alternative parent residual error (Table 12)
-
 0.0944          ; EPS(4): Proportional, non-011
 0.0587          ; EPS(5): Proportional, 011
 2.81            ; EPS(6): Additive, 011
-
-; Metabolite residual error (Table 12)
-
 0.102           ; EPS(7): Proportional, non-011
 0.0687          ; EPS(8): Proportional, 011
 7.29            ; EPS(9): Additive, 011
@@ -606,28 +501,6 @@ NOPRINT ONEHEADER NOAPPEND
 FILE=saxagliptin_tab.csv
 ```
 
-### **NONMEM Dataset Requirements**
-
-| Variable | Description | Unit |
-|---|---|---|
-| ID | Individual identifier | — |
-| TIME | Time | h |
-| AMT | Saxagliptin dose | mg |
-| DV | Observed concentration | ng/mL |
-| EVID | Event identifier | — |
-| MDV | Missing dependent variable indicator | — |
-| CMT | Compartment identifier | — |
-| RATE | Administration rate | mg/h |
-| DVID | 1 = saxagliptin; 2 = BMS-510849 | — |
-| WT | Body weight | kg |
-| BSA | Body surface area | m² |
-| CRCLP | Creatinine clearance for parent model | mL/min |
-| CRCLM | Creatinine clearance for metabolite model | mL/min |
-| FED | 0 = reference; 1 = fed | — |
-| RACE | Historical binary race covariate | — |
-| S011 | 0 = clinical pharmacology; 1 = study 011 | — |
-| PERR | 0 = Table 11; 1 = Table 12 parent RUV | — |
-
 ### **Compartment Identifiers**
 
 | CMT | Compartment |
@@ -639,8 +512,7 @@ FILE=saxagliptin_tab.csv
 | 5 | BMS-510849 peripheral compartment |
 
 ## **R Code**
-
-```r
+```
 library(mrgsolve)
 library(dplyr)
 library(ggplot2)
@@ -650,7 +522,6 @@ saxagliptin_pk <- '
 $PROB
 - Saxagliptin and BMS-510849 parent-metabolite model
 - FDA Clinical Pharmacology Review, NDA 022350, 2009
-- Tables 11 and 12
 
 $PARAM @annotated
 
@@ -729,9 +600,6 @@ $SIGMA @labels EPS_M_PROP1 EPS_M_PROP2 EPS_M_ADD
 7.29
 
 $MAIN
-
-// Parent PK parameters
-
 double KAi = KA *
              exp(TH_FED_KA*FED) *
              exp(ETA_KA);
@@ -748,8 +616,6 @@ double V3i = V3;
 
 double Qi = Q;
 
-// Metabolite PK parameters
-
 double CLMi = CLM *
               pow(CRCLM/REF_CRCL, TH_CRCL_CLM) *
               pow(WT/REF_WT, TH_WT_CLM) *
@@ -764,15 +630,11 @@ double V3Mi = V3M;
 
 double QMi = QM;
 
-// Parent rate constants
-
 double K20 = CLi/V2i;
 
 double K23 = Qi/V2i;
 
 double K32 = Qi/V3i;
-
-// Metabolite rate constants
 
 double K40 = CLMi/V2Mi;
 
@@ -781,8 +643,6 @@ double K45 = QMi/V2Mi;
 double K54 = QMi/V3Mi;
 
 $ODE
-
-// Parent drug
 
 dxdt_GUT = -KAi*GUT;
 
@@ -794,11 +654,7 @@ dxdt_CENT = KAi*GUT
 dxdt_PERI = K23*CENT
             - K32*PERI;
 
-// Metabolite formation rate
-
 double RM = FM*MWR*K20*CENT;
-
-// Metabolite disposition
 
 dxdt_MCENT = RM
              - K40*MCENT
@@ -810,8 +666,6 @@ dxdt_MPERI = K45*MCENT
 
 $TABLE
 
-// Predicted concentrations in ng/mL
-
 double CP_ngmL = 1000.0*CENT/V2i;
 
 double CM_ngmL = 1000.0*MCENT/V2Mi;
@@ -820,39 +674,22 @@ double IPRED_P = CP_ngmL;
 
 double IPRED_M = CM_ngmL;
 
-// Parent residual variability
-
 double DV_P;
 
 if(PERR == 0) {
-
   if(S011 == 0) {
-
     DV_P = IPRED_P*(1.0 + EPS_P_PROP1);
-
   } else {
-
     DV_P = IPRED_P*(1.0 + EPS_P_PROP2)
            + EPS_P_ADD;
-
   }
-
 } else {
-
   if(S011 == 0) {
-
     DV_P = IPRED_P*(1.0 + EPS_P_ALT1);
-
   } else {
-
     DV_P = IPRED_P*(1.0 + EPS_P_ALT2)
-           + EPS_P_ALTADD;
-
-  }
-
+           + EPS_P_ALTADD;}
 }
-
-// Metabolite residual variability
 
 double DV_M;
 
@@ -867,48 +704,20 @@ if(S011 == 0) {
 
 }
 
-// Molar concentrations (nmol/L)
-
 double CP_nM = CP_ngmL*1000.0/MW_PARENT;
-
 double CM_nM = CM_ngmL*1000.0/MW_MET;
 
 $CAPTURE
 
 CP_ngmL CM_ngmL
-CP_nM CM_nM
 IPRED_P IPRED_M DV_P DV_M
-KAi CLi V2i V3i Qi
-CLMi V2Mi V3Mi QMi
-K20 K23 K32 K40 K45 K54
-FM MWR WT BSA CRCLP CRCLM FED RACE S011 PERR
 '
-
 mod <- mcode("saxagliptin_pk", saxagliptin_pk)
 ```
 
 
 ## **Note**
 
-- Saxagliptin is predominantly metabolized by CYP3A4/5 to its pharmacologically active metabolite, 5-hydroxysaxagliptin (BMS-510849).
-
-- Both saxagliptin and BMS-510849 contribute to DPP-4 inhibition. Therefore, parent drug concentrations alone may not fully represent the systemic exposure of pharmacologically active compounds.
-
-- Renal function was identified as a covariate affecting apparent clearance of both the parent drug and active metabolite.
-
-- The original analysis used sequential parent–metabolite modeling rather than a simultaneous estimation of all PK parameters. A linked model was implemented here for simulation purposes.
-
-- The original sponsor report and its complete NONMEM control streams were not available in the retrieved regulatory documentation. The covariate functional forms, metabolite formation equation, and molecular-weight correction are provisional reconstruction assumptions.
-
-- The fixed fraction of 0.358 is a model scaling parameter and should not be interpreted as an independently estimated absolute metabolic fraction.
-
-- Although CYP3A4/5 is involved in metabolite formation, the model does not explicitly account for enzyme inhibition, induction, or variable metabolic formation.
-
-- The original race covariate combines several heterogeneous populations into a single category, limiting its interpretation and generalizability.
-
-- The original model parameters should be applied cautiously outside the investigated covariate ranges.
-
-- The reconstructed model has not been independently validated against the original patient-level dataset and is intended for research simulations rather than clinical dosing decisions.
 
 Updated 12/15/2026, by Merilyn.
 
