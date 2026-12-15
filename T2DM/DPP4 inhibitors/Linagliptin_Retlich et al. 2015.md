@@ -387,21 +387,13 @@ F_{TV,i}
 e^{\eta_{F,i}+\kappa_{F,io}}
 ```
 
-In this reconstruction, the occasion-specific random effect is supplied through the IOV_F variable in R and the IOVF variable in NONMEM.
-
-IOV is disabled by default when this variable is set to zero.
-
-## **Residual Unexplained Variability (RUV)**
-
-The original analysis used a log-transformed concentration model with different residual variability estimates for studies 1–2 and studies 3–4.
+## **RUV**
 
 ```math
 \ln(C_{obs,ij})
 =
 \ln(C_{pred,ij})+\epsilon_{ij}
 ```
-
-Back-transformation to the original concentration scale gives:
 
 ```math
 C_{obs,ij}
@@ -411,10 +403,8 @@ C_{pred,ij}e^{\epsilon_{ij}}
 
 | Study | Reported Residual Variability (CV%) | Variance (σ²) |
 |---|---:|---:|
-| Studies 1 and 2 | 13.6 | 0.01833 |
-| Studies 3 and 4 | 38.3 | 0.13688 |
-
-Variance calculation for studies 1 and 2:
+| Studies 1 and 2 | 13.6 | 0.018 |
+| Studies 3 and 4 | 38.3 | 0.14 |
 
 ```math
 \sigma^2_{12}
@@ -424,8 +414,6 @@ Variance calculation for studies 1 and 2:
 0.01833
 ```
 
-Variance calculation for studies 3 and 4:
-
 ```math
 \sigma^2_{34}
 =
@@ -433,14 +421,6 @@ Variance calculation for studies 3 and 4:
 =
 0.13688
 ```
-
-## **Model Reconstruction and Simulation**
-
-The Retlich PK model was reconstructed using the reported PK parameters in NONMEM and R with the mrgsolve package for single-dose and multiple-dose simulations, population concentration-time profiles, and derivation of systemic linagliptin exposure.
-
-The nonlinear target-binding mechanism was retained to account for the concentration-dependent pharmacokinetics of linagliptin.
-
-Both total and model-defined unbound linagliptin concentrations can be derived using the reconstructed model.
 
 ## **NONMEM Code**
 
@@ -460,124 +440,68 @@ COMP=(CENT,DEFOBS)
 COMP=(PERI)
 
 $PK
-
 REFWT   = 88
 REFAGE  = 60
 REFGGT  = 33
 REFDPP  = 12497
 REFDOSE = 5
-
-; Relative bioavailability
-
 FTYP = 1
-
 IF (STUDY.EQ.4) FTYP = THETA(1)
-
 FTYP = FTYP*(1+THETA(2)/100*(WT-REFWT))
-
 FREL = FTYP*EXP(ETA(1)+IOVF)
-
 F1 = FREL
-
-; Study-specific absorption
-
 KATYP = THETA(5)
-
 IF (STUDY.EQ.1) KATYP = THETA(3)
 IF (STUDY.EQ.2) KATYP = THETA(4)
-
 KA = KATYP*(1+THETA(6)/100*(DOSE-REFDOSE))
 KA = KA*EXP(ETA(3))
-
-; Distribution and clearance
-
 VC = THETA(7)*EXP(ETA(4))
-
 VP = THETA(8)
-
 QP = THETA(9)
-
 CL = THETA(10)*(1+THETA(11)/100*(GGT-REFGGT))
 CL = CL*EXP(ETA(2))
-
-; Central binding capacity
-
 BMAX = THETA(12)+THETA(13)*SEX
-
 BMAX = BMAX*(1+THETA(14)/100*(DPP-REFDPP))
-
 BMAX = BMAX*(1+THETA(15)/100*(DOSE-REFDOSE))
-
 BMAX = BMAX*(1+THETA(16)/100*(AGE-REFAGE))
-
 BMAX = BMAX*EXP(ETA(5))
-
 KD = THETA(17)
-
 AMAX = THETA(18)
-
 BTOT = BMAX*VC
 
 $DES
-
-; Unbound central concentration
-
 AC = A(2)
-
 IF (AC.LT.0) AC = 0
-
 BC = VC*KD+BTOT-AC
-
 DISC1 = BC*BC+4*VC*AC*KD
-
 IF (BC.GE.0) THEN
   CUC = 2*AC*KD/(BC+SQRT(DISC1))
 ELSE
   CUC = (SQRT(DISC1)-BC)/(2*VC)
 ENDIF
 
-; Unbound peripheral concentration
-
 AP = A(3)
-
 IF (AP.LT.0) AP = 0
-
 BP = VP*KD+AMAX-AP
-
 DISC2 = BP*BP+4*VP*AP*KD
-
 IF (BP.GE.0) THEN
   CUP = 2*AP*KD/(BP+SQRT(DISC2))
 ELSE
   CUP = (SQRT(DISC2)-BP)/(2*VP)
 ENDIF
 
-; Differential equations
-
 DADT(1) = -KA*A(1)
-
 DADT(2) = KA*A(1)-CL*CUC-QP*(CUC-CUP)
-
 DADT(3) = QP*(CUC-CUP)
 
 $ERROR
-
-; Total plasma concentration (nmol/L)
-
 IPRED = A(2)/VC
-
-; Concentration in ng/mL
-
 CPNG = IPRED*0.47254
-
-; Study-specific lognormal residual variability
-
 IF (STUDY.LE.2) THEN
   Y = IPRED*EXP(EPS(1))
 ELSE
   Y = IPRED*EXP(EPS(2))
 ENDIF
-
 IRES = DV-IPRED
 
 $THETA
