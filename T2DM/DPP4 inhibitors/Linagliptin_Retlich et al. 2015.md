@@ -315,7 +315,7 @@ P_i=P_{TV}e^{\eta_i}
 \ln\left(1+\left(\frac{CV}{100}\right)^2\right)
 ```
 
-| Parameter | Reported IIV (CV%) | Variance (ω²) |
+| Parameter | IIV (CV%) | Variance (ω²) |
 |---|---:|---:|
 | F | 47.4 | 0.20 |
 | CL/F | 27.5 | 0.07 |
@@ -362,7 +362,7 @@ F, CL, KA, Vc, and Bmax,c.
 
 ## **IOV**
 
-| Parameter | Reported IOV (CV%) | Variance |
+| Parameter | IOV (CV%) | Variance |
 |---|---:|---:|
 | F | 40.0 | 0.1484 |
 
@@ -401,7 +401,7 @@ C_{obs,ij}
 C_{pred,ij}e^{\epsilon_{ij}}
 ```
 
-| Study | Reported Residual Variability (CV%) | Variance (σ²) |
+| Study | Residual Variability (CV%) | Variance (σ²) |
 |---|---:|---:|
 | Studies 1 and 2 | 13.6 | 0.018 |
 | Studies 3 and 4 | 38.3 | 0.14 |
@@ -746,9 +746,7 @@ if(STUDY <= 2) {
 double DV_ngmL = DV*MW/1000.0;
 
 $CAPTURE
-IPRED DV Ctot CP_ngmL DV_ngmL Ccu Cpu Ccb Cpb CU_ngmL
-KAi Fi CLi VCi VPi QPi BmaxCi
-WT AGE SEX GGT DPP DOSE STUDY IOV_F
+IPRED DV Ctot CP_ngmL DV_ngmL Ccu Cpu Ccb Cpb CU_ngmL KAi Fi CLi VCi VPi QPi BmaxCi WT AGE SEX GGT DPP DOSE STUDY IOV_F
 '
 
 mod <- mcode("linagliptin_retlich_pk", linagliptin_pk)
@@ -757,23 +755,7 @@ mod <- mcode("linagliptin_retlich_pk", linagliptin_pk)
 
 ## **Note**
 
-- This reconstruction describes only the PK component of the original publication. The pharmacodynamic model of DPP-4 inhibition is not implemented.
-
-- Linagliptin exhibits nonlinear pharmacokinetics associated with saturable target binding. A conventional linear two-compartment model would not reproduce this concentration-dependent behavior.
-
-- Several structural parameters, including peripheral volume, intercompartmental clearance, equilibrium dissociation constant, and peripheral binding capacity, were fixed in the original model.
-
-- The original study retained the effects of GGT and sex in the final model because of convergence considerations during covariate model development.
-
-- No renal function covariate was retained in the final PK model. This does not establish the absence of a renal function effect in all patient populations.
-
-- Study-specific differences in relative bioavailability and absorption rate may reflect differences in formulation, study design, or concomitant treatment.
-
-- The study-specific and linear covariate effects should be interpreted within the ranges investigated in the original publication. Extrapolation beyond these ranges may produce physiologically implausible parameter values.
-
-- Baseline DPP-4 activity is required for individualization of central binding capacity. When this information is unavailable, the reference value of 12,497 RFU may be used for reference-population simulations.
-
-- Interoccasion variability requires explicit occasion definitions. The original occasion structure has not been independently reproduced in this implementation.
+- Linagliptin is the only DPP4 inhibitor which its models exhibits nonlinear pharmacokinetics associated with saturable target binding. Renal function is not found as a covariate effect in the model. This is a great 
 
 - The reconstructed model has not been independently validated against the original patient-level dataset.
 
