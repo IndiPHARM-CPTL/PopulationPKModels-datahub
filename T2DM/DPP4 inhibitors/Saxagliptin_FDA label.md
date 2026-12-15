@@ -68,7 +68,7 @@ flowchart TD
 
 ## **Model Equations**
 
-### **Parent Drug: Saxagliptin**
+### **Saxagliptin**
 
 ```math
 \frac{dA_{GUT}}{dt}=-K_aA_{GUT}
@@ -193,13 +193,8 @@ Parameter estimates were obtained from Table 12 of the FDA pharmacometric review
 | Body weight | V2M/F | Power |
 | Race | CLM/F | Exponential categorical |
 
-The covariate coefficients were reported in the FDA review. However, the original sponsor appendices containing the exact functional forms were not available in the retrieved documentation.
-
-The relationships below are reconstructed using the reported coefficients and reference values, with support from the covariate effect plots in Figures 5–8.
 
 ### **Saxagliptin**
-
-Individual clearance:
 
 ```math
 (CL/F)_i=
@@ -208,16 +203,12 @@ Individual clearance:
 e^{\eta_{CL,i}}
 ```
 
-Individual central volume of distribution:
-
 ```math
 (V_2/F)_i=
 151
 \left(\frac{BSA_i}{1.9}\right)^{0.448}
 e^{\eta_{V2,i}}
 ```
-
-Individual absorption rate constant:
 
 ```math
 K_{a,i}
@@ -239,13 +230,7 @@ e^{-0.995}
 \approx0.370
 ```
 
-The reconstructed food effect therefore corresponds to an approximately 63% reduction in KA.
-
-The food effect reported in the original model was associated with capsule or oral solution administration. Its applicability to other formulations should be assessed separately.
-
 ### **BMS-510849**
-
-Individual metabolite clearance:
 
 ```math
 (CL_M/F)_i=
@@ -256,8 +241,6 @@ e^{-0.304RACE_i}
 e^{\eta_{CLM,i}}
 ```
 
-Individual central metabolite volume:
-
 ```math
 (V_{2M}/F)_i
 =
@@ -266,10 +249,7 @@ Individual central metabolite volume:
 e^{\eta_{V2M,i}}
 ```
 
-Historical race covariate coding:
-
-- RACE = 0: White (reference group).
-- RACE = 1: Non-White (combined group).
+- RACE = 0: White (reference group); RACE = 1: Non-White (combined group).
 
 ```math
 \frac{CL_{M,non-White}}{CL_{M,White}}
@@ -277,8 +257,6 @@ Historical race covariate coding:
 e^{-0.304}
 \approx0.738
 ```
-
-The race covariate is retained for reproduction of the historical model and should not be interpreted as a causal biological relationship or used independently for clinical dosing recommendations.
 
 ### **Reference Covariate Values**
 
@@ -290,28 +268,18 @@ The race covariate is retained for reproduction of the historical model and shou
 | FED | 0 | — |
 | RACE | 0 | — |
 
-Separate creatinine clearance inputs are retained for the parent and metabolite because the original parameter tables distinguish CRCL2 from CRCL. Both are set to 84 mL/min for reference simulations.
-
-## **Body Surface Area (BSA)**
-
-If measured BSA is not available, the Mosteller equation may be used to derive BSA:
+## **BSA**
 
 ```math
 BSA=
 \sqrt{\frac{HT_{cm}\times WT_{kg}}{3600}}
 ```
 
-The Mosteller equation is an optional preprocessing method in this reconstruction; its use in the original model has not been confirmed.
-
-## **Interindividual Variability (IIV)**
-
-Interindividual variability was described using exponential random effects.
+## **IIV**
 
 ```math
 P_i=P_{TV,i}e^{\eta_i}
 ```
-
-The values presented in Tables 11 and 12 are already variances, with standard deviations in parentheses.
 
 ### **Saxagliptin**
 
