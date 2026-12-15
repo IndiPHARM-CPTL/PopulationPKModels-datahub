@@ -65,12 +65,11 @@ flowchart TD
     B <-->|Kd| D["Central bound drug"]
     C <-->|Kd| E["Peripheral bound drug"]
     B -->|CL| F["Elimination"]
+    G["DPP-4 activity, dose, age and sex"] -.-> D
+    H["GGT"] -.-> F
+```
     G["Body weight and study"] -.-> A
     H["Dose and study"] -.-> A
-    I["DPP-4 activity, dose, age and sex"] -.-> D
-    J["GGT"] -.-> F
-```
-
 ## **Model Equations**
 
 ```math
