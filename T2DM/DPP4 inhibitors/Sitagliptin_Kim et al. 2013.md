@@ -42,12 +42,6 @@ Xie, M. H., Lacroix, M., Rodda, R., Lyashchenko, A. K., & Cremers, S. (2026).
 | Height (cm), mean ± SD | 173.4 ± 4.4 |
 | Dose levels | 25, 50, and 100 mg |
 | Administration route | Oral |
-| Dosing frequency | Once daily |
-| Treatment duration per dose level | 4 days |
-| Washout duration | 5 days |
-| Bioanalytical method | LC-MS/MS |
-| LLOQ | 0.5 ng/mL |
-| Calibration range | 0.5–1,000 ng/mL |
 
 ### **Study Characteristics**
 
@@ -69,16 +63,11 @@ flowchart LR
 ```
 
 ## **Model Equations**
-
-### **Absorption Compartment**
-
 ```math
 \frac{dA_{GUT}}{dt}
 =
 -K_aA_{GUT}
 ```
-
-### **Central Compartment**
 
 ```math
 \frac{dA_{CENT}}{dt}
@@ -92,8 +81,6 @@ K_aA_{GUT}
 \frac{Q}{V_3}A_{PERIPH}
 ```
 
-### **Peripheral Compartment**
-
 ```math
 \frac{dA_{PERIPH}}{dt}
 =
@@ -102,19 +89,13 @@ K_aA_{GUT}
 \frac{Q}{V_3}A_{PERIPH}
 ```
 
-### **Predicted Plasma Concentration**
-
 ```math
 C_p
 =
 \frac{1000A_{CENT}}{V_2}
 ```
 
-The administered dose and compartment amounts are expressed in mg, time in hours, and plasma concentrations in ng/mL.
-
 ## **Population PK Parameters**
-
-The final population PK parameters were obtained from Table 3 of Kim et al. (2013).
 
 | Parameter | Description | Estimate | Unit | RSE (%) | Bootstrap Median (95% CI) |
 |---|---|---:|---|---:|---|
@@ -126,9 +107,7 @@ The final population PK parameters were obtained from Table 3 of Kim et al. (201
 
 ## **Covariates**
 
-No demographic or clinical covariate relationships were reported in the final population PK model.
-
-The individual PK parameters are calculated using the population typical values and interindividual random effects.
+None.
 
 ### **Individual Clearance**
 
