@@ -3,7 +3,7 @@
 
 **Drug class:** DPP-4 inhibitor
 
-**Model type:** Parent–metabolite PopPK model
+**Model type:** Drug–metabolite PopPK model
 
 **Patient population:** Healthy volunteers and patients with T2DM; n = 414
 
