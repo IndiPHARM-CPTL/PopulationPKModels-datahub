@@ -29,12 +29,11 @@ Dipeptidyl peptidase-4 (DPP-4) inhibitors are oral antihyperglycemic agents used
 This repository is designed as a **research and pharmacometric resource** for:
 
 - Population PK model reconstruction
-- Model comparison across DPP-4 inhibitors
+- Model comparison between FDA clinical pharmacology reviews and published literature
 - PK modeling and simulation
-- Parent–metabolite exposure assessment
-- Investigation of nonlinear pharmacokinetics
+- Parent–metabolite model - saxagliptin
 - MIPD (model-informed precision dosing)-related research
-- TDM (therapeutic drug monitoring) research and future patient care
+- TDM (therapeutic drug monitoring) research and future individualized patient care
 
 The repository is intended for **research and educational purposes** and should not be used as prescribing information or for independent clinical decision-making.
 
