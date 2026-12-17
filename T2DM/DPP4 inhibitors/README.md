@@ -18,7 +18,7 @@ Dipeptidyl peptidase-4 (DPP-4) inhibitors are oral antihyperglycemic agents used
 | **Linagliptin** | Retlich et al. (2015) | Patients with T2DM | [Retlich](./Linagliptin_Retlich%20et%20al.%202015.md) |
 | **Saxagliptin and 5-hydroxysaxagliptin** | Bristol-Myers Squibb, FDA (2009) | Healthy volunteers and patients with T2DM | [FDA](./Saxagliptin_FDA%20label.md) |
 | **Sitagliptin** | Kim et al. (2013) | Healthy male volunteers | [Kim](./Sitagliptin_Kim%20et%20al.%202013.md) |
-| **Sitagliptin** | Merck, FDA (2005) | Patients with T2DM | [Kim](./Sitagliptin_FDA%20label.md) |
+| **Sitagliptin** | Merck, FDA (2005) | Patients with T2DM | [FDA](./Sitagliptin_FDA%20label.md) |
 
 ## **Scoring System**
 
